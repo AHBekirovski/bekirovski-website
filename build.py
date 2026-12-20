@@ -117,7 +117,7 @@ for m in modelle:
     modell_html += f'''
 <section class="model" id="{esc(m["id"])}" style="background-image:url('{esc(m["bild"])}');background-position:{esc(m["pos"])}">
   <div><h2>{esc(m["name"])}</h2><p>{esc(m["sub"])}</p></div>
-  <div><div class="row"><a class="btn p" href="#probefahrt" data-m="{esc(m["name"])}">Termin vereinbaren</a><a class="btn s" href="{esc(technik_datei.get(m["id"], "fahrzeuge.html"))}">Technische Daten</a><a class="btn s" href="konfigurator-{esc(m["id"])}.html">Konfigurieren</a></div>
+  <div><div class="row"><a class="btn p" href="#probefahrt" data-m="{esc(m["name"])}">Termin vereinbaren</a>{f'<a class="btn s" href="{esc(technik_datei[m["id"]])}">Technische Daten</a>' if m["id"] in technik_datei else ""}<a class="btn s" href="konfigurator-{esc(m["id"])}.html">Konfigurieren</a></div>
   <p class="env">{esc(m.get("verbrauch") or "Verbrauchsangaben folgen.")}</p></div>
 </section>'''
 

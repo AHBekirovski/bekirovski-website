@@ -380,3 +380,4 @@ footer .bot{border-top-color:#e4e2ee}
 }
 @media(min-width:801px){.fcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1500px){.fcards{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:800px){.model{min-height:72svh;background-size:cover}}
