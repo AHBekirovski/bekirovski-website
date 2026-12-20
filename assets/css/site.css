@@ -534,3 +534,10 @@ nav.top{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .kopt span i{display:block;font-style:normal}
 /* Mobil: Korea-Flagge dezent, kleiner als der Menü-Knopf */
 @media(max-width:600px){nav.top .korea{padding:0;border:0;background:none;margin-right:4px}nav.top .korea img{height:14px;border-radius:2px;box-shadow:0 0 0 1px #e1dfeb}}
+/* Leistungsleiste klickbar */
+.trust>a,.trust>.tl{display:block;padding:14px 4px;border-top:2px solid var(--gold);text-decoration:none;color:inherit}
+.trust>a:hover b{color:#8a6d33}
+.trust i{display:block;font-style:normal;font-size:13px;font-weight:600;color:#8a6d33;margin-top:6px}
+.trust>a i::after{content:" →"}
+.trust .tl i a{color:#8a6d33;text-decoration:underline}
+footer .mik{display:inline-flex;align-items:center;gap:6px}footer .mik img{border-radius:2px}
