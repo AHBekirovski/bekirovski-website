@@ -37,7 +37,7 @@ staedte = [json.loads(p.read_text("utf-8")) for p in sorted((ROOT / "content" / 
 # Schnellwahl "Finder" für die Startseite (wie Flugsuche: Kategorie wählen, Ergebnis sehen)
 FINDER_KAT = {"tivoli": "suv", "korando": "suv", "torres": "suv hybrid", "actyon": "suv hybrid", "rexton": "suv zug",
               "musso": "pickup zug", "musso-ev": "pickup elektro", "torres-evx": "suv elektro"}
-FINDER_BILD = {"tivoli": "tivoli-nomad.jpg", "torres": "torres.jpg", "rexton": "rexton.jpg", "musso": "musso.jpg", "musso-ev": "mussoev.jpg"}
+FINDER_BILD = {"tivoli": "tivoli-nomad.jpg", "korando": "korando.jpg", "actyon": "actyon.jpg", "torres-evx": "torres-evx.jpg", "torres": "torres.jpg", "rexton": "rexton.jpg", "musso": "musso.jpg", "musso-ev": "mussoev.jpg"}
 FINDER_RATE = {"tivoli": ("199 €", "angebot-tivoli-nomad.html")}
 FINDER_REIHE = ["tivoli", "korando", "torres", "actyon", "torres-evx", "rexton", "musso", "musso-ev"]
 _fk = {}
