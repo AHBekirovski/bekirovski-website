@@ -216,8 +216,13 @@
  "zubehoer": [
   {
    "id": "allwetter",
-   "name": "Allwetterreifen",
+   "name": "Allwetterreifen inkl. Montage",
    "preis": 789
+  },
+  {
+   "id": "winterraeder",
+   "name": "Winterkompletträder auf Leichtmetallfelgen",
+   "preis": 1495
   },
   {
    "id": "ahk",
