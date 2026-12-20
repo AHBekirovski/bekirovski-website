@@ -92,7 +92,7 @@ for m in modelle:
     modell_html += f'''
 <section class="model" id="{esc(m["id"])}" style="background-image:url('{esc(m["bild"])}');background-position:{esc(m["pos"])}">
   <div><h2>{esc(m["name"])}</h2><p>{esc(m["sub"])}</p></div>
-  <div><div class="row"><a class="btn p" href="#probefahrt" data-m="{esc(m["name"])}">Probefahrt buchen</a><a class="btn s" href="{esc(technik_datei.get(m["id"], "fahrzeuge.html"))}">Technische Daten</a></div>
+  <div><div class="row"><a class="btn p" href="#probefahrt" data-m="{esc(m["name"])}">Probefahrt buchen</a><a class="btn s" href="{esc(technik_datei.get(m["id"], "fahrzeuge.html"))}">Technische Daten</a><a class="btn s" href="https://www.kgm.de/konfigurator" target="_blank" rel="noopener">Konfigurieren</a></div>
   <p class="env">{esc(m.get("verbrauch") or "Verbrauchsangaben folgen.")}</p></div>
 </section>'''
 
@@ -138,8 +138,9 @@ for t in technik:
     knopf2 = f'<a class="btn s" href="{esc(angebot["datei"])}">Aktuelles Angebot</a>' if angebot else '<a class="btn s" href="fahrzeuge.html">Fahrzeuge im Bestand</a>'
     inhalt = f'''<section class="band"><div class="in mhero">
   <div><p class="sub">KGM</p><h1>{esc(t["name"])}</h1><p class="lead">{esc(t["intro"])}</p>
-  <p class="sub">Ausstattungslinien</p><ul class="lines">{li(t["linien"])}</ul>
-  <div class="row" style="margin-top:28px"><a class="btn g" href="#probefahrt" data-m="{esc(t["name"])}">Probefahrt buchen</a>{knopf2}</div></div>
+  <p class="sub">Ausstattungslinien</p><ul class="lines">{"".join(f'<li><a href="https://www.kgm.de/konfigurator" target="_blank" rel="noopener">{esc(x)}</a></li>' for x in t["linien"])}</ul>
+  <div class="row" style="margin-top:28px"><a class="btn g" href="#probefahrt" data-m="{esc(t["name"])}">Probefahrt buchen</a><a class="btn s" href="https://www.kgm.de/konfigurator" target="_blank" rel="noopener">Jetzt konfigurieren</a>{knopf2}</div>
+  <p class="env">Der Konfigurator von KGM zeigt Ausstattung, Farben und die unverbindliche Preisempfehlung (UPE) des Herstellers zzgl. Überführung. Wählen Sie am Ende „Autohaus Bekirovski“ als Händler – wir melden uns mit Ihrem persönlichen Angebot.</p></div>
   <div><img src="{esc(t["bild"])}" alt="KGM {esc(t["name"])}"></div>
 </div></section>
 <section class="band light"><div class="in">

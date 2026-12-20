@@ -177,3 +177,4 @@ nav.top .korea img{height:20px;width:auto;border-radius:2px}
 .mhero h1{font-size:clamp(40px,6vw,72px);margin:0 0 12px}
 nav.top .cta{white-space:nowrap;flex-shrink:0}
 @media(max-width:340px){nav.top .logo img{height:12px}nav.top .logo .w{height:15px}nav.top .logo{gap:6px}nav.top .korea{padding:3px}nav.top .korea b{display:none}}
+.lines a{text-decoration:none;color:inherit}.lines li:hover{border-color:var(--gold)}
