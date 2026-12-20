@@ -20,7 +20,7 @@
   <a class="logo" href="index.html" aria-label="Startseite"><img src="assets/img/kgm.png" alt="KGM"><i></i><img class="w" src="assets/img/wort.png" alt="Bekirovski"></a>
   <span class="korea"><img src="assets/img/flagge-korea.png" alt="" width="42" height="28"><b>Made in Korea</b></span>
   <ul>{{nav}}</ul>
-  <a class="btn g cta" href="{{probefahrt}}">Probefahrt</a>
+  <a class="btn g cta" href="{{probefahrt}}">Termin</a>
   <details class="bk-menu"><summary aria-label="Menü öffnen">Menü</summary><ul>{{nav}}</ul></details>
 </nav>
 
@@ -43,8 +43,8 @@
   if (f) f.addEventListener('submit', e => {
     e.preventDefault();
     const d = new FormData(f), body = [...d.entries()].map(([k, v]) => k + ': ' + v).join('\n');
-    location.href = 'mailto:{{email}}?subject=' + encodeURIComponent('Anfrage über bekirovski.de') + '&body=' + encodeURIComponent(body);
-    document.getElementById('ok').textContent = 'Danke. Ihr E-Mail-Programm öffnet sich mit Ihrer Anfrage. Alternativ erreichen Sie uns unter {{telefon}}.';
+    location.href = 'mailto:{{email}}?subject=' + encodeURIComponent('Terminanfrage über bekirovski.de') + '&body=' + encodeURIComponent(body);
+    document.getElementById('ok').textContent = 'Danke. Ihr E-Mail-Programm öffnet sich mit Ihrer Terminanfrage. Wir bestätigen den Termin persönlich. Alternativ erreichen Sie uns unter {{telefon}}.';
   });
 }
 </script>

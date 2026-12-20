@@ -92,7 +92,7 @@ for m in modelle:
     modell_html += f'''
 <section class="model" id="{esc(m["id"])}" style="background-image:url('{esc(m["bild"])}');background-position:{esc(m["pos"])}">
   <div><h2>{esc(m["name"])}</h2><p>{esc(m["sub"])}</p></div>
-  <div><div class="row"><a class="btn p" href="#probefahrt" data-m="{esc(m["name"])}">Probefahrt buchen</a><a class="btn s" href="{esc(technik_datei.get(m["id"], "fahrzeuge.html"))}">Technische Daten</a><a class="btn s" href="konfigurator-{esc(m["id"])}.html">Konfigurieren</a></div>
+  <div><div class="row"><a class="btn p" href="#probefahrt" data-m="{esc(m["name"])}">Termin vereinbaren</a><a class="btn s" href="{esc(technik_datei.get(m["id"], "fahrzeuge.html"))}">Technische Daten</a><a class="btn s" href="konfigurator-{esc(m["id"])}.html">Konfigurieren</a></div>
   <p class="env">{esc(m.get("verbrauch") or "Verbrauchsangaben folgen.")}</p></div>
 </section>'''
 
@@ -157,7 +157,7 @@ for t in technik:
     inhalt = f'''<section class="band"><div class="in mhero">
   <div><p class="sub">KGM</p><h1>{esc(t["name"])}</h1><p class="lead">{esc(t["intro"])}</p>
   <p class="sub">Ausstattungslinien</p><ul class="lines">{"".join(f'<li><a href="{esc(t.get("konfigurator") or "https://www.kgm.de/konfigurator")}">{esc(x)}</a></li>' for x in t["linien"])}</ul>
-  <div class="row" style="margin-top:28px"><a class="btn g" href="#probefahrt" data-m="{esc(t["name"])}">Probefahrt buchen</a>{konf_knopf}{knopf2}</div>
+  <div class="row" style="margin-top:28px"><a class="btn g" href="#probefahrt" data-m="{esc(t["name"])}">Termin vereinbaren</a>{konf_knopf}{knopf2}</div>
   <p class="env">{konf_text}</p></div>
   <div><img src="{esc(t["bild"])}" alt="KGM {esc(t["name"])}"></div>
 </div></section>
@@ -170,7 +170,7 @@ for t in technik:
 </div></section>
 {formular}'''
     gebaut.append(seite(t["datei"], f'KGM {t["name"]}: Technische Daten, Anhängelast, Reichweite | Autohaus Bekirovski Dormagen',
-        f'KGM {t["name"]} beim KGM-Vertragshändler in Dormagen: technische Daten, Maße, Anhängelast, Garantie und Verbrauch. Probefahrt vereinbaren.', inhalt, t["bild"]))
+        f'KGM {t["name"]} beim KGM-Vertragshändler in Dormagen: technische Daten, Maße, Anhängelast, Garantie und Verbrauch. Beratungstermin vereinbaren.', inhalt, t["bild"]))
 
 # Konfiguratoren je Modell
 konfigs = []

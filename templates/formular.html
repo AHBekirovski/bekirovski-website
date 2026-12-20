@@ -1,17 +1,19 @@
 <section class="band" id="probefahrt">
   <div class="in">
-    <h2>Probefahrt vereinbaren</h2>
-    <p class="lead">Sagen Sie uns Modell und Wunschtermin. Wir melden uns persönlich und bereiten das Fahrzeug vor.</p>
+    <h2>Termin vereinbaren</h2>
+    <p class="lead">Wir beraten ausschließlich nach Terminvereinbarung – vor Ort in Dormagen oder online per Video. So nehmen wir uns Zeit nur für Sie. Schlagen Sie uns einen Wunschtermin vor, wir bestätigen ihn persönlich.</p>
     {{buchung_knopf}}
     <form class="f" id="f">
       <label>Vorname und Name<input id="fname" name="Name" autocomplete="name" required></label>
       <label>Telefon<input id="ftel" name="Telefon" type="tel" autocomplete="tel" required></label>
       <label>E-Mail<input id="fmail" name="E-Mail" type="email" autocomplete="email"></label>
+      <label>Art des Termins<select id="fterm" name="Terminart"><option>Beratung vor Ort in Dormagen</option><option>Online-Beratung per Video</option><option>Telefonische Beratung</option><option>Probefahrt</option></select></label>
       <label>Modell<select id="fmod" name="Modell">{{modell_optionen}}</select></label>
       <label>Wunschtermin<input id="fdate" name="Wunschtermin" type="date"></label>
+      <label>Uhrzeit<select id="fzeit" name="Uhrzeit"><option>Vormittag</option><option>Mittag</option><option>Nachmittag</option><option>Abend</option></select></label>
       <label>Kauf, Finanzierung oder Leasing<select id="fart" name="Art"><option>Noch offen</option><option>Kauf</option><option>Finanzierung</option><option>Leasing</option></select></label>
       <label class="full">Nachricht<textarea id="fmsg" name="Nachricht"></textarea></label>
-      <div class="full"><button class="btn g" type="submit">Anfrage senden</button></div>
+      <div class="full"><button class="btn g" type="submit">Termin anfragen</button></div>
       <p class="ok" id="ok" role="status"></p>
     </form>
   </div>

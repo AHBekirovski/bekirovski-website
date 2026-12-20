@@ -8,17 +8,41 @@
   "telefon_link": "+492133930930",
   "email": "bekirovski@bekirovski.de",
   "domain": "https://bekirovski.de",
-  "oeffnungszeiten": "Eröffnung am 11. Januar 2027. Termine gern nach Vereinbarung.",
+  "oeffnungszeiten": "Eröffnung am 11. Januar 2027. Beratung ausschließlich nach Terminvereinbarung – vor Ort oder online.",
   "buchung_url": "",
   "live": false,
   "nav": [
-    ["Angebote", "fahrzeuge.html"],
-    ["Modelle", "index.html#modelle"],
-    ["Konfigurator", "konfigurator.html"],
-    ["Gebrauchtwagen", "index.html#gepruft"],
-    ["Finanzierung", "index.html#finanzierung"],
-    ["Service", "garantie-service.html"],
-    ["Fragen", "fragen.html"],
-    ["Kontakt", "index.html#kontakt"]
+    [
+      "Angebote",
+      "fahrzeuge.html"
+    ],
+    [
+      "Modelle",
+      "index.html#modelle"
+    ],
+    [
+      "Konfigurator",
+      "konfigurator.html"
+    ],
+    [
+      "Gebrauchtwagen",
+      "index.html#gepruft"
+    ],
+    [
+      "Finanzierung",
+      "index.html#finanzierung"
+    ],
+    [
+      "Service",
+      "garantie-service.html"
+    ],
+    [
+      "Fragen",
+      "fragen.html"
+    ],
+    [
+      "Kontakt",
+      "index.html#kontakt"
+    ]
   ]
 }
