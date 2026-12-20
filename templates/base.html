@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titel}}</title>
+<meta name="description" content="{{beschreibung}}">
+{{robots}}
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:title" content="{{titel}}">
+<meta property="og:description" content="{{beschreibung}}">
+<meta property="og:image" content="{{og_bild}}">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{{schema}}</script>
+</head>
+<body>
+{{draft}}
+<nav class="top">
+  <a class="logo" href="index.html" aria-label="Startseite"><img src="assets/img/kgm.png" alt="KGM"><i></i><img class="w" src="assets/img/wort.png" alt="Bekirovski"></a>
+  <ul>{{nav}}</ul>
+  <a class="btn g cta" href="{{probefahrt}}">Probefahrt</a>
+</nav>
+
+{{inhalt}}
+
+<footer id="kontakt">
+  <div class="in">
+    <div><h3>{{firma}}</h3><p>{{zusatz}}<br>{{strasse}}<br>{{plz}} {{ort}}</p></div>
+    <div><h3>Kontakt</h3><p>Telefon <a href="tel:{{telefon_link}}">{{telefon}}</a><br><a href="mailto:{{email}}">{{email}}</a></p></div>
+    <div><h3>Öffnungszeiten</h3><p>{{oeffnungszeiten}}</p></div>
+    <div><h3>Wir sind für Sie da in</h3><p><a href="kgm-haendler-koeln.html">Köln</a> · <a href="kgm-haendler-duesseldorf.html">Düsseldorf</a> · <a href="kgm-haendler-neuss.html">Neuss</a> · Dormagen</p></div>
+  </div>
+  <div class="bot"><span>© {{jahr}} {{firma}}</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+</footer>
+<script>
+{
+  const sel = document.getElementById('fmod');
+  document.addEventListener('click', e => { const a = e.target.closest('[data-m]'); if (a && sel) sel.value = a.dataset.m; });
+  const f = document.getElementById('f');
+  if (f) f.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(f), body = [...d.entries()].map(([k, v]) => k + ': ' + v).join('\n');
+    location.href = 'mailto:{{email}}?subject=' + encodeURIComponent('Anfrage über bekirovski.de') + '&body=' + encodeURIComponent(body);
+    document.getElementById('ok').textContent = 'Danke. Ihr E-Mail-Programm öffnet sich mit Ihrer Anfrage. Alternativ erreichen Sie uns unter {{telefon}}.';
+  });
+}
+</script>
+</body>
+</html>

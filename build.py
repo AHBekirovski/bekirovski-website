@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Baut die Website nach _site/.
+
+Aufbau:
+  site.json              Firmendaten, Menü, live an/aus
+  templates/             Rahmen (Kopf, Fuß), Formular, Vorlagen für Angebote und Städte
+  pages/*.html           feste Seiten; erste Zeile <!--{"titel":..,"beschreibung":..}-->
+  content/angebote/*.json   je Datei eine Angebots-Landingpage
+  content/staedte/*.json    je Datei eine Stadtseite
+  content/modelle.json      Modelle für die Startseite
+  assets/                Bilder und CSS, werden 1:1 kopiert
+
+Prüfungen: Angebote mit Preis brauchen Verbrauchsangaben (Pkw-EnVKV), sonst bricht der Bau ab.
+"""
+import html, json, re, shutil, sys, datetime
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+OUT = ROOT / "_site"
+site = json.loads((ROOT / "site.json").read_text("utf-8"))
+T = lambda n: (ROOT / "templates" / n).read_text("utf-8")
+esc = html.escape
+fehler = []
+
+
+def fill(tpl, data):
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: str(data.get(m.group(1), m.group(0))), tpl)
+
+
+modelle = json.loads((ROOT / "content" / "modelle.json").read_text("utf-8"))
+angebote = [json.loads(p.read_text("utf-8")) for p in sorted((ROOT / "content" / "angebote").glob("*.json"))]
+staedte = [json.loads(p.read_text("utf-8")) for p in sorted((ROOT / "content" / "staedte").glob("*.json"))]
+
+modell_namen = [a["modell"] for a in angebote] + [m["name"] for m in modelle] + ["Gebrauchtwagen"]
+buchung = site.get("buchung_url") or ""
+formular = fill(T("formular.html"), {
+    "modell_optionen": "".join(f"<option>{esc(n)}</option>" for n in dict.fromkeys(modell_namen)),
+    "buchung_knopf": f'<p><a class="btn g" href="{esc(buchung)}">Termin online buchen</a></p>' if buchung else "",
+})
+
+schema = json.dumps({
+    "@context": "https://schema.org", "@type": "AutoDealer", "name": site["firma"],
+    "brand": {"@type": "Brand", "name": "KGM"},
+    "address": {"@type": "PostalAddress", "streetAddress": site["strasse"], "postalCode": site["plz"],
+                "addressLocality": site["ort"], "addressCountry": "DE"},
+    "telephone": site["telefon_link"], "email": site["email"], "url": site["domain"],
+    "areaServed": ["Dormagen", "Köln", "Düsseldorf", "Neuss"],
+}, ensure_ascii=False)
+
+
+def seite(datei, titel, beschreibung, inhalt, bild="assets/img/torres.jpg"):
+    nav = "".join(f'<li><a href="{esc(h)}">{esc(t)}</a></li>' for t, h in site["nav"])
+    data = dict(site)
+    data.update({
+        "titel": esc(titel), "beschreibung": esc(beschreibung),
+        "canonical": f'{site["domain"]}/{"" if datei == "index.html" else datei}',
+        "og_bild": f'{site["domain"]}/{bild}',
+        "robots": "" if site["live"] else '<meta name="robots" content="noindex, nofollow">',
+        "draft": "" if site["live"] else '<div class="draft">Vorschau – diese Seite ist noch nicht offiziell gestartet</div>',
+        "nav": nav, "probefahrt": buchung or "#probefahrt", "schema": schema,
+        "jahr": max(2027, datetime.date.today().year), "inhalt": inhalt,
+    })
+    (OUT / datei).write_text(fill(T("base.html"), data), "utf-8")
+    return datei
+
+
+def li(items):
+    return "".join(f"<li>{esc(x)}</li>" for x in items)
+
+
+def textblock(abschnitte):
+    return "".join(f"<h2>{esc(h)}</h2><p>{esc(p)}</p>" for h, p in abschnitte)
+
+
+# Ausgabe vorbereiten
+if OUT.exists():
+    shutil.rmtree(OUT)
+OUT.mkdir()
+shutil.copytree(ROOT / "assets", OUT / "assets")
+gebaut = []
+
+# Startseite-Modelle
+modell_html = ""
+for m in modelle:
+    if not m.get("verbrauch"):
+        fehler.append(f'Modell "{m["name"]}": Verbrauchsangaben fehlen (content/modelle.json)')
+    modell_html += f'''
+<section class="model" id="{esc(m["id"])}" style="background-image:url('{esc(m["bild"])}');background-position:{esc(m["pos"])}">
+  <div><h2>{esc(m["name"])}</h2><p>{esc(m["sub"])}</p></div>
+  <div><div class="row"><a class="btn p" href="#probefahrt" data-m="{esc(m["name"])}">Probefahrt buchen</a><a class="btn s" href="fahrzeuge.html">Angebote ansehen</a></div>
+  <p class="env">{esc(m.get("verbrauch") or "Verbrauchsangaben folgen.")}</p></div>
+</section>'''
+
+# Feste Seiten
+for p in sorted((ROOT / "pages").glob("*.html")):
+    raw = p.read_text("utf-8")
+    m = re.match(r"\s*<!--(.*?)-->", raw, re.S)
+    meta = json.loads(m.group(1)) if m else {}
+    body = raw[m.end():] if m else raw
+    body = body.replace("{{modelle}}", modell_html).replace("{{formular}}", formular)
+    gebaut.append(seite(p.name, meta.get("titel", site["firma"]), meta.get("beschreibung", ""), body))
+
+# Angebots-Landingpages
+for a in angebote:
+    if a.get("preis") and not a.get("verbrauch"):
+        fehler.append(f'Angebot "{a["modell"]}": Preis ohne Verbrauchsangaben – nach Pkw-EnVKV nicht zulässig')
+    bild = f'<div class="pic"><img src="{esc(a["bild"])}" alt="{esc(a["modell"])}"></div>' if a.get("bild") else ""
+    inhalt = fill(T("angebot.html"), {
+        "modell": esc(a["modell"]), "unterzeile": esc(a.get("unterzeile", "")),
+        "preis": esc(a.get("preis", "")), "preis_hinweis": esc(a.get("preis_hinweis", "")),
+        "eckdaten": "".join(f"<li><b>{esc(w)}</b><small>{esc(t)}</small></li>" for w, t in a.get("eckdaten", [])),
+        "bild": bild, "box_titel": esc(a.get("box_titel", "Ihre Vorteile")), "vorteile": li(a.get("vorteile", [])),
+        "verbrauch": esc(a.get("verbrauch", "")),
+        "text_block": f'<section class="band light"><div class="in text">{a["text"]}</div></section>' if a.get("text") else "",
+        "formular": formular,
+    })
+    gebaut.append(seite(a["datei"], a["titel"], a["beschreibung"], inhalt, a.get("bild") or "assets/img/torres.jpg"))
+
+# Stadtseiten
+for s in staedte:
+    inhalt = fill(T("stadt.html"), {
+        "ueberschrift": esc(s["ueberschrift"]), "einleitung": esc(s["einleitung"]),
+        "anfahrt": esc(s.get("anfahrt", "")), "text": textblock(s.get("text", [])), "formular": formular,
+    })
+    gebaut.append(seite(s["datei"], s["titel"], s["beschreibung"], inhalt))
+
+# Suchmaschinen
+(OUT / "robots.txt").write_text(
+    f'User-agent: *\nAllow: /\nSitemap: {site["domain"]}/sitemap.xml\n' if site["live"] else "User-agent: *\nDisallow: /\n", "utf-8")
+heute = datetime.date.today().isoformat()
+(OUT / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f'  <url><loc>{site["domain"]}/{"" if d == "index.html" else d}</loc><lastmod>{heute}</lastmod></url>\n' for d in gebaut)
+    + "</urlset>\n", "utf-8")
+(OUT / ".nojekyll").write_text("", "utf-8")
+
+print(f"{len(gebaut)} Seiten gebaut: " + ", ".join(gebaut))
+if fehler:
+    print("\nHinweise:\n- " + "\n- ".join(fehler))
+    # Solange die Seite nicht live ist, nur warnen. Ab live=true bricht der Bau bei fehlenden Pflichtangaben ab.
+    if site["live"]:
+        sys.exit(1)

@@ -1,0 +1,21 @@
+{
+  "firma": "Autohaus Bekirovski GmbH",
+  "zusatz": "KGM Vertragshändler",
+  "strasse": "Emdener Str. 13",
+  "plz": "41540",
+  "ort": "Dormagen",
+  "telefon": "02133-930930",
+  "telefon_link": "+492133930930",
+  "email": "bekirovski@bekirovski.de",
+  "domain": "https://bekirovski.de",
+  "oeffnungszeiten": "Eröffnung im Januar 2027. Termine gern nach Vereinbarung.",
+  "buchung_url": "",
+  "live": false,
+  "nav": [
+    ["Angebote", "fahrzeuge.html"],
+    ["Torres EVX", "angebot-torres-evx-nomad.html"],
+    ["Modelle", "index.html#modelle"],
+    ["Gebrauchtwagen", "index.html#gepruft"],
+    ["Kontakt", "index.html#kontakt"]
+  ]
+}

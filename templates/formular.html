@@ -1,0 +1,18 @@
+<section class="band" id="probefahrt">
+  <div class="in">
+    <h2>Probefahrt vereinbaren</h2>
+    <p class="lead">Sagen Sie uns Modell und Wunschtermin. Wir melden uns persönlich und bereiten das Fahrzeug vor.</p>
+    {{buchung_knopf}}
+    <form class="f" id="f">
+      <label>Vorname und Name<input id="fname" name="Name" autocomplete="name" required></label>
+      <label>Telefon<input id="ftel" name="Telefon" type="tel" autocomplete="tel" required></label>
+      <label>E-Mail<input id="fmail" name="E-Mail" type="email" autocomplete="email"></label>
+      <label>Modell<select id="fmod" name="Modell">{{modell_optionen}}</select></label>
+      <label>Wunschtermin<input id="fdate" name="Wunschtermin" type="date"></label>
+      <label>Kauf, Finanzierung oder Leasing<select id="fart" name="Art"><option>Noch offen</option><option>Kauf</option><option>Finanzierung</option><option>Leasing</option></select></label>
+      <label class="full">Nachricht<textarea id="fmsg" name="Nachricht"></textarea></label>
+      <div class="full"><button class="btn g" type="submit">Anfrage senden</button></div>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
