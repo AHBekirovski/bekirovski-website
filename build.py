@@ -118,6 +118,7 @@ for a in angebote:
         "verbrauch": esc(a.get("verbrauch", "")),
         "text_block": f'<section class="band light"><div class="in text">{a["text"]}</div></section>' if a.get("text") else "",
         "formular": formular,
+        "technik_link": next((f'<p style="margin-top:14px"><a href="{esc(t["datei"])}">Technische Daten {esc(t["name"])}</a></p>' for t in technik if a["modell"].startswith(t["name"])), ""),
     })
     gebaut.append(seite(a["datei"], a["titel"], a["beschreibung"], inhalt, a.get("bild") or "assets/img/torres.jpg"))
 
