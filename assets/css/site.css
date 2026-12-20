@@ -528,3 +528,5 @@ nav.top{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .lr p{font-size:14.5px;color:#3b3858;margin:14px 0 0}
 @media(max-width:700px){.lr thead{display:none}.lr tbody tr{display:block;padding:10px 0}.lr tbody th,.lr tbody td{display:block;width:auto;padding:3px 0}
 .lr tbody td:nth-of-type(1)::before{content:"Akzeptiert: ";font-weight:700;color:#8a6d33}.lr tbody td:nth-of-type(2)::before{content:"Berechnet: ";font-weight:700;color:#a14a3a}}
+.lr .lv thead td,.lr .lv thead td:last-child{color:#8a6d33}
+@media(max-width:700px){.lr .lv tbody td:nth-of-type(1)::before{content:"Kilometerleasing: "}.lr .lv tbody td:nth-of-type(2)::before{content:"Restwertleasing: ";color:#8a6d33}}
