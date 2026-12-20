@@ -146,7 +146,16 @@ schema = json.dumps({
                 "addressLocality": site["ort"], "addressCountry": "DE"},
     "telephone": site["telefon_link"], "email": site["email"], "url": site["domain"],
     "areaServed": ["Dormagen", "Köln", "Düsseldorf", "Neuss"],
+    **({"sameAs": [u for u in site.get("social", {}).values() if u]} if any(site.get("social", {}).values()) else {}),
 }, ensure_ascii=False)
+_ICON = {
+ "Instagram": '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',
+ "Facebook": '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg>',
+ "YouTube": '<svg viewBox="0 0 24 24" width="24" height="22" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>',
+ "TikTok": '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16.6 3c.4 2 1.6 3.4 3.6 3.6v3a7 7 0 0 1-3.6-1.1v6.3A5.8 5.8 0 1 1 10.8 9v3.1a2.8 2.8 0 1 0 2.8 2.8V3z"/></svg>',
+}
+social_html = "".join(f'<a href="{esc(u)}" target="_blank" rel="noopener" aria-label="{esc(n)}">{_ICON[n]}</a>' for n, u in site.get("social", {}).items() if u and n in _ICON)
+social_html = f'<div class="social">{social_html}</div>' if social_html else ""
 
 
 def seite(datei, titel, beschreibung, inhalt, bild="assets/img/torres.jpg"):
@@ -160,7 +169,7 @@ def seite(datei, titel, beschreibung, inhalt, bild="assets/img/torres.jpg"):
         "draft": "" if site["live"] else '<div class="draft">Vorschau – diese Seite ist noch nicht offiziell gestartet</div>',
         "nav": nav, "probefahrt": buchung or "#probefahrt", "schema": schema,
         "jahr": max(2027, datetime.date.today().year), "inhalt": inhalt,
-        "version": VERSION,
+        "version": VERSION, "social": social_html,
     })
     (OUT / datei).write_text(fill(T("base.html"), data), "utf-8")
     return datei

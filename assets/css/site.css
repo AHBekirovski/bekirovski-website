@@ -677,3 +677,4 @@ footer .mik{display:inline-flex;align-items:center;gap:6px}footer .mik img{borde
 /* Wimpel immer oben links wie auf den großen Bildern; Sondermodell-Etikett nach oben rechts */
 .siegel.klein{left:12px;right:auto}
 .fbadge{left:auto;right:10px;top:10px;z-index:4;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.social{display:flex;gap:18px;justify-content:center;padding:6px 0 14px}.social a{color:inherit;opacity:.85}.social a:hover{opacity:1}
