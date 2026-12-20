@@ -18,6 +18,7 @@
         <ul id="k-liste"></ul>
         <p class="kpreis"><b id="k-preis"></b><span id="k-preishinweis"></span></p>
         <div id="k-rechner"></div>
+        <button type="button" class="btn s kdruck" id="k-druck">Konfiguration drucken / als PDF speichern</button>
         <p class="env" id="k-verbrauch"></p>
         <form id="k-form" class="f">
           <label>Name<input id="k-name" required></label>
@@ -30,6 +31,7 @@
       </aside>
     </div>
     <p class="env" id="k-stand"></p>
+    <div id="k-print" aria-hidden="true"></div>
     <p class="env">Schneller und oft günstiger: <a href="fahrzeuge.html">unsere Bestands- und Vorlauffahrzeuge zum Sonderpreis</a>. · <a href="konfigurator.html">Andere Modelle konfigurieren</a></p>
   </div>
 </section>
@@ -90,6 +92,18 @@ document.addEventListener('change',function(e){var t=e.target;
   if(t.dataset.e){S.ext[t.dataset.e]=t.checked; render()}
   if(t.dataset.z){S.zl=t.checked; render()}
   if(t.dataset.zb){S.zub[t.dataset.zb]=t.checked; render()}});
+
+$('k-druck').addEventListener('click',function(){
+  var d=new Date(), dat=d.toLocaleDateString('de-DE'), l=L();
+  $('k-print').innerHTML='<div class="kp-head"><img src="assets/img/wort-dunkel.png" alt="Bekirovski"><img src="assets/img/kgm-dunkel.png" alt="KGM"></div>'+
+   '<p class="kp-meta">Autohaus Bekirovski GmbH · KGM Vertragshändler · Emdener Str. 13 · 41540 Dormagen · Tel. 02133-930930 · bekirovski@bekirovski.de</p>'+
+   '<h1>Ihre Konfiguration: KGM '+D.modell+' '+l.name+'</h1><p class="kp-meta">Erstellt am '+dat+' · unverbindlich</p>'+
+   '<table class="kp-t">'+S.liste.map(function(x){var i=x.lastIndexOf(': ');return i>0?'<tr><td>'+x.slice(0,i)+'</td><td>'+x.slice(i+2)+'</td></tr>':'<tr><td colspan="2">'+x+'</td></tr>'}).join('')+
+   '<tr class="kp-sum"><td>Gesamtpreis</td><td>'+eur(S.summe)+'</td></tr></table>'+
+   '<p>'+$('k-preishinweis').textContent.trim()+'</p><p class="kp-small">'+(l.verbrauch||D.verbrauch||'')+'</p><p class="kp-small">'+$('k-stand').textContent+'</p>'+
+   '<p class="kp-small">Wir arbeiten bargeldlos – Zahlung ausschließlich per Überweisung. Dieses Dokument ist kein verbindliches Angebot; Ihr persönliches Angebot erhalten Sie von uns.</p>';
+  document.body.appendChild($('k-print')); window.print();
+});
 var art='Angebot anfordern'; document.querySelectorAll('#k-form button').forEach(function(b){b.addEventListener('click',function(){art=b.dataset.art})});
 $('k-form').addEventListener('submit',function(e){e.preventDefault();
   var body='Anfrage: '+art+'\n\nKonfiguration:\n- '+S.liste.join('\n- ')+'\nSumme: '+eur(S.summe)+'\n\nName: '+$('k-name').value+'\nTelefon: '+$('k-tel').value+'\nE-Mail: '+$('k-mail').value+'\n\n'+$('k-msg').value;
