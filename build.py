@@ -80,6 +80,8 @@ shutil.copytree(ROOT / "assets", OUT / "assets")
 gebaut = []
 
 # Startseite-Modelle
+technik = json.loads((ROOT / "content" / "technik.json").read_text("utf-8"))["modelle"]
+technik_datei = {t["id"]: t["datei"] for t in technik}
 modell_html = ""
 for m in modelle:
     if not m.get("verbrauch"):
@@ -87,7 +89,7 @@ for m in modelle:
     modell_html += f'''
 <section class="model" id="{esc(m["id"])}" style="background-image:url('{esc(m["bild"])}');background-position:{esc(m["pos"])}">
   <div><h2>{esc(m["name"])}</h2><p>{esc(m["sub"])}</p></div>
-  <div><div class="row"><a class="btn p" href="#probefahrt" data-m="{esc(m["name"])}">Probefahrt buchen</a><a class="btn s" href="fahrzeuge.html">Angebote ansehen</a></div>
+  <div><div class="row"><a class="btn p" href="#probefahrt" data-m="{esc(m["name"])}">Probefahrt buchen</a><a class="btn s" href="{esc(technik_datei.get(m["id"], "fahrzeuge.html"))}">Technische Daten</a></div>
   <p class="env">{esc(m.get("verbrauch") or "Verbrauchsangaben folgen.")}</p></div>
 </section>'''
 
@@ -123,6 +125,30 @@ for s in staedte:
         "anfahrt": esc(s.get("anfahrt", "")), "text": textblock(s.get("text", [])), "formular": formular,
     })
     gebaut.append(seite(s["datei"], s["titel"], s["beschreibung"], inhalt))
+
+# Modellseiten mit technischen Daten (wie kgm.de)
+for t in technik:
+    tabellen = "".join(
+        f'<table><caption>{esc(g)}</caption>' + "".join(f"<tr><th>{esc(a)}</th><td>{esc(b)}</td></tr>" for a, b in rows) + "</table>"
+        for g, rows in t["gruppen"])
+    angebot = next((a for a in angebote if a["modell"].startswith(t["name"])), None)
+    knopf2 = f'<a class="btn s" href="{esc(angebot["datei"])}">Aktuelles Angebot</a>' if angebot else '<a class="btn s" href="fahrzeuge.html">Fahrzeuge im Bestand</a>'
+    inhalt = f'''<section class="band"><div class="in mhero">
+  <div><p class="sub">KGM</p><h1>{esc(t["name"])}</h1><p class="lead">{esc(t["intro"])}</p>
+  <p class="sub">Ausstattungslinien</p><ul class="lines">{li(t["linien"])}</ul>
+  <div class="row" style="margin-top:28px"><a class="btn g" href="#probefahrt" data-m="{esc(t["name"])}">Probefahrt buchen</a>{knopf2}</div></div>
+  <div><img src="{esc(t["bild"])}" alt="KGM {esc(t["name"])}"></div>
+</div></section>
+<section class="band light"><div class="in">
+  <h2>Technische Daten</h2>
+  <div class="spec">{tabellen}</div>
+  <h2 style="margin-top:40px">Garantie</h2><p>{esc(t["garantie"])}</p>
+  <p class="env">{esc(t["verbrauch"])}</p>
+  <p class="env">Angaben laut Hersteller KGM ({esc(t["stand"])}). Änderungen und Irrtümer vorbehalten. Ihr persönliches Angebot mit Preis erhalten Sie bei uns.</p>
+</div></section>
+{formular}'''
+    gebaut.append(seite(t["datei"], f'KGM {t["name"]}: Technische Daten, Anhängelast, Reichweite | Autohaus Bekirovski Dormagen',
+        f'KGM {t["name"]} beim KGM-Vertragshändler in Dormagen: technische Daten, Maße, Anhängelast, Garantie und Verbrauch. Probefahrt vereinbaren.', inhalt, t["bild"]))
 
 # Fragen und Antworten (FAQ) – auch für Google und KI-Suche
 fdat = json.loads((ROOT / "content" / "fragen.json").read_text("utf-8"))

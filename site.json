@@ -13,9 +13,9 @@
   "live": false,
   "nav": [
     ["Angebote", "fahrzeuge.html"],
-    ["Torres EVX", "angebot-torres-evx-nomad.html"],
     ["Modelle", "index.html#modelle"],
     ["Gebrauchtwagen", "index.html#gepruft"],
+    ["Finanzierung", "index.html#finanzierung"],
     ["Fragen", "fragen.html"],
     ["Kontakt", "index.html#kontakt"]
   ]

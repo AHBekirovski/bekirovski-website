@@ -3,8 +3,31 @@
   <div class="in">
     <h1 style="font-size:clamp(32px,4.5vw,48px);margin:0 0 12px">Aktuelle Angebote</h1>
     <p class="lead">Neuwagen, Tageszulassungen und geprüfte Gebrauchtwagen – direkt aus unserem Bestand.</p>
-    <!-- Automanager-Fahrzeugmarkt: hier den Einbaucode von pixelconcept einsetzen, sobald die Domain freigeschaltet ist. -->
-    <div id="am-marketplace"><p>Der Fahrzeugbestand wird hier angezeigt, sobald der Automanager-Marktplatz freigeschaltet ist.</p></div>
+    <div id="am-gate" class="box gate">
+      <h3>Fahrzeugbestand anzeigen</h3>
+      <p>Unser Bestand wird von unserem Dienstleister pixelconcept (Automanager) geladen. Dabei wird Ihre IP-Adresse an pixelconcept und dessen Auslieferungsdienste übertragen. Mehr dazu in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      <div class="row"><button class="btn g" type="button" id="am-load">Fahrzeuge laden</button><label class="remember"><input type="checkbox" id="am-remember"> Für diesen Besuch merken</label></div>
+    </div>
+    <div id="am-box"></div>
   </div>
 </section>
+<script>
+(function(){
+  var KEY='315cacaf-42e6-4d7c-9bcc-db55c5af83ea', API='https://api.pixel-base.de/marketplace/v3-11365/';
+  function add(tag,attrs){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);(tag==='link'?document.head:document.body).appendChild(e);return e;}
+  function load(){
+    var g=document.getElementById('am-gate'); if(g) g.remove();
+    var d=document.createElement('div'); d.id='am-marketplace'; d.setAttribute('apikey',KEY); d.setAttribute('apiurl',API);
+    document.getElementById('am-box').appendChild(d);
+    add('link',{rel:'stylesheet',href:'https://cdn.dein.auto/pxc-amm-3//accessories.css'});
+    var j=add('script',{src:'https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js'});
+    j.onload=function(){var m=add('script',{src:'https://cdn.dein.auto/pxc-amm-3//static/js/main.051c26e2.js'});m.onload=function(){add('script',{src:'https://cdn.dein.auto/pxc-amm-3/pixel_loader.js'});};};
+  }
+  try{ if(sessionStorage.getItem('am-ok')==='1'){ load(); return; } }catch(e){}
+  document.getElementById('am-load').addEventListener('click',function(){
+    try{ if(document.getElementById('am-remember').checked) sessionStorage.setItem('am-ok','1'); }catch(e){}
+    load();
+  });
+})();
+</script>
 {{formular}}

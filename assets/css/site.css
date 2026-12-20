@@ -35,7 +35,13 @@ nav.top ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14
 nav.top ul a{text-decoration:none;padding:10px 0}
 nav.top ul a:hover{color:var(--gold)}
 nav.top .cta{min-width:0;min-height:38px;font-size:14px;padding:0 16px}
-@media(max-width:900px){nav.top ul{display:none}}
+nav.top ul a{white-space:nowrap}
+nav.top .menu{display:none;position:relative}
+nav.top .menu summary{list-style:none;cursor:pointer;font-size:14px;font-weight:600;padding:10px 12px;border:1px solid rgba(255,255,255,.3);border-radius:6px}
+nav.top .menu summary::-webkit-details-marker{display:none}
+nav.top .menu ul{display:flex;flex-direction:column;gap:0;position:absolute;right:0;top:calc(100% + 8px);background:var(--ast2);border-radius:8px;padding:8px 0;min-width:200px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+nav.top .menu ul a{display:block;padding:12px 18px}
+@media(max-width:1180px){nav.top > ul{display:none}nav.top .menu{display:block}}
 
 /* Bänder */
 .band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
@@ -48,12 +54,13 @@ nav.top .cta{min-width:0;min-height:38px;font-size:14px;padding:0 16px}
 .env{font-size:13px;color:var(--mut);margin:24px 0 0;max-width:60em}
 
 /* Startbild */
-.hero{position:relative;min-height:calc(100svh - 92px);display:grid;grid-template-columns:62% 38%;align-items:center;background:var(--ast);overflow:hidden}
+.hero{position:relative;min-height:calc(100svh - 92px);display:grid;place-items:center;text-align:center;padding:48px max(5vw,16px);background:radial-gradient(120% 80% at 50% 110%,#4a4573 0,var(--ast) 55%,var(--ast2) 100%)}
+.hero.split{grid-template-columns:62% 38%;place-items:center start;text-align:left;padding:0;background:var(--ast);overflow:hidden}
 .hero .k{display:flex;align-items:center;gap:18px;margin-bottom:10px}
 .hero .k img{height:26px;width:auto}.hero .k .w{height:44px}.hero .k i{width:1px;height:44px;background:rgba(255,255,255,.4)}
 .hero h1{font-size:clamp(36px,4.6vw,60px);margin:28px 0 14px;letter-spacing:-.02em}
 .hero p{color:#E6E5EA;font-size:19px;font-weight:400;margin:0 0 22px}
-.hero .row{justify-content:flex-start}
+.hero .row{justify-content:center}.hero.split .row{justify-content:flex-start}
 .hero small{display:block;margin-top:28px;color:var(--mut);font-size:13px;max-width:30em}
 
 /* Modell-Vollbild */
@@ -143,9 +150,30 @@ nav.top .korea img{height:20px;width:auto;border-radius:2px}
 .hero .vh{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0}
 .hero .date{color:#D9C3A5;font-weight:500;font-size:15px;letter-spacing:.28em;margin:4px 0 30px}
 @media(max-width:900px){
- .hero{grid-template-columns:1fr;min-height:0}
+ .hero.split{grid-template-columns:1fr;min-height:0}
  .hero-pic{position:relative;inset:auto;height:46vw;min-height:220px}
  .hero-pic::after{background:linear-gradient(180deg,rgba(47,44,77,0) 55%,var(--ast) 100%)}
  .hero-txt{grid-column:1;padding:10px 20px 44px}
  .hero .row .btn{min-width:0;flex:1 1 220px}
 }
+/* Fahrzeugbestand erst nach Klick laden */
+.gate{max-width:720px;margin-top:24px}
+.gate p{color:var(--mut)}
+.gate .remember{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}
+/* Modellseiten: technische Daten */
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:24px}
+.spec table{width:100%;border-collapse:collapse;font-size:15px}
+.spec caption{text-align:left;font-weight:600;font-size:17px;padding-bottom:8px}
+.spec th,.spec td{text-align:left;padding:9px 0;border-top:1px solid rgba(255,255,255,.12);vertical-align:top}
+.spec th{font-weight:400;color:var(--mut);padding-right:14px;width:48%}
+.lines{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.lines li{border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:6px 12px;font-size:14px}
+.mhero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.mhero img{width:100%;height:auto;border-radius:8px}
+@media(max-width:800px){.mhero{grid-template-columns:1fr}}
+@media(max-width:420px){nav.top .menu summary{padding:8px 8px;font-size:13px}nav.top .cta{padding:0 8px;font-size:12px}nav.top{gap:6px}}
+.light .spec th{color:var(--mut2)}
+.light .spec th,.light .spec td{border-top-color:rgba(0,0,0,.1)}
+.mhero h1{font-size:clamp(40px,6vw,72px);margin:0 0 12px}
+nav.top .cta{white-space:nowrap;flex-shrink:0}
+@media(max-width:340px){nav.top .logo img{height:12px}nav.top .logo .w{height:15px}nav.top .logo{gap:6px}nav.top .korea{padding:3px}nav.top .korea b{display:none}}
