@@ -115,7 +115,7 @@ footer h3{font-size:15px;margin:0 0 10px;color:var(--gold)}
 footer p{margin:0;color:var(--mut);font-size:15px}
 footer .bot{max-width:1240px;margin:36px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;color:var(--mut)}
 
-/* Made-in-Korea-Schild */
-.mik{position:absolute;top:28px;right:max(5vw,16px);width:120px;height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
-.mik.s{position:static;display:block;width:72px;margin:0 0 18px;filter:none}
-@media(max-width:700px){.mik{width:64px;top:14px}.hero{padding-top:110px}}
+/* Made in Korea – fest in der Navigation, auf jeder Seite sichtbar */
+nav.top .korea{display:flex;align-items:center;gap:8px;margin-right:auto;margin-left:6px;padding:5px 10px 5px 6px;border-radius:6px;background:#fff;color:var(--ast);font-size:11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+nav.top .korea img{height:20px;width:auto;border-radius:2px}
+@media(max-width:600px){nav.top{gap:10px}nav.top .logo{gap:10px}nav.top .logo img{height:16px}nav.top .logo .w{height:20px}nav.top .logo i{height:20px}nav.top .korea{padding:3px 5px 3px 4px;margin-left:0;gap:4px;font-size:7.5px;letter-spacing:.02em;line-height:1.05}nav.top .korea b{width:34px;white-space:normal;font-weight:700}nav.top .korea img{height:14px}nav.top .cta{padding:0 10px;font-size:13px}}
