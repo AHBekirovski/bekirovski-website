@@ -77,8 +77,12 @@
   {
    "gruppe": "Garantie und Service",
    "frage": "Wo kann ich meinen KGM warten lassen?",
-   "antwort": "",
-   "offen": true
+   "antwort": "Bei uns. Wir sind Ihr Ansprechpartner für Wartung, Inspektion, Reparatur und Garantiearbeiten an Ihrem KGM und Ihrem SsangYong. Bis unsere eigene Werkstatt am Standort Dormagen fertig gebaut ist, arbeiten wir mit ausgewählten Partnerbetrieben zusammen. Sie vereinbaren den Termin direkt bei uns, wir kümmern uns um alles Weitere.",
+   "offen": false,
+   "link": [
+    "Termin anfragen",
+    "#probefahrt"
+   ]
   },
   {
    "gruppe": "Kauf",
