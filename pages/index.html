@@ -45,23 +45,119 @@ t.forEach(b=>b.addEventListener('click',()=>{t.forEach(x=>x.setAttribute('aria-s
 
 <div id="modelle">{{modelle}}</div>
 
-<section class="band light" id="gepruft">
+<section class="band light gw" id="gepruft">
   <div class="in">
-    <h2>Bekirovski Geprüft</h2>
-    <p class="lead">Gebrauchtwagen, auf die man sich verlassen kann. Jedes Fahrzeug durchläuft eine unabhängige Prüfung, bevor es bei uns steht.</p>
-    <div class="prom">
-      <div><b>KÜS-geprüft</b><span>Unabhängige Prüfung durch den KÜS-Prüfstützpunkt Dormagen. Das Prüfzertifikat erhalten Sie zu jedem Fahrzeug.</span></div>
-      <div><b>Faire Inzahlungnahme</b><span>Bewertung nach DAT, nachvollziehbar und transparent. Einen ersten Orientierungswert ermitteln Sie selbst online.</span></div>
-      <div><b>Mobilitätsgarantie</b><span>Jeder KGM hat ab Erstzulassung die europaweite KGM-Mobilitätsgarantie: 5 Jahre, bei den Elektromodellen 7 Jahre.</span></div>
-      <div><b>Batteriezertifikat</b><span>Für Hybrid- und Elektrofahrzeuge: gemessener Batteriezustand (State of Health), geprüft über KÜS.</span></div>
+    <div class="gw-head">
+      <div class="gw-siegel" aria-hidden="true"><b>Bekirovski</b><span>Geprüft</span><i>Dormagen</i></div>
+      <div>
+        <p class="eyebrow">Gebrauchtwagen &amp; Inzahlungnahme</p>
+        <h2>Bekirovski Geprüft</h2>
+        <p class="lead">Unser Versprechen für jeden Gebrauchtwagen – und für Ihr Auto, wenn Sie es bei uns in Zahlung geben.</p>
+      </div>
     </div>
-    <div class="row" style="margin-top:28px">
-      <a class="btn g" href="https://www.fairgarage.com/de-de/autobewertung" target="_blank" rel="noopener">Ihr Auto online bewerten (DAT)</a>
-      <a class="btn s" href="#probefahrt" data-m="Gebrauchtwagen">Inzahlungnahme anfragen</a>
+
+    <div class="gw-grid">
+      <div class="gw-col">
+        <h3 class="gw-t">Ihr Gebrauchtwagen</h3>
+        <ul class="gw-list">
+          <li><b>KGM-Werksgarantie</b><span>Bei KGM-Jahres- und Gebrauchtwagen übernehmen Sie die Restlaufzeit der KGM-Garantie und der KGM-Mobilitätsgarantie.</span></li>
+          <li><b>HU neu</b><span>Neue Hauptuntersuchung mit 24 Monaten Laufzeit bei Übergabe.</span></li>
+          <li><b>Professionell aufbereitet</b><span>Innen und außen gereinigt und aufbereitet, bevor das Fahrzeug zu Ihnen kommt.</span></li>
+        </ul>
+      </div>
+      <div class="gw-col">
+        <h3 class="gw-t">Ihr Kauf</h3>
+        <ul class="gw-list">
+          <li><b>Faire Inzahlungnahme nach DAT</b><span>Ihr Auto bewerten wir nach DAT, der neutralen Marktbeobachtung der Branche – nachvollziehbar und transparent.</span></li>
+          <li><b>Finanzierung und Leasing</b><span>Passend zu Ihrem Budget, für Privat- und Gewerbekunden, über unsere Partnerbanken.</span></li>
+        </ul>
+      </div>
     </div>
-    <p class="env">Die Online-Bewertung über FairGarage, eine Marke der DAT, liefert einen unverbindlichen Händler-Einkaufswert ohne Zustand und Sonderausstattung. Den verbindlichen Wert ermitteln wir nach Besichtigung Ihres Fahrzeugs.</p>
+
+    <div class="iz" id="inzahlungnahme">
+      <div class="iz-kopf">
+        <h3>Was ist Ihr Auto wert?</h3>
+        <p>In vier Schritten zu Ihrer Inzahlungnahme-Anfrage. Wir bewerten Ihr Fahrzeug nach DAT und melden uns persönlich bei Ihnen.</p>
+        <ol class="iz-steps" aria-label="Fortschritt"><li class="on">Fahrzeug</li><li>Zustand</li><li>Vorhaben</li><li>Kontakt</li></ol>
+      </div>
+      <form class="iz-form" id="iz" novalidate>
+        <fieldset class="iz-s on" data-s="1">
+          <div class="iz-g">
+            <label>Marke*<select name="Marke" required>
+              <option value="">Bitte wählen</option>
+              <option>KGM / SsangYong</option><option>Audi</option><option>BMW</option><option>BYD</option><option>Citroën</option><option>Cupra</option><option>Dacia</option><option>Fiat</option><option>Ford</option><option>Honda</option><option>Hyundai</option><option>Jeep</option><option>Kia</option><option>Land Rover</option><option>Mazda</option><option>Mercedes-Benz</option><option>MG</option><option>Mini</option><option>Mitsubishi</option><option>Nissan</option><option>Opel</option><option>Peugeot</option><option>Renault</option><option>Seat</option><option>Skoda</option><option>Subaru</option><option>Suzuki</option><option>Tesla</option><option>Toyota</option><option>Volkswagen</option><option>Volvo</option><option>Andere Marke</option>
+            </select></label>
+            <label>Modell und Ausführung*<input name="Modell" required placeholder="z. B. Tucson 1.6 T-GDi"></label>
+            <label>Erstzulassung*<span class="iz-2"><select name="EZ-Monat" required><option value="">Monat</option><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option></select><select name="EZ-Jahr" id="iz-jahr" required><option value="">Jahr</option></select></span></label>
+            <label>Kilometerstand*<input name="Kilometerstand" required inputmode="numeric" placeholder="z. B. 68.000"></label>
+          </div>
+          <div class="iz-chips" data-name="Kraftstoff"><span>Kraftstoff*</span><button type="button">Benzin</button><button type="button">Diesel</button><button type="button">Hybrid</button><button type="button">Plug-in-Hybrid</button><button type="button">Elektro</button><button type="button">Gas</button></div>
+          <div class="iz-chips" data-name="Getriebe"><span>Getriebe*</span><button type="button">Schaltgetriebe</button><button type="button">Automatik</button></div>
+        </fieldset>
+
+        <fieldset class="iz-s" data-s="2">
+          <div class="iz-chips" data-name="Unfallfrei"><span>Unfallfrei?*</span><button type="button">Ja</button><button type="button">Nein</button><button type="button">Weiß ich nicht</button></div>
+          <div class="iz-chips" data-name="Scheckheft"><span>Scheckheft gepflegt?*</span><button type="button">Ja, lückenlos</button><button type="button">Teilweise</button><button type="button">Nein</button></div>
+          <div class="iz-chips" data-name="Vorbesitzer"><span>Anzahl Halter*</span><button type="button">1</button><button type="button">2</button><button type="button">3 oder mehr</button></div>
+          <div class="iz-chips" data-name="Zustand"><span>Allgemeiner Zustand*</span><button type="button">Sehr gut</button><button type="button">Gut</button><button type="button">Gebrauchsspuren</button><button type="button">Reparaturbedarf</button></div>
+          <label class="iz-w">Besondere Ausstattung oder Mängel (optional)<textarea name="Ausstattung/Mängel" rows="3" placeholder="z. B. Anhängerkupplung, Navi, Winterräder, Kratzer hinten links"></textarea></label>
+        </fieldset>
+
+        <fieldset class="iz-s" data-s="3">
+          <div class="iz-chips" data-name="Vorhaben"><span>Was haben Sie vor?*</span><button type="button">In Zahlung geben beim Kauf eines KGM</button><button type="button">Nur verkaufen</button></div>
+          <label class="iz-w">Wunschmodell (optional)<select name="Wunschmodell"><option value="">Noch offen</option><option>Tivoli</option><option>Korando</option><option>Torres</option><option>Actyon</option><option>Torres EVX</option><option>Rexton</option><option>Musso</option><option>Musso EV</option><option>Gebrauchtwagen</option></select></label>
+          <div class="iz-chips" data-name="Restfinanzierung"><span>Läuft noch eine Finanzierung oder ein Leasing?*</span><button type="button">Nein</button><button type="button">Ja, Finanzierung</button><button type="button">Ja, Leasing</button></div>
+        </fieldset>
+
+        <fieldset class="iz-s" data-s="4">
+          <div class="iz-g">
+            <label>Vor- und Nachname*<input name="Name" required autocomplete="name"></label>
+            <label>Telefon*<input name="Telefon" required type="tel" autocomplete="tel"></label>
+            <label>E-Mail<input name="E-Mail" type="email" autocomplete="email"></label>
+            <label>PLZ<input name="PLZ" inputmode="numeric" autocomplete="postal-code" maxlength="5"></label>
+          </div>
+          <div class="iz-sum" id="iz-sum"></div>
+          <p class="env">Mit dem Absenden öffnet sich Ihr E-Mail-Programm mit Ihren Angaben. Fotos Ihres Fahrzeugs können Sie dort direkt anhängen. Hinweise zum Datenschutz finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+        </fieldset>
+
+        <p class="iz-err" id="iz-err" role="alert"></p>
+        <div class="iz-nav">
+          <button type="button" class="btn s" id="iz-zur" hidden>Zurück</button>
+          <button type="button" class="btn p" id="iz-vor">Weiter</button>
+          <button type="submit" class="btn g" id="iz-go" hidden>Bewertung anfragen</button>
+        </div>
+      </form>
+      <div class="iz-dat">
+        <b>Sofort einen ersten Richtwert?</b>
+        <span>Den DAT-Händlereinkaufswert ohne Zustand und Sonderausstattung ermitteln Sie kostenlos bei FairGarage, einem Angebot der DAT. Den verbindlichen Wert nennen wir Ihnen nach Besichtigung.</span>
+        <a href="https://www.fairgarage.com/de-de/autobewertung" target="_blank" rel="noopener">DAT-Richtwert bei FairGarage ermitteln</a>
+      </div>
+    </div>
   </div>
 </section>
+
+<script>
+{const f=document.getElementById('iz');if(f){
+const J=document.getElementById('iz-jahr'),y=new Date().getFullYear();for(let i=y;i>=y-25;i--)J.add(new Option(i,i));
+f.querySelectorAll('.iz-chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));g.dataset.v=b.textContent;}));
+let s=1;const S=[...f.querySelectorAll('.iz-s')],L=[...document.querySelectorAll('.iz-steps li')],E=document.getElementById('iz-err'),
+vor=document.getElementById('iz-vor'),zur=document.getElementById('iz-zur'),go=document.getElementById('iz-go');
+const daten=()=>{const d=[];S.forEach(x=>{x.querySelectorAll('[name]').forEach(i=>{if(i.value.trim())d.push([i.name,i.value.trim()])});x.querySelectorAll('.iz-chips').forEach(g=>{if(g.dataset.v)d.push([g.dataset.name,g.dataset.v])})});return d};
+const ok=n=>{const x=S[n-1];const leer=[...x.querySelectorAll('[required]')].filter(i=>!i.value.trim()).length+[...x.querySelectorAll('.iz-chips')].filter(g=>g.querySelector('span').textContent.includes('*')&&!g.dataset.v).length;
+ if(n===4){const t=x.querySelector('[name=Telefon]');if(t.value&&t.value.replace(/\D/g,'').length<6)return 'Bitte prüfen Sie Ihre Telefonnummer.'}
+ return leer?'Bitte füllen Sie alle Pflichtfelder (*) aus.':''};
+const zeig=()=>{S.forEach((x,i)=>x.classList.toggle('on',i===s-1));L.forEach((l,i)=>{l.classList.toggle('on',i<s)});zur.hidden=s===1;vor.hidden=s===4;go.hidden=s!==4;E.textContent='';
+ if(s===4)document.getElementById('iz-sum').innerHTML='<b>Ihr Fahrzeug</b>'+(()=>{const d=daten().filter(([k])=>!['Name','Telefon','E-Mail','PLZ','EZ-Jahr'].includes(k)),o=Object.fromEntries(daten());return d.map(([k,v])=>k==='EZ-Monat'?['Erstzulassung',v+'/'+o['EZ-Jahr']]:k==='Kilometerstand'?[k,v.replace(/\D/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' km']:[k,v])})().map(([k,v])=>'<span>'+k+': '+v.replace(/</g,'&lt;')+'</span>').join('');
+ if(innerWidth<800)f.closest('.iz').scrollIntoView({block:'start'})};
+vor.addEventListener('click',()=>{const m=ok(s);if(m){E.textContent=m;return}s++;zeig()});
+zur.addEventListener('click',()=>{s--;zeig()});
+f.addEventListener('submit',e=>{e.preventDefault();const m=ok(4);if(m){E.textContent=m;return}
+ const body='Anfrage Inzahlungnahme / Ankauf über bekirovski.de\n\n'+daten().map(([k,v])=>k+': '+v).join('\n');
+ const d=Object.fromEntries(daten());
+ location.href='mailto:bekirovski@bekirovski.de?subject='+encodeURIComponent('Inzahlungnahme: '+d['Marke']+' '+d['Modell']+', EZ '+d['EZ-Monat']+'/'+d['EZ-Jahr'])+'&body='+encodeURIComponent(body)});
+}}
+</script>
+
 
 <section class="band soft" id="finanzierung">
   <div class="in">
