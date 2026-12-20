@@ -679,3 +679,9 @@ footer .mik{display:inline-flex;align-items:center;gap:6px}footer .mik img{borde
 .fbadge{left:auto;right:10px;top:10px;z-index:4;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .social{display:flex;gap:18px;justify-content:center;padding:6px 0 14px}.social a{color:inherit;opacity:.85}.social a:hover{opacity:1}
 .social .bald{opacity:.85;cursor:default}
+footer .social{display:block;padding:0}
+.soc-i{display:flex;gap:10px;flex-wrap:wrap}
+.soc-i a,.soc-i span{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1.5px solid #d9d6e6;color:var(--ink);background:#fff;opacity:1}
+.soc-i a:hover{border-color:var(--gold);color:var(--gold-t)}
+.soc-i svg{width:20px;height:20px}
+footer .social{margin-top:26px}

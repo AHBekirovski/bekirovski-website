@@ -155,7 +155,7 @@ _ICON = {
  "TikTok": '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16.6 3c.4 2 1.6 3.4 3.6 3.6v3a7 7 0 0 1-3.6-1.1v6.3A5.8 5.8 0 1 1 10.8 9v3.1a2.8 2.8 0 1 0 2.8 2.8V3z"/></svg>',
 }
 social_html = "".join((f'<a href="{esc(u)}" target="_blank" rel="noopener" aria-label="{esc(n)}">{_ICON[n]}</a>' if u else f'<span class="bald" title="{esc(n)} – folgt in Kürze" aria-label="{esc(n)} folgt in Kürze">{_ICON[n]}</span>') for n, u in site.get("social", {}).items() if n in _ICON)
-social_html = f'<div class="social">{social_html}</div>' if social_html else ""
+social_html = f'<div class="social"><h3>Folgen Sie uns</h3><div class="soc-i">{social_html}</div></div>' if social_html else ""
 
 
 def seite(datei, titel, beschreibung, inhalt, bild="assets/img/torres.jpg"):
