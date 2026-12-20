@@ -212,3 +212,84 @@ nav.top .cta{white-space:nowrap;flex-shrink:0}
 .offer.rate .price small{font-size:.32em;font-weight:600;margin-left:.15em;color:inherit}
 .offer.rate .price span{font-size:1.05rem;margin-top:.6em;line-height:1.35;display:block}
 .hero-deal{margin:22px 0 0}.hero-deal a{display:inline-flex;flex-direction:column;gap:2px;padding:14px 20px;border:2px solid var(--gold);border-radius:10px;color:#fff;text-decoration:none;line-height:1.2}.hero-deal a b{color:var(--gold);font-size:1.9rem;font-weight:700}.hero-deal a span{font-size:.95rem;color:var(--mut)}.hero-deal a:hover{background:rgba(193,164,110,.12)}
+
+/* ===== Award-Design 2027: Emotion dunkel, Aufgabe hell ===== */
+:root{--ink2:#1f1d35;--line:#e4e2ee;--soft:#f5f4f9}
+.band{background:#fff;color:var(--ink2)}
+.band .lead,.band .env,.band form.f label,.band .text p,.band .text li{color:#55526f}
+.band.dark2,.band.offer{background:var(--ast2);color:#fff}
+.band.dark2 .lead,.band.dark2 .env,.band.offer .env,.band.offer .sub{color:var(--mut)}
+.band.soft{background:var(--soft);color:var(--ink2)}
+.band.soft .prom{background:var(--line)}
+.band .btn.s{background:var(--ink2);color:#fff;backdrop-filter:none}
+.band.dark2 .btn.s,.band.offer .btn.s{background:rgba(255,255,255,.1);color:#fff}
+.band input,.band select,.band textarea{color:var(--ink2);background:#fff;border:1.5px solid #cfcce0;border-radius:8px}
+.band input:focus,.band select:focus,.band textarea:focus{border-color:var(--ast);outline:none;box-shadow:0 0 0 3px rgba(193,164,110,.35)}
+.band.dark2 input,.band.dark2 select,.band.dark2 textarea{color:#fff;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.25)}
+.band .ok{color:#8a6d33}
+.band .faq details,.faq details{border-color:var(--line)}
+.band .faq details p{color:#55526f}
+.band.light .people figure,.band .people figure{background:var(--soft)}
+.band .people span{color:#8a6d33}
+#probefahrt{background:var(--soft)}
+#probefahrt h2{font-size:clamp(30px,4vw,44px)}
+.band .box{background:var(--soft)}
+.band.offer .box,.band.dark2 .box{background:rgba(255,255,255,.06)}
+.band table th{color:#55526f}
+/* Finder – die Flugsuche fürs Auto */
+.finder{position:relative;z-index:2;padding:0 max(4vw,12px);margin-top:-56px}
+.fin{max-width:1240px;margin:0 auto;background:#fff;color:var(--ink2);border-radius:18px;box-shadow:0 24px 60px rgba(20,18,40,.28);padding:clamp(18px,3vw,32px)}
+.fhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.fhead h2{margin:0;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.01em}
+.ftabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.ftabs::-webkit-scrollbar{display:none}
+.ftabs button{flex:0 0 auto;font:600 14px Pretendard,Arial,sans-serif;padding:10px 16px;min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer}
+.ftabs button[aria-selected="true"]{background:var(--ink2);border-color:var(--ink2);color:#fff}
+.fcards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:thin}
+.fcard{scroll-snap-align:start;display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:transform .15s,box-shadow .15s,border-color .15s}
+.fcard:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,18,40,.12);border-color:var(--gold)}
+.fcard[hidden]{display:none}
+.fp{aspect-ratio:16/10;background:linear-gradient(135deg,#2F2C4D,#4a4573);display:grid;place-items:center;overflow:hidden}
+.fp img{width:100%;height:100%;object-fit:cover}
+.fp .ph{color:rgba(255,255,255,.85);font-weight:700;font-size:22px;letter-spacing:.06em;text-transform:uppercase}
+.fb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:2px;flex:1}
+.fb b{font-size:19px}
+.fb small{color:#6a6788;font-size:13px;min-height:2.6em}
+.fpr{font-size:17px;font-weight:700;margin-top:8px}
+.fb em{font-style:normal;color:#8a6d33;font-weight:700;font-size:17px}
+.fb em small{display:inline;min-height:0;color:inherit;font-size:12px}
+.fv{font-style:normal;font-size:11px;line-height:1.35;color:#77749a;margin-top:auto;padding-top:10px}
+.fnote{font-size:12px;color:#6a6788;margin:12px 2px 0}
+/* Leistungsleiste */
+.trust{max-width:1240px;margin:28px auto 8px;padding:0 max(4vw,12px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.trust div{padding:14px 4px;border-top:2px solid var(--gold)}
+.trust b{display:block;font-size:18px}.trust span{font-size:14px;color:var(--mut)}
+@media(max-width:800px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.finder{margin-top:-28px}.fcards{grid-auto-columns:78%}}
+/* Daumenleiste am Handy */
+.mbar{display:none}
+@media(max-width:800px){
+ .mbar{display:grid;grid-template-columns:1.6fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 -6px 24px rgba(20,18,40,.18)}
+ .mbar .btn{min-width:0;min-height:48px;font-size:16px}
+ body{padding-bottom:76px}
+ .hero .row .btn{flex:1 1 100%}
+}
+@media(max-width:900px){
+ .hero-pic{width:100%;justify-self:stretch;height:52vw;min-height:200px;max-height:340px}
+ .hero-txt{padding:0 20px 64px;width:100%}
+ .hero .k .w{height:34px}.hero .k img{height:20px}.hero .k i{height:34px}
+ .hero h1{margin:18px 0 10px}
+ .hero p{font-size:17px;margin-bottom:14px}
+ .hero .date{margin-bottom:20px}
+ .hero small{display:none}
+ nav.top .cta{display:none}
+}
+/* helle Bänder: Variablen und Linien umstellen */
+.band:not(.dark2):not(.offer){--mut:#5e5b7a}
+.band:not(.dark2):not(.offer) :is(.kopt,.kchk label,.mcard,.lines li){border-color:#d9d6e6;background:#fff}
+.band:not(.dark2):not(.offer) .kopt.on{border-color:var(--gold);background:#f8f3ea}
+.band:not(.dark2):not(.offer) .ksw{border-color:#d9d6e6}
+.band:not(.dark2):not(.offer) :is(.spec th,.spec td){border-top-color:#e4e2ee}
+.band:not(.dark2):not(.offer) :is(.kgrp,.kpreis b,.mcard i,.lines a:hover){color:#8a6d33}
+.band:not(.dark2):not(.offer) .ksum{background:var(--soft);border-radius:14px;padding:22px}
+.band:not(.dark2):not(.offer) .ksum form.f label{color:#5e5b7a}
+.band:not(.dark2):not(.offer) .kopt:hover,.band:not(.dark2):not(.offer) .mcard:hover{border-color:var(--gold)}

@@ -33,6 +33,31 @@ modelle = json.loads((ROOT / "content" / "modelle.json").read_text("utf-8"))
 angebote = [json.loads(p.read_text("utf-8")) for p in sorted((ROOT / "content" / "angebote").glob("*.json"))]
 staedte = [json.loads(p.read_text("utf-8")) for p in sorted((ROOT / "content" / "staedte").glob("*.json"))]
 
+
+# Schnellwahl "Finder" für die Startseite (wie Flugsuche: Kategorie wählen, Ergebnis sehen)
+FINDER_KAT = {"tivoli": "suv", "korando": "suv", "torres": "suv hybrid", "actyon": "suv hybrid", "rexton": "suv zug",
+              "musso": "pickup zug", "musso-ev": "pickup elektro", "torres-evx": "suv elektro"}
+FINDER_BILD = {"tivoli": "tivoli-nomad.jpg", "torres": "torres.jpg", "rexton": "rexton.jpg", "musso": "musso.jpg", "musso-ev": "mussoev.jpg"}
+FINDER_RATE = {"tivoli": ("199 €", "angebot-tivoli-nomad.html")}
+FINDER_REIHE = ["tivoli", "korando", "torres", "actyon", "torres-evx", "rexton", "musso", "musso-ev"]
+_fk = {}
+for kp in (ROOT / "content" / "konfigurator").glob("*.json"):
+    kd = json.loads(kp.read_text("utf-8"))
+    ab = min((l["preis"] if l.get("inkl_ueberfuehrung") else l["preis"] + kd["ueberfuehrung"]) for l in kd["linien"])
+    _fk[kd["id"]] = (kd, ab)
+def _karte(i):
+    kd, ab = _fk[i]
+    bild = FINDER_BILD.get(i)
+    pic = f'<img src="assets/img/{bild}" alt="KGM {esc(kd["modell"])}" loading="lazy">' if bild else f'<span class="ph">{esc(kd["modell"])}</span>'
+    rate = FINDER_RATE.get(i)
+    rate_html = f'<em>oder {rate[0]}<small> mtl.*</small></em>' if rate else ""
+    ziel = rate[1] if rate else f'konfigurator-{i}.html'
+    return (f'<a class="fcard" data-k="{FINDER_KAT.get(i, "suv")}" href="{ziel}"><div class="fp">{pic}</div>'
+            f'<div class="fb"><b>{esc(kd["modell"])}</b><small>{esc(kd.get("kurz", ""))}</small>'
+            f'<span class="fpr">ab {format(ab, ",").replace(",", ".")} €</span>{rate_html}'
+            f'<i class="fv">{esc(kd.get("verbrauch", ""))}</i></div></a>')
+finder_html = "".join(_karte(i) for i in FINDER_REIHE if i in _fk)
+
 modell_namen = [a["modell"] for a in angebote] + [m["name"] for m in modelle] + ["Gebrauchtwagen"]
 buchung = site.get("buchung_url") or ""
 formular = fill(T("formular.html"), {
@@ -106,6 +131,7 @@ for p in sorted((ROOT / "pages").glob("*.html")):
         f = ROOT / "assets" / "img" / (m.group(1) + ".jpg")
         return (f'<a class="pic" href="angebot-{m.group(1)}.html"><img src="assets/img/{m.group(1)}.jpg" alt="KGM {m.group(1).replace("-", " ").title()}"></a>') if f.exists() else ""
     body = re.sub(r"\{\{bild:([a-z0-9-]+)\}\}", _bild, body)
+    body = body.replace("{{finder}}", finder_html)
     body = body.replace("{{modelle}}", modell_html).replace("{{formular}}", formular)
     gebaut.append(seite(p.name, meta.get("titel", site["firma"]), meta.get("beschreibung", ""), body))
 
