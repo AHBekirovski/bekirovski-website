@@ -48,13 +48,13 @@ nav.top .cta{min-width:0;min-height:38px;font-size:14px;padding:0 16px}
 .env{font-size:13px;color:var(--mut);margin:24px 0 0;max-width:60em}
 
 /* Startbild */
-.hero{position:relative;min-height:calc(100svh - 92px);display:grid;place-items:center;text-align:center;padding:48px max(5vw,16px);background:radial-gradient(120% 80% at 50% 110%,#4a4573 0,var(--ast) 55%,var(--ast2) 100%)}
-.hero .k{display:flex;align-items:center;justify-content:center;gap:22px;margin-bottom:40px}
-.hero .k img{height:44px;width:auto}.hero .k .w{height:58px}.hero .k i{width:1px;height:64px;background:rgba(255,255,255,.55)}
-.hero h1{font-size:clamp(36px,6vw,64px);margin:0 0 14px}
-.hero p{color:var(--mut);font-size:18px;max-width:34em;margin:0 auto 32px}
-.hero .row{justify-content:center}
-.hero small{display:block;margin-top:36px;color:var(--gold);font-size:14px}
+.hero{position:relative;min-height:calc(100svh - 92px);display:grid;grid-template-columns:62% 38%;align-items:center;background:var(--ast);overflow:hidden}
+.hero .k{display:flex;align-items:center;gap:18px;margin-bottom:10px}
+.hero .k img{height:26px;width:auto}.hero .k .w{height:44px}.hero .k i{width:1px;height:44px;background:rgba(255,255,255,.4)}
+.hero h1{font-size:clamp(36px,4.6vw,60px);margin:28px 0 14px;letter-spacing:-.02em}
+.hero p{color:#E6E5EA;font-size:19px;font-weight:400;margin:0 0 22px}
+.hero .row{justify-content:flex-start}
+.hero small{display:block;margin-top:28px;color:var(--mut);font-size:13px;max-width:30em}
 
 /* Modell-Vollbild */
 .model{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:clamp(72px,10vh,120px) max(5vw,16px) 40px;background:var(--ast) center/cover no-repeat;isolation:isolate}
@@ -135,3 +135,17 @@ nav.top .korea img{height:20px;width:auto;border-radius:2px}
 .faq details[open] summary::after{content:"–"}
 .faq details p{margin:0 0 14px;color:var(--mut)}
 @media(max-width:360px){nav.top{gap:8px;padding-left:12px;padding-right:12px}nav.top .cta{font-size:12px;padding:0 8px}nav.top .logo img{height:14px}nav.top .logo .w{height:18px}}
+
+/* Startbild wie Portal-Titelbilder: Torres-Scheinwerfer links, Text rechts */
+.hero-pic{position:absolute;inset:0 38% 0 0;background:url('../img/hero-torres.jpg') 62% 45%/cover no-repeat}
+.hero-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(47,44,77,0) 55%,var(--ast) 100%)}
+.hero-txt{grid-column:2;position:relative;padding:48px max(4vw,20px) 48px 0}
+.hero .vh{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0}
+.hero .date{color:#D9C3A5;font-weight:500;font-size:15px;letter-spacing:.28em;margin:4px 0 30px}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;min-height:0}
+ .hero-pic{position:relative;inset:auto;height:46vw;min-height:220px}
+ .hero-pic::after{background:linear-gradient(180deg,rgba(47,44,77,0) 55%,var(--ast) 100%)}
+ .hero-txt{grid-column:1;padding:10px 20px 44px}
+ .hero .row .btn{min-width:0;flex:1 1 220px}
+}
