@@ -211,3 +211,4 @@ nav.top .cta{white-space:nowrap;flex-shrink:0}
 
 .offer.rate .price small{font-size:.32em;font-weight:600;margin-left:.15em;color:inherit}
 .offer.rate .price span{font-size:1.05rem;margin-top:.6em;line-height:1.35;display:block}
+.hero-deal{margin:22px 0 0}.hero-deal a{display:inline-flex;flex-direction:column;gap:2px;padding:14px 20px;border:2px solid var(--gold);border-radius:10px;color:#fff;text-decoration:none;line-height:1.2}.hero-deal a b{color:var(--gold);font-size:1.9rem;font-weight:700}.hero-deal a span{font-size:.95rem;color:var(--mut)}.hero-deal a:hover{background:rgba(193,164,110,.12)}
