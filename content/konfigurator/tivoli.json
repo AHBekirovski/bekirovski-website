@@ -32,6 +32,30 @@
    "gruppe": ""
   },
   {
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "ADE",
+    "EBL",
+    "LAK",
+    "BAS"
+   ],
+   "serie": [],
+   "gruppe": "",
+   "highlights": [
+    "Keyless-Go mit Start-/Stopp-Knopf",
+    "Einparkhilfe vorn und hinten",
+    "Totwinkel-, Spurwechsel- und Querverkehrsassistent",
+    "18\"-Leichtmetallfelgen in Schwarz",
+    "Sitzbezüge in Kunstleder",
+    "LED-Haupt- und Nebelscheinwerfer"
+   ],
+   "id": "nomad-plus",
+   "name": "Nomad Plus",
+   "untertitel": "Sondermodell – 1.5 T-GDi, 6-Gang-Schaltgetriebe, Frontantrieb",
+   "preis": 21190
+  },
+  {
    "id": "core",
    "name": "CORE",
    "untertitel": "1.5 T-GDi Benziner",

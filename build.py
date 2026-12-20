@@ -34,29 +34,66 @@ angebote = [json.loads(p.read_text("utf-8")) for p in sorted((ROOT / "content" /
 staedte = [json.loads(p.read_text("utf-8")) for p in sorted((ROOT / "content" / "staedte").glob("*.json"))]
 
 
-# Schnellwahl "Finder" für die Startseite (wie Flugsuche: Kategorie wählen, Ergebnis sehen)
-FINDER_KAT = {"tivoli": "suv", "korando": "suv", "torres": "suv hybrid", "actyon": "suv hybrid", "rexton": "suv zug",
-              "musso": "pickup zug", "musso-ev": "pickup elektro", "torres-evx": "suv elektro"}
-FINDER_BILD = {"tivoli": "tivoli-nomad.jpg", "korando": "korando.jpg", "actyon": "actyon.jpg", "torres-evx": "torres-evx.jpg", "torres": "torres.jpg", "rexton": "rexton.jpg", "musso": "musso.jpg", "musso-ev": "mussoev.jpg"}
-FINDER_RATE = {"tivoli": ("199 €", "angebot-tivoli-nomad.html")}
-FINDER_REIHE = ["tivoli", "korando", "torres", "actyon", "torres-evx", "rexton", "musso", "musso-ev"]
+# Schnellwahl "Finder" für die Startseite: oben Nomad-Sondermodelle, darunter alle Modelle
 _fk = {}
 for kp in (ROOT / "content" / "konfigurator").glob("*.json"):
     kd = json.loads(kp.read_text("utf-8"))
-    ab = min((l["preis"] if l.get("inkl_ueberfuehrung") else l["preis"] + kd["ueberfuehrung"]) for l in kd["linien"])
-    _fk[kd["id"]] = (kd, ab)
-def _karte(i):
-    kd, ab = _fk[i]
-    bild = FINDER_BILD.get(i)
-    pic = f'<img src="assets/img/{bild}" alt="KGM {esc(kd["modell"])}" loading="lazy">' if bild else f'<span class="ph">{esc(kd["modell"])}</span>'
-    rate = FINDER_RATE.get(i)
-    rate_html = f'<em>oder {rate[0]}<small> mtl.*</small></em>' if rate else ""
-    ziel = rate[1] if rate else f'konfigurator-{i}.html'
-    return (f'<a class="fcard" data-k="{FINDER_KAT.get(i, "suv")}" href="{ziel}"><div class="fp">{pic}</div>'
-            f'<div class="fb"><b>{esc(kd["modell"])}</b><small>{esc(kd.get("kurz", ""))}</small>'
-            f'<span class="fpr">ab {format(ab, ",").replace(",", ".")} €</span>{rate_html}'
-            f'<i class="fv">{esc(kd.get("verbrauch", ""))}</i></div></a>')
-finder_html = "".join(_karte(i) for i in FINDER_REIHE if i in _fk)
+    _fk[kd["id"]] = kd
+def _end(kd, l):
+    return l["preis"] if l.get("inkl_ueberfuehrung") else l["preis"] + kd["ueberfuehrung"]
+def _ab(mid, nur=None, ohne=("nomad", "nomad-plus", "h-nomad")):
+    kd = _fk[mid]
+    ls = [l for l in kd["linien"] if (nur is None or l["id"] in nur) and (nur is not None or l["id"] not in ohne)]
+    return min(_end(kd, l) for l in ls)
+def _eur(x):
+    return format(x, ",").replace(",", ".") + " €"
+TV = "Kraftstoffverbrauch kombiniert"
+FINDER_NOMAD = [
+    dict(name="Tivoli Nomad", sub="163 PS, Schaltgetriebe", ab=_ab("tivoli", ["nomad"]), bild="tivoli-nomad.jpg", ziel="angebot-tivoli-nomad.html", kat="suv",
+         rate="199 €", v="Tivoli Nomad 1.5 T-GDi 6MT 2WD: " + TV + " 7,1 l/100 km; CO₂-Emissionen kombiniert 162 g/km; CO₂-Klasse F."),
+    dict(name="Tivoli Nomad Plus", sub="Mit LED, Keyless-Go, 18\"-Felgen", ab=_ab("tivoli", ["nomad-plus"]), bild="tivoli-nomad.jpg", ziel="konfigurator-tivoli.html?linie=nomad-plus", kat="suv",
+         v="Tivoli Nomad Plus 1.5 T-GDi 6MT 2WD: " + TV + " 7,1 l/100 km; CO₂-Emissionen kombiniert 162 g/km; CO₂-Klasse F."),
+    dict(name="Korando Nomad", sub="Familien-SUV, 163 PS", ab=_ab("korando", ["nomad"]), bild="korando.jpg", ziel="konfigurator-korando.html?linie=nomad", kat="suv",
+         v="Korando Benzin 2WD 6MT: " + TV + " 8,7–7,7 l/100 km; CO₂-Emissionen kombiniert 199–176 g/km; CO₂-Klasse G."),
+    dict(name="Korando Nomad Plus", sub="Zweifarbig, 19\"-Felgen", ab=_ab("korando", ["nomad-plus"]), bild="korando.jpg", ziel="konfigurator-korando.html?linie=nomad-plus", kat="suv",
+         v="Korando Benzin 2WD 6MT: " + TV + " 8,7–7,7 l/100 km; CO₂-Emissionen kombiniert 199–176 g/km; CO₂-Klasse G."),
+    dict(name="Torres Nomad", sub="163 PS, Schaltgetriebe", ab=_ab("torres", ["nomad"]), bild="torres.jpg", ziel="konfigurator-torres.html?linie=nomad", kat="suv",
+         v="Torres Benzin 2WD 6MT: " + TV + " 7,9 l/100 km; CO₂-Emissionen kombiniert 180 g/km; CO₂-Klasse G."),
+    dict(name="Torres Hybrid Nomad", sub="Vollhybrid, 204 PS, Automatik", ab=_ab("torres", ["h-nomad"]), bild="torres.jpg", ziel="konfigurator-torres.html?linie=h-nomad", kat="suv hybrid",
+         v="Torres Hybrid 2WD AT: " + TV + " 6,1 l/100 km; CO₂-Emissionen kombiniert 139 g/km; CO₂-Klasse E."),
+    dict(name="Torres EVX Nomad", sub="Vollelektrisch, 503 km", ab=_ab("torres-evx", ["nomad"]), bild="torres-evx.jpg", ziel="angebot-torres-evx-nomad.html", kat="suv elektro",
+         v="Torres EVX: Stromverbrauch kombiniert 19,3 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A."),
+]
+def _m(mid, **k):
+    kd = _fk[mid]
+    d = dict(name=kd["modell"], sub=kd.get("kurz", ""), ab=_ab(mid), ziel=f"konfigurator-{mid}.html", v=kd.get("verbrauch", ""))
+    d.update(k); return d
+FINDER_MODELLE = [
+    _m("tivoli", bild="tivoli-nomad.jpg", kat="suv"),
+    _m("korando", bild="korando.jpg", kat="suv"),
+    _m("torres", bild="torres.jpg", kat="suv hybrid"),
+    _m("actyon", bild="actyon.jpg", kat="suv hybrid"),
+    _m("torres-evx", bild="torres-evx.jpg", kat="suv elektro"),
+    dict(name="Torres EVX Cargo Van", sub="Elektro-Transporter für Gewerbe, ca. 2.000 l", ab=38990 + 1490, bild="cargo-van.jpg", ziel="#probefahrt", m="Torres EVX Cargo Van", kat="elektro gewerbe",
+         v="Torres EVX Cargo Van: Stromverbrauch kombiniert 19,7 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 498 km (WLTP)."),
+    _m("rexton", bild="rexton.jpg", kat="suv zug"),
+    _m("musso", sub="Diesel-Pick-up, bis 3,5 t Anhängelast", ab=_ab("musso", ["core", "lux"]), bild="musso.jpg", kat="pickup zug",
+       v="Musso: " + TV + " 9,6–9,1 l/100 km; CO₂-Emissionen kombiniert 252–238 g/km; CO₂-Klasse G."),
+    _m("musso", name="Musso Grand", sub="Pick-up mit langer Ladefläche", ab=_ab("musso", ["g-core", "g-lux"]), bild="musso-grand.jpg", ziel="konfigurator-musso.html?linie=g-core", kat="pickup zug",
+       v=[l for l in _fk["musso"]["linien"] if l["id"] == "g-core"][0].get("verbrauch", "")),
+    _m("musso-ev", bild="mussoev.jpg", kat="pickup elektro"),
+]
+def _karte(c, nomad=False):
+    rate = f'<em>oder {c["rate"]}<small> mtl.*</small></em>' if c.get("rate") else ""
+    tag = '<span class="fbadge">Sondermodell</span>' if nomad else ""
+    dm = f' data-m="{esc(c["m"])}"' if c.get("m") else ""
+    return (f'<a class="fcard" data-k="{c.get("kat", "suv")}" href="{c["ziel"]}"{dm}><div class="fp"><img src="assets/img/{c["bild"]}" alt="KGM {esc(c["name"])}" loading="lazy">{tag}</div>'
+            f'<div class="fb"><b>{esc(c["name"])}</b><small>{esc(c["sub"])}</small>'
+            f'<span class="fpr">ab {_eur(c["ab"])}</span>{rate}'
+            f'<i class="fv">{esc(c["v"])}</i></div></a>')
+finder_html = ('<h3 class="fsec">Nomad-Sondermodelle <small>solange der Vorrat reicht</small></h3><div class="fcards f4">'
+               + "".join(_karte(c, True) for c in FINDER_NOMAD) + '</div>'
+               + '<h3 class="fsec">Alle Modelle</h3><div class="fcards f5">' + "".join(_karte(c) for c in FINDER_MODELLE) + '</div>')
 
 modell_namen = [a["modell"] for a in angebote] + [m["name"] for m in modelle] + ["Gebrauchtwagen"]
 buchung = site.get("buchung_url") or ""

@@ -8,6 +8,52 @@
  "pruefen": true,
  "linien": [
   {
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "EBL",
+    "ADE",
+    "BAS",
+    "LAK"
+   ],
+   "serie": [],
+   "gruppe": "",
+   "highlights": [
+    "Lenkradheizung",
+    "Navigation mit 9,2\"-Touchscreen, DAB+",
+    "Apple CarPlay und Android Auto",
+    "Fahrassistenzsysteme",
+    "Digitales Instrumentendisplay"
+   ],
+   "id": "nomad",
+   "name": "Nomad",
+   "untertitel": "Sondermodell – 1.5 T-GDi, 6-Gang-Schaltgetriebe, Frontantrieb",
+   "preis": 22990
+  },
+  {
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "EBL",
+    "ADE",
+    "BAS",
+    "LAK"
+   ],
+   "serie": [],
+   "gruppe": "",
+   "highlights": [
+    "Zweifarblackierung mit schwarzem Dach, Spiegeln und Kühlergrill",
+    "Keyless-Go mit Start-/Stopp-Knopf",
+    "19\"-Leichtmetallfelgen in Schwarz",
+    "Sitzbezüge Stoff/Kunstleder",
+    "LED-Haupt- und Nebelscheinwerfer"
+   ],
+   "id": "nomad-plus",
+   "name": "Nomad Plus",
+   "untertitel": "Sondermodell – zweifarbig, 19\"-Felgen in Schwarz",
+   "preis": 25490
+  },
+  {
    "id": "core",
    "name": "CORE",
    "untertitel": "1.5 T-GDi Benziner",

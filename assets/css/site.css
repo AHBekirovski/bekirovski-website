@@ -381,3 +381,16 @@ footer .bot{border-top-color:#e4e2ee}
 @media(min-width:801px){.fcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:1500px){.fcards{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media(max-width:800px){.model{min-height:72svh;background-size:cover}}
+.fsec{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-t);margin:8px 0 12px}
+.fsec small{text-transform:none;letter-spacing:0;color:var(--mut);font-weight:500;margin-left:8px;font-size:13px}
+.fsec:not(:first-child){margin-top:34px}
+.fp{position:relative}
+.fbadge{position:absolute;left:10px;top:10px;background:var(--gold);color:var(--ast);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+@media(min-width:801px){.fcards.f4{grid-template-columns:repeat(4,minmax(0,1fr))}.fcards.f5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:801px) and (max-width:1100px){.fcards.f5{grid-template-columns:repeat(3,minmax(0,1fr))}.fcards.f4{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fb b{font-size:20px}
+/* Kopfzeile: links nur Bekirovski | KGM, Made in Korea rechts bei der Navigation */
+nav.top .logo{margin-right:auto}
+nav.top .korea{margin-right:0;margin-left:0}
+nav.top > ul{margin-left:auto}
+#fcards .fcards[hidden],#fcards .fsec[hidden]{display:none}

@@ -7,6 +7,31 @@
  "verbrauch": "Torres 1.5 T-GDi: Kraftstoffverbrauch kombiniert 9,0–7,9 l/100 km; CO₂-Emissionen kombiniert 205–180 g/km; CO₂-Klasse G. Torres Hybrid: Kraftstoffverbrauch kombiniert 6,1 l/100 km; CO₂-Emissionen kombiniert 139 g/km; CO₂-Klasse E.",
  "linien": [
   {
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "LAK",
+    "BAS",
+    "ADE",
+    "GAO",
+    "EBL"
+   ],
+   "serie": [],
+   "gruppe": "1.5 T-GDi Benziner, 163 PS",
+   "highlights": [
+    "2× 12,3\"-Panorama-Display",
+    "Lenkradheizung",
+    "Keyless-Go",
+    "Apple CarPlay und Android Auto",
+    "Fahrassistenzsysteme"
+   ],
+   "id": "nomad",
+   "name": "Nomad",
+   "untertitel": "Sondermodell – 1.5 T-GDi, 6-Gang-Schaltgetriebe, Frontantrieb",
+   "preis": 28990,
+   "verbrauch": "Torres Nomad 1.5 T-GDi 6MT 2WD: Kraftstoffverbrauch kombiniert 7,9 l/100 km; CO₂-Emissionen kombiniert 180 g/km; CO₂-Klasse G."
+  },
+  {
    "id": "core",
    "name": "Core",
    "untertitel": "Benziner, Schaltgetriebe",
@@ -86,6 +111,31 @@
    "highlights": [],
    "gruppe": "1.5 T-GDi Benziner, 163 PS",
    "verbrauch": "Torres 1.5 T-GDi: Kraftstoffverbrauch kombiniert 9,0–7,9 l/100 km; CO₂-Emissionen kombiniert 205–180 g/km; CO₂-Klasse G."
+  },
+  {
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "LAK",
+    "BAS",
+    "ADE",
+    "GAO",
+    "EBL"
+   ],
+   "serie": [],
+   "gruppe": "Dual-Tech-Hybrid, 204 PS",
+   "highlights": [
+    "2× 12,3\"-Panorama-Display",
+    "Lenkradheizung",
+    "Keyless-Go",
+    "Apple CarPlay und Android Auto",
+    "Fahrassistenzsysteme"
+   ],
+   "id": "h-nomad",
+   "name": "Hybrid Nomad",
+   "untertitel": "Sondermodell – Dual-Tech-Hybrid, 204 PS, Automatik",
+   "preis": 32990,
+   "verbrauch": "Torres Hybrid Nomad: Kraftstoffverbrauch kombiniert 6,1 l/100 km; CO₂-Emissionen kombiniert 139 g/km; CO₂-Klasse E."
   },
   {
    "id": "h-bliss",

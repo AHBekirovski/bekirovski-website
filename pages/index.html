@@ -23,9 +23,10 @@
         <button role="tab" aria-selected="false" data-f="elektro">Elektro</button>
         <button role="tab" aria-selected="false" data-f="hybrid">Hybrid</button>
         <button role="tab" aria-selected="false" data-f="zug">3,5 t ziehen</button>
+        <button role="tab" aria-selected="false" data-f="gewerbe">Gewerbe</button>
       </div>
     </div>
-    <div class="fcards" id="fcards">{{finder}}</div>
+    <div id="fcards">{{finder}}</div>
     <p class="fnote">Alle Preise inkl. 19 % MwSt. und Überführung. * Finanzierungsbeispiel siehe <a href="angebot-tivoli-nomad.html">Angebot Tivoli Nomad</a>.</p>
   </div>
 </section>
@@ -38,7 +39,7 @@
 </section>
 <script>
 {const t=document.querySelectorAll('.ftabs button'),c=document.querySelectorAll('.fcard');
-t.forEach(b=>b.addEventListener('click',()=>{t.forEach(x=>x.setAttribute('aria-selected',x===b));const f=b.dataset.f;c.forEach(k=>k.hidden=f&&!k.dataset.k.split(' ').includes(f));}));}
+t.forEach(b=>b.addEventListener('click',()=>{t.forEach(x=>x.setAttribute('aria-selected',x===b));const f=b.dataset.f;c.forEach(k=>k.hidden=f&&!k.dataset.k.split(' ').includes(f));document.querySelectorAll('#fcards .fcards').forEach(g=>{const leer=![...g.children].some(x=>!x.hidden);g.hidden=leer;g.previousElementSibling.hidden=leer;});}));}
 </script>
 
 
