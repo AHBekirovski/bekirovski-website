@@ -674,3 +674,6 @@ footer .mik{display:inline-flex;align-items:center;gap:6px}footer .mik img{borde
 .siegel.klein img{width:70%;margin:1px 0 3px}
 .siegel.klein b{font-size:6.5px;letter-spacing:.08em}
 .fp .siegel.klein img{width:70%;height:auto;object-fit:contain}
+/* Wimpel immer oben links wie auf den großen Bildern; Sondermodell-Etikett nach oben rechts */
+.siegel.klein{left:12px;right:auto}
+.fbadge{left:auto;right:10px;top:10px;z-index:4;box-shadow:0 2px 8px rgba(0,0,0,.18)}
