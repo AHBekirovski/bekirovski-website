@@ -86,8 +86,8 @@ def _m(mid, **k):
 FINDER_MODELLE = [
     _m("tivoli", bild="tivoli-nomad.jpg", kat="suv", sofi=True),
     _m("korando", bild="korando.jpg", kat="suv"),
-    _m("torres", bild="torres.jpg", kat="suv hybrid"),
-    _m("actyon", bild="actyon.jpg", kat="suv hybrid"),
+    _m("torres", bild="torres-karte.jpg", kat="suv hybrid"),
+    _m("actyon", bild="actyon-karte.jpg", kat="suv hybrid"),
     _m("torres-evx", bild="torres-evx.jpg", kat="suv elektro"),
     dict(name="Torres EVX Cargo Van", sub="Elektro-Transporter für Gewerbe, ca. 2.000 l", ab=38990 + 1490, uf=1490, bild="cargo-van.jpg", ziel="#probefahrt", m="Torres EVX Cargo Van", kat="elektro gewerbe",
          v="Torres EVX Cargo Van: Stromverbrauch kombiniert 19,7 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 498 km (WLTP)."),
