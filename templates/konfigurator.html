@@ -49,7 +49,7 @@ function render(){
   Object.keys(S.opt).forEach(function(k){var o=O(k); (o.requires||[]).forEach(function(r){if(!has(r)) delete S.opt[k]})});
   var html='',grp=null;
   D.linien.forEach(function(x){ if(x.gruppe&&x.gruppe!==grp){grp=x.gruppe; html+='<p class="kgrp">'+x.gruppe+'</p>'}
-    html+='<button type="button" class="kopt'+(x.id===S.linie?' on':'')+'" data-l="'+x.id+'"><b>'+x.name+'</b><small>'+x.untertitel+'</small><span>'+(x.inkl_ueberfuehrung&&x.id==='nomad'?'':'ab ')+eur(endpreis(x))+'<i>inkl. Überführung</i></span></button>'});
+    html+='<button type="button" class="kopt'+(x.id===S.linie?' on':'')+'" data-l="'+x.id+'"><b>'+x.name+'</b><small>'+x.untertitel+'</small><span>'+(x.inkl_ueberfuehrung&&x.id==='nomad'?'':'ab ')+eur(endpreis(x))+'<i>'+(x.inkl_ueberfuehrung?'inkl. Überführung':'UPE&nbsp;'+eur(x.preis).replace(' ','&nbsp;')+'<br>+&nbsp;'+eur(UF).replace(' ','&nbsp;')+' Überführung &amp; Zulassung')+'</i></span></button>'});
   $('k-linien').innerHTML=html;
   $('k-info').textContent=l.info||'';
   $('k-high').innerHTML=l.highlights&&l.highlights.length?'<p class="sub">Serienausstattung '+l.name+' (Auszug)</p><ul class="lines">'+l.highlights.map(function(h){return '<li>'+h+'</li>'}).join('')+'</ul>':'<p class="env">Die Serienausstattung der Linie '+l.name+' finden Sie in der <a href="https://www.kgm.de/broschueren" target="_blank" rel="noopener">KGM-Broschüre</a>.</p>';
@@ -67,7 +67,7 @@ function render(){
   if(f.metallic&&!metSerie){summe+=MP; liste.push('Metallic-Lackierung: '+eur(MP))}
   opts.forEach(function(o){if(S.opt[o.id]){summe+=o.preis; liste.push(o.name+': '+(o.preis?eur(o.preis):'ohne Aufpreis'))}});
   serieOpts.forEach(function(o){liste.push(o.name+': Serie')});
-  if(!l.inkl_ueberfuehrung&&UF){summe+=UF; liste.push('Überführung inkl. Zulassung: '+eur(UF))}
+  if(!l.inkl_ueberfuehrung&&UF){summe+=UF; liste.push('Überführung &amp; Zulassung: '+eur(UF))}
   D.extras.forEach(function(e){if(S.ext[e.id]) liste.push(e.name)});
   S.liste=liste; S.summe=summe;
   $('k-liste').innerHTML=liste.map(function(x){return '<li>'+x+'</li>'}).join('');
