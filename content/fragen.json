@@ -1,0 +1,125 @@
+{
+ "hinweis": "Fragen mit \"offen\": true werden NICHT veröffentlicht, bis die Antwort geprüft ist. Danach \"offen\" auf false setzen.",
+ "fragen": [
+  {
+   "gruppe": "Marke KGM",
+   "frage": "Was ist KGM?",
+   "antwort": "KGM steht für KG Mobility, den südkoreanischen Hersteller, der bis 2023 SsangYong hieß. 2022 hat die koreanische KG Group das Unternehmen übernommen, seit März 2023 trägt es den Namen KG Mobility. KGM baut vor allem SUVs und Pick-ups, als Diesel, Hybrid und vollelektrisch."
+  },
+  {
+   "gruppe": "Marke KGM",
+   "frage": "Ist KGM eine chinesische Marke?",
+   "antwort": "Nein. KGM ist eine südkoreanische Marke mit koreanischem Eigentümer. Die Fahrzeuge werden im Werk Pyeongtaek gebaut, rund 60 Kilometer südlich von Seoul. Bei den Elektromodellen stammt die Batterie vom Zulieferer BYD, einem der größten Batteriehersteller der Welt."
+  },
+  {
+   "gruppe": "Marke KGM",
+   "frage": "Wo werden KGM-Fahrzeuge gebaut?",
+   "antwort": "In Südkorea, im Werk Pyeongtaek in der Provinz Gyeonggi. Das Werk gibt es seit 1979, dort entstanden schon die SsangYong-Modelle."
+  },
+  {
+   "gruppe": "Marke KGM",
+   "frage": "Was ist aus SsangYong geworden?",
+   "antwort": "SsangYong heißt seit 2023 KGM. Es ist derselbe Hersteller mit denselben Werken, nur mit neuem Eigentümer und neuem Namen. Als KGM-Vertragshändler betreuen wir auch Fahrer älterer SsangYong-Modelle."
+  },
+  {
+   "gruppe": "Anhängelast",
+   "frage": "Welcher KGM darf 3,5 Tonnen ziehen?",
+   "antwort": "Der Rexton und der Musso mit Automatikgetriebe und Allradantrieb dürfen Anhänger bis 3,5 Tonnen (gebremst) ziehen. Das passt für Wohnwagen, Pferdeanhänger und Boote. Der genaue Wert für Ihr Fahrzeug steht in der Zulassungsbescheinigung Teil 1 in den Feldern O.1 und O.2.",
+   "verbrauch": "Rexton Lux 2.2 e-XDi 4WD: Kraftstoffverbrauch kombiniert 8,2 l/100 km; CO₂-Emissionen kombiniert 216 g/km; CO₂-Klasse G. Musso: Verbrauchsangaben folgen."
+  },
+  {
+   "gruppe": "Anhängelast",
+   "frage": "Wie viel darf der Torres EVX ziehen?",
+   "antwort": "Der vollelektrische Torres EVX darf Anhänger bis 1.500 kg (gebremst) ziehen."
+  },
+  {
+   "gruppe": "Anhängelast",
+   "frage": "Wie viel darf der Torres Hybrid ziehen?",
+   "antwort": "",
+   "offen": true
+  },
+  {
+   "gruppe": "Anhängelast",
+   "frage": "Wie viel darf der Musso EV ziehen?",
+   "antwort": "",
+   "offen": true
+  },
+  {
+   "gruppe": "Elektro",
+   "frage": "Welche Batterie hat der Torres EVX?",
+   "antwort": "Der Torres EVX hat seit dem Modelljahr 2026 eine Lithium-Eisenphosphat-Batterie (LFP) mit 80,6 kWh von BYD, die sogenannte Blade-Batterie. LFP-Batterien gelten als robust und langlebig. Die Reichweite liegt bei 503 km nach WLTP.",
+   "verbrauch": "Torres EVX: Stromverbrauch kombiniert 19,3 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 503 km (WLTP)."
+  },
+  {
+   "gruppe": "Elektro",
+   "frage": "Wie schnell lädt der Torres EVX?",
+   "antwort": "An der Schnellladesäule (DC) lädt der Torres EVX mit bis zu 120 kW, an der Wallbox (AC) mit bis zu 11 kW."
+  },
+  {
+   "gruppe": "Elektro",
+   "frage": "Was kostet der Torres EVX Nomad?",
+   "antwort": "Das Sondermodell Torres EVX Nomad bieten wir für 34.990 € an, inklusive 19 % MwSt. und Überführung. Privatpersonen können bis zu 6.000 € E-Auto-Förderung erhalten, sofern die Voraussetzungen erfüllt sind.",
+   "verbrauch": "Torres EVX: Stromverbrauch kombiniert 19,3 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 503 km (WLTP).",
+   "link": [
+    "Zum Angebot",
+    "angebot-torres-evx-nomad.html"
+   ]
+  },
+  {
+   "gruppe": "Garantie und Service",
+   "frage": "Wie lange ist die Garantie bei KGM?",
+   "antwort": "",
+   "offen": true
+  },
+  {
+   "gruppe": "Garantie und Service",
+   "frage": "Wo kann ich meinen KGM warten lassen?",
+   "antwort": "",
+   "offen": true
+  },
+  {
+   "gruppe": "Kauf",
+   "frage": "Wo ist der nächste KGM-Händler bei Köln, Düsseldorf oder Neuss?",
+   "antwort": "Das Autohaus Bekirovski in Dormagen, Emdener Str. 13. Dormagen liegt zwischen Köln, Düsseldorf und Neuss, Sie sind aus allen drei Städten schnell bei uns.",
+   "link": [
+    "Probefahrt vereinbaren",
+    "#probefahrt"
+   ]
+  },
+  {
+   "gruppe": "Kauf",
+   "frage": "Kann ich einen KGM probefahren?",
+   "antwort": "Ja. Vereinbaren Sie einfach einen Termin über das Formular auf dieser Seite oder telefonisch unter 02133-930930. Wir stellen das gewünschte Modell für Sie bereit.",
+   "link": [
+    "Probefahrt vereinbaren",
+    "#probefahrt"
+   ]
+  },
+  {
+   "gruppe": "Kauf",
+   "frage": "Kann ich kaufen, finanzieren oder leasen?",
+   "antwort": "Alle drei. Sie können bar kaufen, finanzieren oder leasen. Wir rechnen Ihnen die Varianten gern persönlich durch."
+  },
+  {
+   "gruppe": "Kauf",
+   "frage": "Nehmen Sie mein altes Auto in Zahlung?",
+   "antwort": "Ja, Fahrzeuge aller Marken. Wir bewerten Ihr Fahrzeug nach DAT und machen Ihnen ein verbindliches Angebot."
+  },
+  {
+   "gruppe": "Kauf",
+   "frage": "Liefern Sie auch außerhalb der Region?",
+   "antwort": "",
+   "offen": true
+  },
+  {
+   "gruppe": "Autohaus",
+   "frage": "Wer steht hinter dem Autohaus Bekirovski?",
+   "antwort": "Das Autohaus Bekirovski ist inhabergeführt. Geschäftsführer Bajram Bekirovski ist seit über 30 Jahren im Autohandel und war in Dormagen bereits SsangYong-Händler. Bei uns sprechen Sie direkt mit dem Inhaber."
+  },
+  {
+   "gruppe": "Autohaus",
+   "frage": "Wann hat das Autohaus geöffnet?",
+   "antwort": "Wir eröffnen im Januar 2027 an der Emdener Str. 13 in Dormagen. Termine vereinbaren wir gern schon jetzt."
+  }
+ ]
+}

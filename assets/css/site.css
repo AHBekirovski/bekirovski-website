@@ -118,4 +118,15 @@ footer .bot{max-width:1240px;margin:36px auto 0;padding-top:18px;border-top:1px 
 /* Made in Korea – fest in der Navigation, auf jeder Seite sichtbar */
 nav.top .korea{display:flex;align-items:center;gap:8px;margin-right:auto;margin-left:6px;padding:5px 10px 5px 6px;border-radius:6px;background:#fff;color:var(--ast);font-size:11px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 nav.top .korea img{height:20px;width:auto;border-radius:2px}
-@media(max-width:600px){nav.top{gap:10px}nav.top .logo{gap:10px}nav.top .logo img{height:16px}nav.top .logo .w{height:20px}nav.top .logo i{height:20px}nav.top .korea{padding:3px 5px 3px 4px;margin-left:0;gap:4px;font-size:7.5px;letter-spacing:.02em;line-height:1.05}nav.top .korea b{width:34px;white-space:normal;font-weight:700}nav.top .korea img{height:14px}nav.top .cta{padding:0 10px;font-size:13px}}
+@media(max-width:600px){nav.top{gap:10px}nav.top .logo{gap:10px}nav.top .logo img{height:16px}nav.top .logo .w{height:20px}nav.top .logo i{height:20px}nav.top .korea{padding:3px 5px 3px 4px;margin-left:0;gap:4px;font-size:7.5px;letter-spacing:.02em;line-height:1.05}nav.top .korea{flex-shrink:0}nav.top .korea b{width:40px;white-space:normal;font-weight:700}nav.top .korea img{height:14px}nav.top .cta{padding:0 10px;font-size:13px}}
+
+/* Fragen und Antworten */
+.faq h2{margin-top:40px}
+.faq details{border-top:1px solid rgba(255,255,255,.15);padding:4px 0}
+.faq details:last-of-type{border-bottom:1px solid rgba(255,255,255,.15)}
+.faq summary{cursor:pointer;list-style:none;padding:14px 32px 14px 0;font-weight:600;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:22px;color:var(--gold)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 14px;color:var(--mut)}
+@media(max-width:360px){nav.top{gap:8px;padding-left:12px;padding-right:12px}nav.top .cta{font-size:12px;padding:0 8px}nav.top .logo img{height:14px}nav.top .logo .w{height:18px}}

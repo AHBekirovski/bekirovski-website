@@ -124,6 +124,32 @@ for s in staedte:
     })
     gebaut.append(seite(s["datei"], s["titel"], s["beschreibung"], inhalt))
 
+# Fragen und Antworten (FAQ) – auch für Google und KI-Suche
+fdat = json.loads((ROOT / "content" / "fragen.json").read_text("utf-8"))
+fragen = [f for f in fdat["fragen"] if not f.get("offen") and f.get("antwort")]
+for f in fdat["fragen"]:
+    if f.get("offen") or not f.get("antwort"):
+        fehler.append(f'Frage noch offen, nicht veröffentlicht: "{f["frage"]}" (content/fragen.json)')
+if fragen:
+    gruppen = list(dict.fromkeys(f["gruppe"] for f in fragen))
+    teile = []
+    for g in gruppen:
+        items = ""
+        for f in [f for f in fragen if f["gruppe"] == g]:
+            extra = f'<p class="env">{esc(f["verbrauch"])}</p>' if f.get("verbrauch") else ""
+            if f.get("link"):
+                extra += f'<p><a class="btn g" href="{esc(f["link"][1])}">{esc(f["link"][0])}</a></p>'
+            items += f'<details><summary>{esc(f["frage"])}</summary><p>{esc(f["antwort"])}</p>{extra}</details>'
+        teile.append(f"<h2>{esc(g)}</h2>{items}")
+    faq_schema = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": f["frage"], "acceptedAnswer": {"@type": "Answer",
+         "text": f["antwort"] + (" " + f["verbrauch"] if f.get("verbrauch") else "")}} for f in fragen]}, ensure_ascii=False)
+    inhalt = (f'<section class="band"><div class="in text faq"><h1>Fragen und Antworten</h1>'
+              f'<p class="sub">Alles Wichtige zu KGM und zum Autohaus Bekirovski in Dormagen.</p>{"".join(teile)}</div></section>'
+              f'<script type="application/ld+json">{faq_schema}</script>{formular}')
+    gebaut.append(seite("fragen.html", "Fragen und Antworten zu KGM | Autohaus Bekirovski Dormagen",
+        "Ist KGM chinesisch? Welcher KGM zieht 3,5 t? Was kostet der Torres EVX? Antworten vom KGM-Vertragshändler in Dormagen.", inhalt))
+
 # Suchmaschinen
 (OUT / "robots.txt").write_text(
     f'User-agent: *\nAllow: /\nSitemap: {site["domain"]}/sitemap.xml\n' if site["live"] else "User-agent: *\nDisallow: /\n", "utf-8")
