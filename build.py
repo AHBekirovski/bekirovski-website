@@ -73,7 +73,7 @@ FINDER_NOMAD = [
 ]
 def _nkarte(c):
     uf = c.get("uf")
-    lis = "".join(f'<li><a href="{z}"><span>{esc(n)}{SOFI if t else ""}</span>{('<em class="nupe">UPE ' + _eur(p-c.get("ufl",{}).get(n,uf)) + '</em>') if uf else ''}<b>ab {_eur(p)}</b></a></li>' for n, p, z, t in c["linien"])
+    lis = "".join(f'<li><a href="{z}"><span>{esc(n)}{SOFI if t else ""}</span><b>{('UPE ' + _eur(p-c.get("ufl",{}).get(n,uf)) + '<small> + ' + _eur(c.get("ufl",{}).get(n,uf)) + ' ÜF</small>') if uf else ('ab ' + _eur(p) + '<small> inkl. ÜF</small>')}</b></a></li>' for n, p, z, t in c["linien"])
     rate = f'<em>Tivoli Nomad oder {c["rate"]}<small> mtl.*</small></em>' if c.get("rate") else ""
     ab = min(p for _, p, _, _ in c["linien"])
     return (f'<div class="fcard nk" data-k="{c["kat"]}"><a class="fp" href="{c["ziel"]}"><img src="assets/img/{c["bild"]}" alt="KGM {esc(c["name"])}" loading="lazy"><span class="fbadge">Sondermodell</span></a>'
