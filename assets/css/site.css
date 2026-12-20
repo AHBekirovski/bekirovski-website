@@ -208,3 +208,6 @@ nav.top .cta{white-space:nowrap;flex-shrink:0}
 .mcard{display:flex;flex-direction:column;gap:6px;padding:22px;border:1px solid rgba(255,255,255,.2);border-radius:10px;text-decoration:none;color:inherit;transition:border-color .2s}
 .mcard:hover{border-color:var(--gold)}
 .mcard b{font-size:24px}.mcard small{color:var(--mut)}.mcard span{margin-top:10px;font-weight:600}.mcard i{font-style:normal;color:var(--gold);margin-top:8px}
+
+.offer.rate .price small{font-size:.32em;font-weight:600;margin-left:.15em;color:inherit}
+.offer.rate .price span{font-size:1.05rem;margin-top:.6em;line-height:1.35;display:block}
