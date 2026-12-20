@@ -556,3 +556,7 @@ footer .mik{display:inline-flex;align-items:center;gap:6px}footer .mik img{borde
 .nlist li b small{display:inline;font-size:12px;font-weight:500;color:#77749a;text-align:left;white-space:nowrap}
 .nlist li b small.u{display:inline;font-size:10.5px;font-weight:600;letter-spacing:.04em;color:#77749a;margin-right:2px}
 .nlist li b small.z{display:block;font-size:11px;font-weight:400;color:#8a879f;text-align:right}
+/* Hinweis bargeldlos */
+.bargeld{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #e6e4ee;border-left:4px solid #b3261e;border-radius:12px;padding:14px 18px;margin:0 0 24px;max-width:820px}
+.bargeld svg{flex:0 0 52px}
+.bargeld b{display:block;font-size:16px;color:#2F2C4D}.bargeld span{display:block;font-size:14.5px;color:#3b3858;line-height:1.5}
