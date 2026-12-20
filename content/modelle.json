@@ -1,6 +1,34 @@
 [
-  {"id":"torres","name":"Torres Hybrid","sub":"Der Abenteurer mit Hybridantrieb.","bild":"assets/img/torres.jpg","pos":"center 60%","verbrauch":""},
-  {"id":"musso-ev","name":"Musso EV","sub":"Der elektrische Pick-up.","bild":"assets/img/mussoev.jpg","pos":"center 55%","verbrauch":""},
-  {"id":"musso","name":"Musso","sub":"Der Pick-up für Arbeit und Freizeit.","bild":"assets/img/musso.jpg","pos":"center 60%","verbrauch":""},
-  {"id":"rexton","name":"Rexton","sub":"Großer SUV mit 3,5 Tonnen Anhängelast.","bild":"assets/img/rexton.jpg","pos":"center 60%","verbrauch":"Rexton Lux 2.2 e-XDi 4WD: Kraftstoffverbrauch kombiniert 8,2 l/100 km; CO₂-Emissionen kombiniert 216 g/km; CO₂-Klasse G."}
+ {
+  "id": "torres",
+  "name": "Torres Hybrid",
+  "sub": "Der Abenteurer mit Hybridantrieb.",
+  "bild": "assets/img/torres.jpg",
+  "pos": "center 60%",
+  "verbrauch": "Torres Hybrid: Kraftstoffverbrauch kombiniert 6,1 l/100 km; CO₂-Emissionen kombiniert 139 g/km; CO₂-Klasse E."
+ },
+ {
+  "id": "musso-ev",
+  "name": "Musso EV",
+  "sub": "Der elektrische Pick-up.",
+  "bild": "assets/img/mussoev.jpg",
+  "pos": "center 55%",
+  "verbrauch": "Musso EV: Stromverbrauch kombiniert 26,0–23,0 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A."
+ },
+ {
+  "id": "musso",
+  "name": "Musso",
+  "sub": "Der Pick-up für Arbeit und Freizeit.",
+  "bild": "assets/img/musso.jpg",
+  "pos": "center 60%",
+  "verbrauch": "Musso: Kraftstoffverbrauch kombiniert 9,6–9,1 l/100 km; CO₂-Emissionen kombiniert 252–238 g/km; CO₂-Klasse G."
+ },
+ {
+  "id": "rexton",
+  "name": "Rexton",
+  "sub": "Großer SUV mit 3,5 Tonnen Anhängelast.",
+  "bild": "assets/img/rexton.jpg",
+  "pos": "center 60%",
+  "verbrauch": "Rexton Lux 2.2 e-XDi 4WD: Kraftstoffverbrauch kombiniert 8,2 l/100 km; CO₂-Emissionen kombiniert 216 g/km; CO₂-Klasse G."
+ }
 ]

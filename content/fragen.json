@@ -24,25 +24,28 @@
   {
    "gruppe": "Anhängelast",
    "frage": "Welcher KGM darf 3,5 Tonnen ziehen?",
-   "antwort": "Der Rexton und der Musso mit Automatikgetriebe und Allradantrieb dürfen Anhänger bis 3,5 Tonnen (gebremst) ziehen. Das passt für Wohnwagen, Pferdeanhänger und Boote. Der genaue Wert für Ihr Fahrzeug steht in der Zulassungsbescheinigung Teil 1 in den Feldern O.1 und O.2.",
-   "verbrauch": "Rexton Lux 2.2 e-XDi 4WD: Kraftstoffverbrauch kombiniert 8,2 l/100 km; CO₂-Emissionen kombiniert 216 g/km; CO₂-Klasse G. Musso: Verbrauchsangaben folgen."
+   "antwort": "Der Rexton und der Musso mit Automatikgetriebe dürfen Anhänger bis 3,5 Tonnen (gebremst) ziehen, ungebremst 750 kg. Das passt für Wohnwagen, Pferdeanhänger und Boote. Mit Schaltgetriebe sind es beim Musso 2,8 Tonnen. Der genaue Wert für Ihr Fahrzeug steht in der Zulassungsbescheinigung Teil 1 in den Feldern O.1 und O.2.",
+   "verbrauch": "Rexton: Kraftstoffverbrauch kombiniert 8,4–8,2 l/100 km; CO₂-Emissionen kombiniert 219–216 g/km; CO₂-Klasse G. Musso: Kraftstoffverbrauch kombiniert 9,6–9,1 l/100 km; CO₂-Emissionen kombiniert 252–238 g/km; CO₂-Klasse G."
   },
   {
    "gruppe": "Anhängelast",
    "frage": "Wie viel darf der Torres EVX ziehen?",
-   "antwort": "Der vollelektrische Torres EVX darf Anhänger bis 1.500 kg (gebremst) ziehen."
+   "antwort": "Der vollelektrische Torres EVX darf Anhänger bis 1.500 kg gebremst und 500 kg ungebremst ziehen.",
+   "verbrauch": "Torres EVX: Stromverbrauch kombiniert 19,3 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 503 km (WLTP)."
   },
   {
    "gruppe": "Anhängelast",
    "frage": "Wie viel darf der Torres Hybrid ziehen?",
-   "antwort": "",
-   "offen": true
+   "antwort": "Der Torres Hybrid darf Anhänger bis 1.300 kg (gebremst) ziehen. Wer mehr ziehen möchte, ist beim Rexton oder Musso mit 3,5 Tonnen richtig.",
+   "offen": false,
+   "verbrauch": "Torres: Kraftstoffverbrauch kombiniert 9,0–6,1 l/100 km; CO₂-Emissionen kombiniert 205–139 g/km; CO₂-Klasse G–E."
   },
   {
    "gruppe": "Anhängelast",
    "frage": "Wie viel darf der Musso EV ziehen?",
-   "antwort": "",
-   "offen": true
+   "antwort": "Der elektrische Pick-up Musso EV darf mit Allradantrieb bis 2.300 kg und mit Hinterradantrieb bis 1.800 kg ziehen (gebremst), ungebremst jeweils 750 kg.",
+   "offen": false,
+   "verbrauch": "Musso EV: Stromverbrauch kombiniert 26,0–23,0 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A."
   },
   {
    "gruppe": "Elektro",
@@ -68,8 +71,8 @@
   {
    "gruppe": "Garantie und Service",
    "frage": "Wie lange ist die Garantie bei KGM?",
-   "antwort": "",
-   "offen": true
+   "antwort": "Bei den Elektromodellen Torres EVX und Musso EV gibt KGM 7 Jahre oder 150.000 km Herstellergarantie und auf die Fahrbatterie 10 Jahre oder 1 Million km. Bei Rexton und Musso sind es 5 Jahre oder 150.000 km, bei Torres und Actyon 5 Jahre oder 100.000 km, beim Hybrid zusätzlich 7 Jahre oder 150.000 km auf die Hochvoltkomponenten. Dazu kommen 6 Jahre gegen Durchrostung und eine europaweite Mobilitätsgarantie. Es gilt jeweils das zuerst Erreichte und die Garantiebedingungen von KGM.",
+   "offen": false
   },
   {
    "gruppe": "Garantie und Service",
