@@ -50,19 +50,19 @@ def _eur(x):
     return format(x, ",").replace(",", ".") + " €"
 TV = "Kraftstoffverbrauch kombiniert"
 def _zus(ab, uf):
-    # Aufschlüsselung unter dem Endpreis: UPE + Überführung & Zulassung
+    # Aufschlüsselung unter dem Endpreis: UPE + Überführung (Zulassung optional 249 €)
     if not uf: return '<span class="fupe">inkl. Überführung</span>'
-    return f'<span class="fupe">UPE {_eur(ab-uf)} + {_eur(uf)} Überführung &amp; Zulassung</span>'
+    return f'<span class="fupe">UPE {_eur(ab-uf)} + {_eur(uf)} Überführung</span>'
 SOFI = '<span class="sofi">2,99 % Sonderfinanzierung</span>'
 FINDER_NOMAD = [
     dict(name="Nomad", sub="Die günstigen Sondermodelle mit 163 PS", bild="tivoli-nomad.jpg", ziel="angebot-tivoli-nomad.html", kat="suv",
-         rate="199 €", uf=1290, ufl={"Torres Nomad": 1490, "Torres Hybrid Nomad": 1490}, linien=[
+         rate="199 €", uf=1041, ufl={"Torres Nomad": 1241, "Torres Hybrid Nomad": 1241}, linien=[
             ("Tivoli Nomad", _ab("tivoli", ["nomad"]), "konfigurator-tivoli.html?linie=nomad", True),
             ("Korando Nomad", _ab("korando", ["nomad"]), "konfigurator-korando.html?linie=nomad", False),
             ("Torres Nomad", _ab("torres", ["nomad"]), "konfigurator-torres.html?linie=nomad", False),
             ("Torres Hybrid Nomad", _ab("torres", ["h-nomad"]), "konfigurator-torres.html?linie=h-nomad", False)],
          v="Tivoli Nomad 6MT 2WD: " + TV + " 7,1 l/100 km; CO₂ 162 g/km; Klasse F. Korando Nomad 6MT 2WD: 8,7–7,7 l/100 km; CO₂ 199–176 g/km; Klasse G. Torres Nomad 6MT 2WD: 7,9 l/100 km; CO₂ 180 g/km; Klasse G. Torres Hybrid Nomad: 6,1 l/100 km; CO₂ 139 g/km; Klasse E (alle WLTP, kombiniert)."),
-    dict(name="Nomad Plus", sub="Mehr Ausstattung: LED, Keyless-Go, schwarze Felgen", bild="korando.jpg", ziel="konfigurator-korando.html?linie=nomad-plus", kat="suv", uf=1290,
+    dict(name="Nomad Plus", sub="Mehr Ausstattung: LED, Keyless-Go, schwarze Felgen", bild="korando.jpg", ziel="konfigurator-korando.html?linie=nomad-plus", kat="suv", uf=1041,
          linien=[
             ("Tivoli Nomad Plus", _ab("tivoli", ["nomad-plus"]), "konfigurator-tivoli.html?linie=nomad-plus", True),
             ("Korando Nomad Plus", _ab("korando", ["nomad-plus"]), "konfigurator-korando.html?linie=nomad-plus", False)],
@@ -89,7 +89,7 @@ FINDER_MODELLE = [
     _m("torres", bild="torres-karte.jpg", kat="suv hybrid"),
     _m("actyon", bild="actyon-karte.jpg", kat="suv hybrid"),
     _m("torres-evx", bild="torres-evx.jpg", kat="suv elektro"),
-    dict(name="Torres EVX Cargo Van", sub="Elektro-Transporter für Gewerbe, ca. 2.000 l", ab=38990 + 1490, uf=1490, bild="cargo-van.jpg", ziel="#probefahrt", m="Torres EVX Cargo Van", kat="elektro gewerbe",
+    dict(name="Torres EVX Cargo Van", sub="Elektro-Transporter für Gewerbe, ca. 2.000 l", ab=38990 + 1241, uf=1241, bild="cargo-van.jpg", ziel="#probefahrt", m="Torres EVX Cargo Van", kat="elektro gewerbe",
          v="Torres EVX Cargo Van: Stromverbrauch kombiniert 19,7 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 498 km (WLTP)."),
     _m("rexton", bild="rexton-karte.jpg", kat="suv zug gewerbe"),
     _m("musso", sub="Diesel-Pick-up, bis 3,5 t Anhängelast", ab=_ab("musso", ["core", "lux"]), bild="musso-karte.jpg", kat="pickup zug gewerbe",
@@ -289,7 +289,7 @@ karten = "".join(f'''<a class="mcard" href="{d}"><b>{esc(k["modell"])}</b><small
 inhalt = f'''<section class="band"><div class="in"><p class="sub">KGM Konfigurator</p><h1 style="font-size:clamp(34px,5vw,56px);margin:0 0 12px">Ihren KGM konfigurieren</h1>
 <p class="lead">Modell wählen, Ausstattung zusammenstellen, Endpreis inklusive Überführung sehen und Angebot direkt bei uns anfordern.</p>
 <div class="mcards">{karten}</div>
-<p class="env">Preise: unverbindliche Preisempfehlung der KGM Europe GmbH zzgl. unserer Überführung inkl. Zulassung. Torres EVX Nomad: unser Angebotspreis.</p></div></section>'''
+<p class="env">Preise: unverbindliche Preisempfehlung der KGM Europe GmbH zzgl. unserer Überführung. Zulassung inkl. Wunschkennzeichen auf Wunsch 249 €. Torres EVX Nomad: unser Angebotspreis.</p></div></section>'''
 gebaut.append(seite("konfigurator.html", "KGM Konfigurator – alle Modelle | Autohaus Bekirovski Dormagen", "Alle KGM-Modelle online konfigurieren: Torres EVX, Torres, Actyon, Musso EV, Musso, Rexton, Korando und Tivoli – mit Endpreis inkl. Überführung.", inhalt))
 
 # Fragen und Antworten (FAQ) – auch für Google und KI-Suche

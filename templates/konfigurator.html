@@ -36,7 +36,7 @@
 (function(){
 var D={{daten}}, S={linie:D.linien[0].id,farbe:null,opt:{},ext:{}};
 var $=function(i){return document.getElementById(i)}, eur=function(n){return n.toLocaleString('de-DE')+' €'};
-var UF=D.ueberfuehrung||0, MP=D.metallic_preis||0;
+var UF=D.ueberfuehrung||0, MP=D.metallic_preis||0, ZL=249; S.zl=false;
 function L(){return D.linien.find(function(l){return l.id===S.linie})}
 function O(id){return D.optionen.find(function(o){return o.id===id})}
 function serie(id){return L().serie.indexOf(id)>=0}
@@ -49,7 +49,7 @@ function render(){
   Object.keys(S.opt).forEach(function(k){var o=O(k); (o.requires||[]).forEach(function(r){if(!has(r)) delete S.opt[k]})});
   var html='',grp=null;
   D.linien.forEach(function(x){ if(x.gruppe&&x.gruppe!==grp){grp=x.gruppe; html+='<p class="kgrp">'+x.gruppe+'</p>'}
-    html+='<button type="button" class="kopt'+(x.id===S.linie?' on':'')+'" data-l="'+x.id+'"><b>'+x.name+'</b><small>'+x.untertitel+'</small><span>'+(x.inkl_ueberfuehrung&&x.id==='nomad'?'':'ab ')+eur(endpreis(x))+'<i>'+(x.inkl_ueberfuehrung?'inkl. Überführung':'UPE&nbsp;'+eur(x.preis).replace(' ','&nbsp;')+'<br>+&nbsp;'+eur(UF).replace(' ','&nbsp;')+' Überführung &amp; Zulassung')+'</i></span></button>'});
+    html+='<button type="button" class="kopt'+(x.id===S.linie?' on':'')+'" data-l="'+x.id+'"><b>'+x.name+'</b><small>'+x.untertitel+'</small><span>'+(x.inkl_ueberfuehrung&&x.id==='nomad'?'':'ab ')+eur(endpreis(x))+'<i>'+(x.inkl_ueberfuehrung?'inkl. Überführung':'UPE&nbsp;'+eur(x.preis).replace(' ','&nbsp;')+'<br>+&nbsp;'+eur(UF).replace(' ','&nbsp;')+' Überführung')+'</i></span></button>'});
   $('k-linien').innerHTML=html;
   $('k-info').textContent=l.info||'';
   $('k-high').innerHTML=l.highlights&&l.highlights.length?'<p class="sub">Serienausstattung '+l.name+' (Auszug)</p><ul class="lines">'+l.highlights.map(function(h){return '<li>'+h+'</li>'}).join('')+'</ul>':'<p class="env">Die Serienausstattung der Linie '+l.name+' finden Sie in der <a href="https://www.kgm.de/broschueren" target="_blank" rel="noopener">KGM-Broschüre</a>.</p>';
@@ -62,17 +62,18 @@ function render(){
   $('k-optionen').innerHTML=(opts.map(function(o){var miss=(o.requires||[]).filter(function(r){return !has(r)&&O(r)&&!avail(O(r))});
       var dis=miss.length?' disabled':''; return '<label'+(dis?' class="serie"':'')+'><input type="checkbox" data-o="'+o.id+'"'+(S.opt[o.id]?' checked':'')+dis+'> '+o.name+'<b>'+(o.preis?eur(o.preis):'ohne Aufpreis')+'</b></label>'}).join('')+
     serieOpts.map(function(o){return '<label class="serie"><input type="checkbox" checked disabled> '+o.name+'<b>Serie</b></label>'}).join(''))||'<p class="env">Keine weiteren Optionen.</p>';
-  $('k-extras').innerHTML=D.extras.map(function(e){return '<label><input type="checkbox" data-e="'+e.id+'"'+(S.ext[e.id]?' checked':'')+'> '+e.name+'</label>'}).join('');
+  $('k-extras').innerHTML='<label><input type="checkbox" data-z="1"'+(S.zl?' checked':'')+'> Zulassung inkl. Wunschkennzeichen durch uns<b>'+eur(ZL)+'</b></label>'+D.extras.map(function(e){return '<label><input type="checkbox" data-e="'+e.id+'"'+(S.ext[e.id]?' checked':'')+'> '+e.name+'</label>'}).join('');
   var summe=l.preis, liste=[D.modell+' '+l.name+' ('+l.untertitel+')'+(l.inkl_ueberfuehrung?' inkl. Überführung':' – UPE')+': '+eur(l.preis),'Farbe: '+f.name];
   if(f.metallic&&!metSerie){summe+=MP; liste.push('Metallic-Lackierung: '+eur(MP))}
   opts.forEach(function(o){if(S.opt[o.id]){summe+=o.preis; liste.push(o.name+': '+(o.preis?eur(o.preis):'ohne Aufpreis'))}});
   serieOpts.forEach(function(o){liste.push(o.name+': Serie')});
-  if(!l.inkl_ueberfuehrung&&UF){summe+=UF; liste.push('Überführung &amp; Zulassung: '+eur(UF))}
+  if(!l.inkl_ueberfuehrung&&UF){summe+=UF; liste.push('Überführung: '+eur(UF))}
+  if(S.zl){summe+=ZL; liste.push('Zulassung inkl. Wunschkennzeichen: '+eur(ZL))}
   D.extras.forEach(function(e){if(S.ext[e.id]) liste.push(e.name)});
   S.liste=liste; S.summe=summe;
   $('k-liste').innerHTML=liste.map(function(x){return '<li>'+x+'</li>'}).join('');
   $('k-preis').textContent=eur(summe);
-  $('k-preishinweis').textContent=' inkl. 19 % MwSt., Überführung und Zulassung';
+  $('k-preishinweis').textContent=S.zl?' inkl. 19 % MwSt., Überführung und Zulassung':' inkl. 19 % MwSt. und Überführung, ohne Zulassung';
   if(D.rechner){$('k-rechner').innerHTML='<div class="krech"><p class="sk">'+D.rechner.titel+'</p><a class="btn g" href="'+D.rechner.url+'" target="_blank" rel="noopener" data-cp>Jetzt Rate berechnen</a><p class="env">Bitte im Rechner den Kaufpreis <b>'+eur(summe)+'</b> eingeben. '+D.rechner.hinweis+'</p></div>';}
   $('k-verbrauch').textContent=l.verbrauch||D.verbrauch;
 }
@@ -82,12 +83,13 @@ document.addEventListener('change',function(e){var t=e.target;
     if(t.checked){(o.requires||[]).forEach(function(r){if(!serie(r)&&O(r)&&avail(O(r))) S.opt[r]=true}); (o.excludes||[]).forEach(function(x){delete S.opt[x]})}
     else{D.optionen.forEach(function(x){if((x.requires||[]).indexOf(o.id)>=0&&!serie(o.id)) delete S.opt[x.id]})}
     render()}
-  if(t.dataset.e){S.ext[t.dataset.e]=t.checked; render()}});
+  if(t.dataset.e){S.ext[t.dataset.e]=t.checked; render()}
+  if(t.dataset.z){S.zl=t.checked; render()}});
 var art='Angebot anfordern'; document.querySelectorAll('#k-form button').forEach(function(b){b.addEventListener('click',function(){art=b.dataset.art})});
 $('k-form').addEventListener('submit',function(e){e.preventDefault();
   var body='Anfrage: '+art+'\n\nKonfiguration:\n- '+S.liste.join('\n- ')+'\nSumme: '+eur(S.summe)+'\n\nName: '+$('k-name').value+'\nTelefon: '+$('k-tel').value+'\nE-Mail: '+$('k-mail').value+'\n\n'+$('k-msg').value;
   location.href='mailto:bekirovski@bekirovski.de?subject='+encodeURIComponent(art+': '+D.modell+' '+L().name)+'&body='+encodeURIComponent(body);});
-$('k-stand').textContent='Preise und Ausstattung: '+D.stand+'. Unverbindliche Preisempfehlung des Herstellers zzgl. unserer Überführung inkl. Zulassung von '+eur(UF)+'. Änderungen und Irrtümer vorbehalten. Alle Angebote freibleibend.';
+$('k-stand').textContent='Preise und Ausstattung: '+D.stand+'. Unverbindliche Preisempfehlung des Herstellers zzgl. unserer Überführung von '+eur(UF)+'. Die Zulassung inkl. Wunschkennzeichen übernehmen wir auf Wunsch für '+eur(ZL)+'. Änderungen und Irrtümer vorbehalten. Alle Angebote freibleibend.';
 var q=new URLSearchParams(location.search).get('linie'); if(q&&D.linien.some(function(l){return l.id===q})) S.linie=q;
 render();
 })();
