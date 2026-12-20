@@ -55,7 +55,7 @@ def _zus(ab, uf):
     return f'<span class="fupe">UPE {_eur(ab-uf)} + {_eur(uf)} Überführung &amp; Zulassung</span>'
 SOFI = '<span class="sofi">2,99 % Sonderfinanzierung</span>'
 FINDER_NOMAD = [
-    dict(name="Nomad", sub="Die günstigen Sondermodelle mit 163 PS", bild="tivoli-nomad.jpg", ziel="angebot-tivoli-nomad.html", kat="suv hybrid",
+    dict(name="Nomad", sub="Die günstigen Sondermodelle mit 163 PS", bild="tivoli-nomad.jpg", ziel="angebot-tivoli-nomad.html", kat="suv",
          rate="199 €", uf=1290, ufl={"Torres Nomad": 1490, "Torres Hybrid Nomad": 1490}, linien=[
             ("Tivoli Nomad", _ab("tivoli", ["nomad"]), "konfigurator-tivoli.html?linie=nomad", True),
             ("Korando Nomad", _ab("korando", ["nomad"]), "konfigurator-korando.html?linie=nomad", False),
@@ -91,12 +91,12 @@ FINDER_MODELLE = [
     _m("torres-evx", bild="torres-evx.jpg", kat="suv elektro"),
     dict(name="Torres EVX Cargo Van", sub="Elektro-Transporter für Gewerbe, ca. 2.000 l", ab=38990 + 1490, uf=1490, bild="cargo-van.jpg", ziel="#probefahrt", m="Torres EVX Cargo Van", kat="elektro gewerbe",
          v="Torres EVX Cargo Van: Stromverbrauch kombiniert 19,7 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 498 km (WLTP)."),
-    _m("rexton", bild="rexton.jpg", kat="suv zug"),
-    _m("musso", sub="Diesel-Pick-up, bis 3,5 t Anhängelast", ab=_ab("musso", ["core", "lux"]), bild="musso.jpg", kat="pickup zug",
+    _m("rexton", bild="rexton.jpg", kat="suv zug gewerbe"),
+    _m("musso", sub="Diesel-Pick-up, bis 3,5 t Anhängelast", ab=_ab("musso", ["core", "lux"]), bild="musso.jpg", kat="pickup zug gewerbe",
        v="Musso: " + TV + " 9,6–9,1 l/100 km; CO₂-Emissionen kombiniert 252–238 g/km; CO₂-Klasse G."),
-    _m("musso", name="Musso Grand", sub="Pick-up mit langer Ladefläche", ab=_ab("musso", ["g-core", "g-lux"]), bild="musso-grand.jpg", ziel="konfigurator-musso.html?linie=g-core", kat="pickup zug",
+    _m("musso", name="Musso Grand", sub="Pick-up mit langer Ladefläche", ab=_ab("musso", ["g-core", "g-lux"]), bild="musso-grand.jpg", ziel="konfigurator-musso.html?linie=g-core", kat="pickup zug gewerbe",
        v=[l for l in _fk["musso"]["linien"] if l["id"] == "g-core"][0].get("verbrauch", "")),
-    _m("musso-ev", bild="mussoev.jpg", kat="pickup elektro"),
+    _m("musso-ev", bild="mussoev.jpg", kat="pickup elektro gewerbe"),
 ]
 def _karte(c, nomad=False):
     rate = f'<em>oder {c["rate"]}<small> mtl.*</small></em>' if c.get("rate") else ""
