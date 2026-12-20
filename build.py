@@ -91,12 +91,12 @@ FINDER_MODELLE = [
     _m("torres-evx", bild="torres-evx.jpg", kat="suv elektro"),
     dict(name="Torres EVX Cargo Van", sub="Elektro-Transporter für Gewerbe, ca. 2.000 l", ab=38990 + 1490, uf=1490, bild="cargo-van.jpg", ziel="#probefahrt", m="Torres EVX Cargo Van", kat="elektro gewerbe",
          v="Torres EVX Cargo Van: Stromverbrauch kombiniert 19,7 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 498 km (WLTP)."),
-    _m("rexton", bild="rexton.jpg", kat="suv zug gewerbe"),
-    _m("musso", sub="Diesel-Pick-up, bis 3,5 t Anhängelast", ab=_ab("musso", ["core", "lux"]), bild="musso.jpg", kat="pickup zug gewerbe",
+    _m("rexton", bild="rexton-karte.jpg", kat="suv zug gewerbe"),
+    _m("musso", sub="Diesel-Pick-up, bis 3,5 t Anhängelast", ab=_ab("musso", ["core", "lux"]), bild="musso-karte.jpg", kat="pickup zug gewerbe",
        v="Musso: " + TV + " 9,6–9,1 l/100 km; CO₂-Emissionen kombiniert 252–238 g/km; CO₂-Klasse G."),
-    _m("musso", name="Musso Grand", sub="Pick-up mit langer Ladefläche", ab=_ab("musso", ["g-core", "g-lux"]), bild="musso-grand.jpg", ziel="konfigurator-musso.html?linie=g-core", kat="pickup zug gewerbe",
+    _m("musso", name="Musso Grand", sub="Pick-up mit langer Ladefläche", ab=_ab("musso", ["g-core", "g-lux"]), bild="musso-grand-karte.jpg", ziel="konfigurator-musso.html?linie=g-core", kat="pickup zug gewerbe",
        v=[l for l in _fk["musso"]["linien"] if l["id"] == "g-core"][0].get("verbrauch", "")),
-    _m("musso-ev", bild="mussoev.jpg", kat="pickup elektro gewerbe"),
+    _m("musso-ev", bild="mussoev-karte.jpg", kat="pickup elektro gewerbe"),
 ]
 def _karte(c, nomad=False):
     rate = f'<em>oder {c["rate"]}<small> mtl.*</small></em>' if c.get("rate") else ""
