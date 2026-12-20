@@ -541,3 +541,7 @@ nav.top{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .trust>a i::after{content:" →"}
 .trust .tl i a{color:#8a6d33;text-decoration:underline}
 footer .mik{display:inline-flex;align-items:center;gap:6px}footer .mik img{border-radius:2px}
+.nlist b small{display:block;font-size:11.5px;font-weight:500;color:#5e5b7a;text-align:right;white-space:nowrap}
+.nlist li a{flex-wrap:wrap}
+.nlist .nupe{flex:0 0 100%;order:3;font-size:12px;color:#5e5b7a;text-align:left;margin-top:2px}
+.nlist li a{row-gap:0}

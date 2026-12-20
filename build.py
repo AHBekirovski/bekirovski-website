@@ -56,7 +56,7 @@ def _zus(ab, uf):
 SOFI = '<span class="sofi">2,99 % Sonderfinanzierung</span>'
 FINDER_NOMAD = [
     dict(name="Nomad", sub="Die günstigen Sondermodelle mit 163 PS", bild="tivoli-nomad.jpg", ziel="angebot-tivoli-nomad.html", kat="suv hybrid",
-         rate="199 €", uf=1290, linien=[
+         rate="199 €", uf=1290, ufl={"Torres Nomad": 1490, "Torres Hybrid Nomad": 1490}, linien=[
             ("Tivoli Nomad", _ab("tivoli", ["nomad"]), "konfigurator-tivoli.html?linie=nomad", True),
             ("Korando Nomad", _ab("korando", ["nomad"]), "konfigurator-korando.html?linie=nomad", False),
             ("Torres Nomad", _ab("torres", ["nomad"]), "konfigurator-torres.html?linie=nomad", False),
@@ -72,7 +72,8 @@ FINDER_NOMAD = [
          v="Torres EVX: Stromverbrauch kombiniert 19,3 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A."),
 ]
 def _nkarte(c):
-    lis = "".join(f'<li><a href="{z}"><span>{esc(n)}{SOFI if t else ""}</span><b>ab {_eur(p)}</b></a></li>' for n, p, z, t in c["linien"])
+    uf = c.get("uf")
+    lis = "".join(f'<li><a href="{z}"><span>{esc(n)}{SOFI if t else ""}</span><b>ab {_eur(p)}</b><small class="nupe">{("UPE " + _eur(p-(c.get("ufl",{}).get(n,uf))) + " + " + _eur(c.get("ufl",{}).get(n,uf)) + " Überführung &amp; Zulassung") if uf else "inkl. Überführung"}</small></a></li>' for n, p, z, t in c["linien"])
     rate = f'<em>Tivoli Nomad oder {c["rate"]}<small> mtl.*</small></em>' if c.get("rate") else ""
     ab = min(p for _, p, _, _ in c["linien"])
     return (f'<div class="fcard nk" data-k="{c["kat"]}"><a class="fp" href="{c["ziel"]}"><img src="assets/img/{c["bild"]}" alt="KGM {esc(c["name"])}" loading="lazy"><span class="fbadge">Sondermodell</span></a>'
