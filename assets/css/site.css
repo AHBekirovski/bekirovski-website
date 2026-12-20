@@ -43,7 +43,7 @@ nav.top .cta{min-width:0;min-height:38px;font-size:14px;padding:0 16px}
 .env{font-size:13px;color:var(--mut);margin:24px 0 0;max-width:60em}
 
 /* Startbild */
-.hero{min-height:calc(100svh - 92px);display:grid;place-items:center;text-align:center;padding:48px max(5vw,16px);background:radial-gradient(120% 80% at 50% 110%,#4a4573 0,var(--ast) 55%,var(--ast2) 100%)}
+.hero{position:relative;min-height:calc(100svh - 92px);display:grid;place-items:center;text-align:center;padding:48px max(5vw,16px);background:radial-gradient(120% 80% at 50% 110%,#4a4573 0,var(--ast) 55%,var(--ast2) 100%)}
 .hero .k{display:flex;align-items:center;justify-content:center;gap:22px;margin-bottom:40px}
 .hero .k img{height:44px;width:auto}.hero .k .w{height:58px}.hero .k i{width:1px;height:64px;background:rgba(255,255,255,.55)}
 .hero h1{font-size:clamp(36px,6vw,64px);margin:0 0 14px}
@@ -114,3 +114,8 @@ footer .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:rep
 footer h3{font-size:15px;margin:0 0 10px;color:var(--gold)}
 footer p{margin:0;color:var(--mut);font-size:15px}
 footer .bot{max-width:1240px;margin:36px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;color:var(--mut)}
+
+/* Made-in-Korea-Schild */
+.mik{position:absolute;top:28px;right:max(5vw,16px);width:120px;height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+.mik.s{position:static;display:block;width:72px;margin:0 0 18px;filter:none}
+@media(max-width:700px){.mik{width:76px;top:16px}}
