@@ -109,7 +109,7 @@ def _bild(f, cls=""):
 def _preis(f):
     if not f["gesamt"]:
         return '<span class="sb-p">Preis auf Anfrage</span>'
-    z = ('<small>inkl. Überführung · Zulassung auf Wunsch zzgl. 249 € inkl. Wunschkennzeichen</small>' if f["neu"] else "")
+    z = ('<small>inkl. Überführung · Zulassung auf Wunsch zzgl. 149 € inkl. Wunschkennzeichen</small>' if f["neu"] else "")
     return f'<span class="sb-p">{eur(f["gesamt"])}</span>{z}'
 
 def karte(f):
@@ -131,7 +131,7 @@ def liste_html(fz, nur_gw=False):
     chips = '<button type="button" class="on" data-f="">Alle ({})</button>'.format(len(fz)) + "".join(
         f'<button type="button" data-f="{esc(m)}">{esc(m)} ({sum(1 for f in fz if f["modell"] == m)})</button>' for m in modelle)
     return (f'<div class="sb-chips" role="tablist">{chips}</div><div class="sb-grid">{"".join(karte(f) for f in fz)}</div>'
-            '<p class="fnote">Alle Preise inkl. 19 % MwSt. und inkl. Überführung. Die Zulassung übernehmen wir auf Wunsch für 249 € inkl. Wunschkennzeichen. '
+            '<p class="fnote">Alle Preise inkl. 19 % MwSt. und inkl. Überführung. Die Zulassung übernehmen wir auf Wunsch für 149 € inkl. Wunschkennzeichen. '
             'Irrtümer und Zwischenverkauf vorbehalten.</p>'
             '<script>(function(){var b=document.querySelectorAll(".sb-chips button"),c=document.querySelectorAll(".sb-card");'
             'b.forEach(function(x){x.addEventListener("click",function(){b.forEach(function(y){y.classList.toggle("on",y===x)});'
@@ -158,7 +158,7 @@ def detail_html(f, konfig_vorhanden):
 <p class="env">{esc(f["verbrauch"] or "Verbrauchsangaben auf Anfrage.")}</p></div></div>
 <div class="sb-cols"><div><h2>Fahrzeugdaten</h2><table class="sb-tab">{tab}</table></div>
 <div><h2>Ausstattung (Auszug)</h2><ul class="sb-aus">{aus or "<li>Details auf Anfrage</li>"}</ul></div></div>
-<p class="fnote">Preis inkl. 19 % MwSt. und inkl. Überführung. Zulassung auf Wunsch zzgl. 249 € inkl. Wunschkennzeichen. Irrtümer, Änderungen und Zwischenverkauf vorbehalten. Wir arbeiten bargeldlos – Zahlung ausschließlich per Überweisung.</p>
+<p class="fnote">Preis inkl. 19 % MwSt. und inkl. Überführung. Zulassung auf Wunsch zzgl. 149 € inkl. Wunschkennzeichen. Irrtümer, Änderungen und Zwischenverkauf vorbehalten. Wir arbeiten bargeldlos – Zahlung ausschließlich per Überweisung.</p>
 </div></section>
 <script>document.querySelectorAll('[data-anfrage]').forEach(function(a){{a.addEventListener('click',function(){{var m=document.getElementById('fmsg');if(m&&!m.value)m.value=a.dataset.anfrage;}});}});</script>'''
 

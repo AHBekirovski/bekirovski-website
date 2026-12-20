@@ -36,7 +36,7 @@
 (function(){
 var D={{daten}}, S={linie:D.linien[0].id,farbe:null,opt:{},ext:{}};
 var $=function(i){return document.getElementById(i)}, eur=function(n){return n.toLocaleString('de-DE')+' €'};
-var UF=D.ueberfuehrung||0, MP=D.metallic_preis||0, ZL=249; S.zl=false;
+var UF=D.ueberfuehrung||0, MP=D.metallic_preis||0, ZL=149; S.zl=false;
 function L(){return D.linien.find(function(l){return l.id===S.linie})}
 function O(id){return D.optionen.find(function(o){return o.id===id})}
 function serie(id){return L().serie.indexOf(id)>=0}
