@@ -96,7 +96,7 @@ def aufbereiten(anzeigen, ueberfuehrung):
             farbe=a.get("manufacturerColorName") or FARBE.get(a.get("exteriorColor"), ""),
             lieferung=(a.get("deliveryDate") or "")[:10], bilder=a.get("_bilder") or [],
             ausstattung=ausst, verbrauch=verbrauch(a), envkv=_ja(a.get("envkvCompliant")),
-            akku=a.get("batteryCapacity"),
+            akku=a.get("batteryCapacity") if a.get("fuel") == "ELECTRICITY" else None,
         ))
     liste.sort(key=lambda f: (f["modell"], f["gesamt"] or 0))
     return liste
@@ -173,3 +173,15 @@ def schema(f, domain):
     if f["bilder"]:
         d["image"] = [f'{domain}/{b}' for b in f["bilder"]]
     return f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>'
+
+def teaser_html(fz, n=4):
+    """Je Modell das günstigste Fahrzeug, höchstens n Karten, für die Startseite."""
+    wahl, gesehen = [], set()
+    for f in sorted(fz, key=lambda f: f["gesamt"] or 1e9):
+        if f["modell"] not in gesehen:
+            gesehen.add(f["modell"]); wahl.append(f)
+    if not wahl:
+        return ""
+    return (f'<section class="band light sb-teaser"><div class="in"><span class="eyebrow">Aus unserem Bestand</span>'
+            f'<h2>Aktuelle Angebote</h2><div class="sb-grid">{"".join(karte(f) for f in wahl[:n])}</div>'
+            f'<p style="margin-top:22px"><a class="btn g" href="fahrzeuge.html">Alle {len(fz)} Angebote ansehen</a></p></div></section>')
