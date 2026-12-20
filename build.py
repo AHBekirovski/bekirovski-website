@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """Baut die Website nach _site/.
 
@@ -103,6 +104,7 @@ def _karte(c, nomad=False):
             f'<i class="fv">{esc(c["v"])}</i></div></a>')
 finder_html = ('<h3 class="fsec">Nomad-Sondermodelle <small>solange der Vorrat reicht</small></h3><div class="fcards f3">'
                + "".join(_nkarte(c) for c in FINDER_NOMAD) + '</div>'
+               + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'content','finanzierungsbeispiel.html'),encoding='utf-8').read()
                + '<h3 class="fsec">Alle Modelle</h3><div class="fcards f5">' + "".join(_karte(c) for c in FINDER_MODELLE) + '</div>')
 
 modell_namen = [a["modell"] for a in angebote] + [m["name"] for m in modelle] + ["Gebrauchtwagen"]

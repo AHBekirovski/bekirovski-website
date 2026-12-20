@@ -17,11 +17,11 @@
  },
  {
   "id": "torres",
-  "name": "Torres Hybrid",
-  "sub": "Der Abenteurer mit Hybridantrieb.",
+  "name": "Torres",
+  "sub": "Der Abenteurer – als Benziner oder Hybrid.",
   "bild": "assets/img/torres.jpg",
   "pos": "center 60%",
-  "verbrauch": "Torres Hybrid: Kraftstoffverbrauch kombiniert 6,1 l/100 km; CO₂-Emissionen kombiniert 139 g/km; CO₂-Klasse E."
+  "verbrauch": "Torres 1.5 T-GDi: Kraftstoffverbrauch kombiniert 9,0–7,9 l/100 km; CO₂-Emissionen kombiniert 205–180 g/km; CO₂-Klasse G. Torres Hybrid: Kraftstoffverbrauch kombiniert 6,1 l/100 km; CO₂-Emissionen kombiniert 139 g/km; CO₂-Klasse E (WLTP)."
  },
  {
   "id": "actyon",

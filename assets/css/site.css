@@ -439,3 +439,7 @@ nav.top{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .fnote{font-size:13px;color:#55526f}
 .fnote.fbsp{max-width:90em;line-height:1.5;margin-top:8px}
 @media(max-width:600px){nav.top .korea b{display:none}nav.top .korea{padding:4px}nav.top .korea img{height:16px}}
+/* Modellbilder auf der Startseite halb so hoch */
+.model{min-height:clamp(420px,52vh,560px);padding-top:clamp(40px,6vh,72px);padding-bottom:28px}
+@media(max-width:800px){.model{min-height:420px}}
+.fcards.f3 + .fbsp{margin:14px 2px 28px}
