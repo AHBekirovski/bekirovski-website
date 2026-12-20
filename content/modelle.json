@@ -4,63 +4,111 @@
   "name": "Tivoli",
   "sub": "Der kompakte SUV mit 163 PS.",
   "bild": "assets/img/tivoli-nomad.jpg",
-  "pos": "center 75%",
-  "verbrauch": "Tivoli: Kraftstoffverbrauch kombiniert 8,4–7,1 l/100 km; CO₂-Emissionen kombiniert 192–162 g/km; CO₂-Klasse G–F."
+  "pos": "center",
+  "verbrauch": "Tivoli: Kraftstoffverbrauch kombiniert 8,4–7,1 l/100 km; CO₂-Emissionen kombiniert 192–162 g/km; CO₂-Klasse G–F.",
+  "bilder": [
+   "assets/img/slides/tivoli-1.jpg",
+   "assets/img/slides/tivoli-2.jpg",
+   "assets/img/slides/tivoli-3.jpg",
+   "assets/img/tivoli-nomad.jpg"
+  ]
  },
  {
   "id": "korando",
   "name": "Korando",
   "sub": "Der Kompakt-SUV für Familie und Alltag.",
   "bild": "assets/img/korando.jpg",
-  "pos": "center 75%",
-  "verbrauch": "Korando: Kraftstoffverbrauch kombiniert 8,7–7,7 l/100 km; CO₂-Emissionen kombiniert 199–176 g/km; CO₂-Klasse G."
+  "pos": "center",
+  "verbrauch": "Korando: Kraftstoffverbrauch kombiniert 8,7–7,7 l/100 km; CO₂-Emissionen kombiniert 199–176 g/km; CO₂-Klasse G.",
+  "bilder": [
+   "assets/img/slides/korando-1.jpg",
+   "assets/img/slides/korando-2.jpg",
+   "assets/img/slides/korando-3.jpg",
+   "assets/img/korando.jpg"
+  ]
  },
  {
   "id": "torres",
   "name": "Torres",
   "sub": "Der Abenteurer – als Benziner oder Hybrid.",
-  "bild": "assets/img/torres-karte.jpg",
-  "pos": "center 75%",
-  "verbrauch": "Torres 1.5 T-GDi: Kraftstoffverbrauch kombiniert 9,0–7,9 l/100 km; CO₂-Emissionen kombiniert 205–180 g/km; CO₂-Klasse G. Torres Hybrid: Kraftstoffverbrauch kombiniert 6,1 l/100 km; CO₂-Emissionen kombiniert 139 g/km; CO₂-Klasse E (WLTP)."
+  "bild": "assets/img/torres.jpg",
+  "pos": "center",
+  "verbrauch": "Torres 1.5 T-GDi: Kraftstoffverbrauch kombiniert 9,0–7,9 l/100 km; CO₂-Emissionen kombiniert 205–180 g/km; CO₂-Klasse G. Torres Hybrid: Kraftstoffverbrauch kombiniert 6,1 l/100 km; CO₂-Emissionen kombiniert 139 g/km; CO₂-Klasse E (WLTP).",
+  "bilder": [
+   "assets/img/slides/torres-1.jpg",
+   "assets/img/slides/torres-2.jpg",
+   "assets/img/slides/torres-3.jpg",
+   "assets/img/torres-karte.jpg"
+  ]
  },
  {
   "id": "actyon",
   "name": "Actyon",
   "sub": "Das SUV-Coupé – als Benziner oder Hybrid.",
-  "bild": "assets/img/actyon-karte.jpg",
-  "pos": "center 75%",
-  "verbrauch": "Actyon 1.5 T-GDi: Kraftstoffverbrauch kombiniert 9,0–8,0 l/100 km; CO₂-Emissionen kombiniert 205–181 g/km; CO₂-Klasse G. Actyon Hybrid: Kraftstoffverbrauch kombiniert 6,1 l/100 km; CO₂-Emissionen kombiniert 138 g/km; CO₂-Klasse E."
+  "bild": "assets/img/actyon.jpg",
+  "pos": "center",
+  "verbrauch": "Actyon 1.5 T-GDi: Kraftstoffverbrauch kombiniert 9,0–8,0 l/100 km; CO₂-Emissionen kombiniert 205–181 g/km; CO₂-Klasse G. Actyon Hybrid: Kraftstoffverbrauch kombiniert 6,1 l/100 km; CO₂-Emissionen kombiniert 138 g/km; CO₂-Klasse E.",
+  "bilder": [
+   "assets/img/slides/actyon-1.jpg",
+   "assets/img/slides/actyon-2.jpg",
+   "assets/img/slides/actyon-3.jpg",
+   "assets/img/actyon-karte.jpg"
+  ]
  },
  {
   "id": "torres-evx",
   "name": "Torres EVX",
   "sub": "Vollelektrisch. 503 km Reichweite.",
   "bild": "assets/img/torres-evx.jpg",
-  "pos": "center 75%",
-  "verbrauch": "Torres EVX: Stromverbrauch kombiniert 19,3 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 503 km (WLTP)."
+  "pos": "center",
+  "verbrauch": "Torres EVX: Stromverbrauch kombiniert 19,3 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 503 km (WLTP).",
+  "bilder": [
+   "assets/img/slides/torres-evx-1.jpg",
+   "assets/img/slides/torres-evx-2.jpg",
+   "assets/img/slides/torres-evx-3.jpg",
+   "assets/img/torres-evx.jpg"
+  ]
  },
  {
   "id": "rexton",
   "name": "Rexton",
   "sub": "Großer SUV mit 3,5 Tonnen Anhängelast.",
-  "bild": "assets/img/rexton-karte.jpg",
-  "pos": "center 75%",
-  "verbrauch": "Rexton Lux 2.2 e-XDi 4WD: Kraftstoffverbrauch kombiniert 8,2 l/100 km; CO₂-Emissionen kombiniert 216 g/km; CO₂-Klasse G."
+  "bild": "assets/img/rexton.jpg",
+  "pos": "center",
+  "verbrauch": "Rexton Lux 2.2 e-XDi 4WD: Kraftstoffverbrauch kombiniert 8,2 l/100 km; CO₂-Emissionen kombiniert 216 g/km; CO₂-Klasse G.",
+  "bilder": [
+   "assets/img/slides/rexton-1.jpg",
+   "assets/img/slides/rexton-2.jpg",
+   "assets/img/slides/rexton-3.jpg",
+   "assets/img/rexton-karte.jpg"
+  ]
  },
  {
   "id": "musso",
   "name": "Musso",
   "sub": "Der Pick-up für Arbeit und Freizeit.",
-  "bild": "assets/img/musso-karte.jpg",
-  "pos": "center 75%",
-  "verbrauch": "Musso: Kraftstoffverbrauch kombiniert 9,6–9,1 l/100 km; CO₂-Emissionen kombiniert 252–238 g/km; CO₂-Klasse G."
+  "bild": "assets/img/musso.jpg",
+  "pos": "center",
+  "verbrauch": "Musso: Kraftstoffverbrauch kombiniert 9,6–9,1 l/100 km; CO₂-Emissionen kombiniert 252–238 g/km; CO₂-Klasse G.",
+  "bilder": [
+   "assets/img/slides/musso-1.jpg",
+   "assets/img/slides/musso-2.jpg",
+   "assets/img/slides/musso-3.jpg",
+   "assets/img/musso-karte.jpg"
+  ]
  },
  {
   "id": "musso-ev",
   "name": "Musso EV",
   "sub": "Der elektrische Pick-up.",
-  "bild": "assets/img/mussoev-karte.jpg",
-  "pos": "center 75%",
-  "verbrauch": "Musso EV: Stromverbrauch kombiniert 26,0–23,0 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A."
+  "bild": "assets/img/mussoev.jpg",
+  "pos": "center",
+  "verbrauch": "Musso EV: Stromverbrauch kombiniert 26,0–23,0 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A.",
+  "bilder": [
+   "assets/img/slides/musso-ev-1.jpg",
+   "assets/img/slides/musso-ev-2.jpg",
+   "assets/img/slides/musso-ev-3.jpg",
+   "assets/img/mussoev-karte.jpg"
+  ]
  }
 ]

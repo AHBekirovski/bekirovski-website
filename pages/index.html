@@ -43,12 +43,12 @@ t.forEach(b=>b.addEventListener('click',()=>{t.forEach(x=>x.setAttribute('aria-s
 
 
 
-<div class="mhead"><h2>Unsere Modelle</h2><span>Zum Blättern wischen ›</span><div class="mnav"><button type="button" aria-label="Zurück" data-d="-1">‹</button><button type="button" aria-label="Weiter" data-d="1">›</button></div></div>
 <div id="modelle">{{modelle}}</div>
 <script>
-{const M=document.getElementById('modelle');
- const setW=()=>{const c=M.querySelector('.model');if(c)M.style.setProperty('--mw',c.getBoundingClientRect().width+'px')};setW();addEventListener('resize',setW);
- document.querySelectorAll('.mhead .mnav button').forEach(b=>b.addEventListener('click',()=>{const c=M.querySelector('.model');M.scrollBy({left:(+b.dataset.d)*(c.getBoundingClientRect().width+16),behavior:'smooth'})}));}
+{const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('.model .mslides').forEach(box=>{const im=[...box.querySelectorAll('img')];if(im.length<2||red)return;
+  let i=0,t=null;const go=()=>{im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on')};
+  new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){if(!t)t=setInterval(go,4500)}else{clearInterval(t);t=null}})},{threshold:.3}).observe(box);});}
 </script>
 
 <section class="band light gw" id="gepruft">
