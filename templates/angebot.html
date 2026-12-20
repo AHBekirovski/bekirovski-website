@@ -1,9 +1,9 @@
-<section class="band offer dark2">
+<section class="band offer dark2 {{rate_class}}">
   <div class="in">
     <div>
       <h1>{{modell}}</h1>
       <p class="sub">{{unterzeile}}</p>
-      <p class="price">{{preis}}<span>{{preis_hinweis}}</span></p>
+      <p class="price">{{preis}}{{preis_zusatz}}<span>{{preis_hinweis}}</span></p>
       <ul class="facts">{{eckdaten}}</ul>
     </div>
     <div>
@@ -12,11 +12,11 @@
         <h3>{{box_titel}}</h3>
         <ul>{{vorteile}}</ul>
         <div class="row"><a class="btn g" href="#probefahrt" data-m="{{modell}}">Probefahrt buchen</a><a class="btn s" href="#probefahrt" data-m="{{modell}}">Angebot anfordern</a></div>
-        {{technik_link}}{{konf_link}}
+        {{technik_link}}{{konf_link}}{{konf_eigen}}
       </div>
     </div>
   </div>
-  <div class="in"><p class="env">{{verbrauch}}</p></div>
+  <div class="in">{{beispiel}}<p class="env">{{verbrauch}}</p></div>
 </section>
 {{text_block}}
 {{formular}}

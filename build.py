@@ -102,6 +102,10 @@ for p in sorted((ROOT / "pages").glob("*.html")):
     m = re.match(r"\s*<!--(.*?)-->", raw, re.S)
     meta = json.loads(m.group(1)) if m else {}
     body = raw[m.end():] if m else raw
+    def _bild(m):
+        f = ROOT / "assets" / "img" / (m.group(1) + ".jpg")
+        return (f'<a class="pic" href="angebot-{m.group(1)}.html"><img src="assets/img/{m.group(1)}.jpg" alt="KGM {m.group(1).replace("-", " ").title()}"></a>') if f.exists() else ""
+    body = re.sub(r"\{\{bild:([a-z0-9-]+)\}\}", _bild, body)
     body = body.replace("{{modelle}}", modell_html).replace("{{formular}}", formular)
     gebaut.append(seite(p.name, meta.get("titel", site["firma"]), meta.get("beschreibung", ""), body))
 
@@ -109,6 +113,10 @@ for p in sorted((ROOT / "pages").glob("*.html")):
 for a in angebote:
     if a.get("preis") and not a.get("verbrauch"):
         fehler.append(f'Angebot "{a["modell"]}": Preis ohne Verbrauchsangaben – nach Pkw-EnVKV nicht zulässig')
+    if not a.get("bild"):
+        _slug = a["datei"].replace("angebot-", "").replace(".html", "")
+        if (ROOT / "assets" / "img" / f"{_slug}.jpg").exists():
+            a["bild"] = f"assets/img/{_slug}.jpg"
     bild = f'<div class="pic"><img src="{esc(a["bild"])}" alt="{esc(a["modell"])}"></div>' if a.get("bild") else ""
     inhalt = fill(T("angebot.html"), {
         "modell": esc(a["modell"]), "unterzeile": esc(a.get("unterzeile", "")),
@@ -116,6 +124,10 @@ for a in angebote:
         "eckdaten": "".join(f"<li><b>{esc(w)}</b><small>{esc(t)}</small></li>" for w, t in a.get("eckdaten", [])),
         "bild": bild, "box_titel": esc(a.get("box_titel", "Ihre Vorteile")), "vorteile": li(a.get("vorteile", [])),
         "verbrauch": esc(a.get("verbrauch", "")),
+        "beispiel": f'<p class="env">{esc(a["beispiel"])}</p>' if a.get("beispiel") else "",
+        "preis_zusatz": f'<small>{esc(a["preis_zusatz"])}</small>' if a.get("preis_zusatz") else "",
+        "rate_class": "rate" if a.get("preis_zusatz") else "",
+        "konf_eigen": f'<p><a class="btn g" href="{esc(a["konfigurator"])}">{esc(a["modell"])} konfigurieren</a></p>' if a.get("konfigurator") else "",
         "text_block": f'<section class="band light"><div class="in text">{a["text"]}</div></section>' if a.get("text") else "",
         "formular": formular,
         "konf_link": next((f'<p><a class="btn g" href="{esc(t["konfigurator"])}?linie=nomad">Nomad konfigurieren</a></p>' for t in technik if a["modell"].startswith(t["name"]) and t.get("konfigurator")), ""),
