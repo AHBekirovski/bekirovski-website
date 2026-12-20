@@ -545,3 +545,6 @@ footer .mik{display:inline-flex;align-items:center;gap:6px}footer .mik img{borde
 .nlist li a{flex-wrap:wrap}
 .nlist .nupe{flex:0 0 100%;order:3;font-size:12px;color:#5e5b7a;text-align:left;margin-top:2px}
 .nlist li a{row-gap:0}
+/* Nomad-Zeilen schlank: Aktionshinweis als kleines Etikett statt Balken */
+.nlist .sofi{flex:0 0 auto;padding:2px 8px;font-size:11px;white-space:nowrap}
+.nlist li a span{flex:1 1 auto}
