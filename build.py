@@ -56,13 +56,13 @@ def _zus(ab, uf):
 SOFI = '<span class="sofi">2,99 % Sonderfinanzierung</span>'
 FINDER_NOMAD = [
     dict(name="Nomad", sub="Die günstigen Sondermodelle mit 163 PS", bild="tivoli-nomad.jpg", ziel="angebot-tivoli-nomad.html", kat="suv",
-         rate="199 €", uf=1041, ufl={"Torres Nomad": 1241, "Torres Hybrid Nomad": 1241}, linien=[
+         rate="199 €", uf=1249, ufl={"Torres Nomad": 1249, "Torres Hybrid Nomad": 1249}, linien=[
             ("Tivoli Nomad", _ab("tivoli", ["nomad"]), "konfigurator-tivoli.html?linie=nomad", True),
             ("Korando Nomad", _ab("korando", ["nomad"]), "konfigurator-korando.html?linie=nomad", False),
             ("Torres Nomad", _ab("torres", ["nomad"]), "konfigurator-torres.html?linie=nomad", False),
             ("Torres Hybrid Nomad", _ab("torres", ["h-nomad"]), "konfigurator-torres.html?linie=h-nomad", False)],
          v="Tivoli Nomad 6MT 2WD: " + TV + " 7,1 l/100 km; CO₂ 162 g/km; Klasse F. Korando Nomad 6MT 2WD: 8,7–7,7 l/100 km; CO₂ 199–176 g/km; Klasse G. Torres Nomad 6MT 2WD: 7,9 l/100 km; CO₂ 180 g/km; Klasse G. Torres Hybrid Nomad: 6,1 l/100 km; CO₂ 139 g/km; Klasse E (alle WLTP, kombiniert)."),
-    dict(name="Nomad Plus", sub="Mehr Ausstattung: LED, Keyless-Go, schwarze Felgen", bild="korando.jpg", ziel="konfigurator-korando.html?linie=nomad-plus", kat="suv", uf=1041,
+    dict(name="Nomad Plus", sub="Mehr Ausstattung: LED, Keyless-Go, schwarze Felgen", bild="korando.jpg", ziel="konfigurator-korando.html?linie=nomad-plus", kat="suv", uf=1249,
          linien=[
             ("Tivoli Nomad Plus", _ab("tivoli", ["nomad-plus"]), "konfigurator-tivoli.html?linie=nomad-plus", True),
             ("Korando Nomad Plus", _ab("korando", ["nomad-plus"]), "konfigurator-korando.html?linie=nomad-plus", False)],
@@ -89,7 +89,7 @@ FINDER_MODELLE = [
     _m("torres", bild="torres-karte.jpg", kat="suv hybrid"),
     _m("actyon", bild="actyon-karte.jpg", kat="suv hybrid"),
     _m("torres-evx", bild="torres-evx.jpg", kat="suv elektro"),
-    dict(name="Torres EVX Cargo Van", sub="Elektro-Transporter für Gewerbe, ca. 2.000 l", ab=38990 + 1241, uf=1241, bild="cargo-van.jpg", ziel="#probefahrt", m="Torres EVX Cargo Van", kat="elektro gewerbe",
+    dict(name="Torres EVX Cargo Van", sub="Elektro-Transporter für Gewerbe, ca. 2.000 l", ab=38990 + 1249, uf=1249, bild="cargo-van.jpg", ziel="#probefahrt", m="Torres EVX Cargo Van", kat="elektro gewerbe",
          v="Torres EVX Cargo Van: Stromverbrauch kombiniert 19,7 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 498 km (WLTP)."),
     _m("rexton", bild="rexton-karte.jpg", kat="suv zug gewerbe"),
     _m("musso", sub="Diesel-Pick-up, bis 3,5 t Anhängelast", ab=_ab("musso", ["core", "lux"]), bild="musso-karte.jpg", kat="pickup zug gewerbe",
