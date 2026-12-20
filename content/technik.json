@@ -2,65 +2,407 @@
  "hinweis": "Quelle: KGM Preislisten und Broschüren (kgm.de), Stand siehe je Modell. Vor Änderungen Original-PDF prüfen. Keine Preise hier – Preiswerbung nur mit Endpreis inkl. Überführung.",
  "modelle": [
   {
-   "id": "torres-evx", "name": "Torres EVX", "datei": "kgm-torres-evx.html", "bild": "assets/img/torres.jpg",
+   "id": "torres-evx",
+   "name": "Torres EVX",
+   "datei": "kgm-torres-evx.html",
+   "bild": "assets/img/torres.jpg",
    "intro": "Das vollelektrische SUV von KGM: 503 km Reichweite nach WLTP, robuste LFP-Batterie und viel Platz.",
    "stand": "Preisliste und Broschüre 04/2026",
-   "linien": ["CORE", "BLISS", "LUX", "Sondermodell Nomad"],
-   "gruppen": [
-    ["Antrieb", [["Leistung", "152 kW (207 PS)"], ["Drehmoment", "339 Nm"], ["Antrieb", "Frontantrieb, Automatik"], ["0–100 km/h", "8,23 s"], ["Höchstgeschwindigkeit", "175 km/h"]]],
-    ["Batterie und Laden", [["Batterie", "LFP (Lithium-Eisenphosphat), 80,6 kWh"], ["Reichweite WLTP kombiniert", "503 km (Stadt 664 km)"], ["Laden AC", "11 kW, ca. 10,3 Std. (0–100 %)"], ["Laden DC", "bis 120 kW, ca. 36 Min. (10–80 %)"]]],
-    ["Maße und Gewichte", [["Länge / Breite / Höhe", "4.715 / 1.890 / 1.725 mm"], ["Radstand", "2.680 mm"], ["Kofferraum", "839 l, bis 1.662 l"], ["Leergewicht", "1.925 kg"], ["Zul. Gesamtgewicht", "2.435 kg"], ["Anhängelast gebremst / ungebremst", "1.500 / 500 kg"]]]
+   "linien": [
+    "CORE",
+    "BLISS",
+    "LUX",
+    "Sondermodell Nomad"
    ],
-   "garantie": "7 Jahre oder 150.000 km Herstellergarantie, Fahrbatterie 10 Jahre oder 1 Mio. km, 6 Jahre gegen Durchrostung – jeweils das zuerst Erreichte, es gelten die Garantiebedingungen von KGM.",
+   "gruppen": [
+    [
+     "Antrieb",
+     [
+      [
+       "Leistung",
+       "152 kW (207 PS)"
+      ],
+      [
+       "Drehmoment",
+       "339 Nm"
+      ],
+      [
+       "Antrieb",
+       "Frontantrieb, Automatik"
+      ],
+      [
+       "0–100 km/h",
+       "8,23 s"
+      ],
+      [
+       "Höchstgeschwindigkeit",
+       "175 km/h"
+      ]
+     ]
+    ],
+    [
+     "Batterie und Laden",
+     [
+      [
+       "Batterie",
+       "LFP (Lithium-Eisenphosphat), 80,6 kWh"
+      ],
+      [
+       "Reichweite WLTP kombiniert",
+       "503 km (Stadt 664 km)"
+      ],
+      [
+       "Laden AC",
+       "11 kW, ca. 10,3 Std. (0–100 %)"
+      ],
+      [
+       "Laden DC",
+       "bis 120 kW, ca. 36 Min. (10–80 %)"
+      ]
+     ]
+    ],
+    [
+     "Maße und Gewichte",
+     [
+      [
+       "Länge / Breite / Höhe",
+       "4.715 / 1.890 / 1.725 mm"
+      ],
+      [
+       "Radstand",
+       "2.680 mm"
+      ],
+      [
+       "Kofferraum",
+       "839 l, bis 1.662 l"
+      ],
+      [
+       "Leergewicht",
+       "1.925 kg"
+      ],
+      [
+       "Zul. Gesamtgewicht",
+       "2.435 kg"
+      ],
+      [
+       "Anhängelast gebremst / ungebremst",
+       "1.500 / 500 kg"
+      ]
+     ]
+    ]
+   ],
+   "garantie": "7 Jahre oder 150.000 km Herstellergarantie, Fahrbatterie 10 Jahre oder 1 Mio. km, 6 Jahre gegen Durchrostung, 7 Jahre europaweite KGM-Mobilitätsgarantie ab Erstzulassung – jeweils das zuerst Erreichte, es gelten die Garantiebedingungen von KGM.",
    "verbrauch": "Torres EVX: Stromverbrauch kombiniert 19,3 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 503 km (WLTP)."
   },
   {
-   "id": "torres", "name": "Torres Hybrid", "datei": "kgm-torres-hybrid.html", "bild": "assets/img/torres.jpg",
+   "id": "torres",
+   "name": "Torres Hybrid",
+   "datei": "kgm-torres-hybrid.html",
+   "bild": "assets/img/torres.jpg",
    "intro": "Der Torres mit Dual-Tech-Hybrid: 204 PS Systemleistung und 6,1 l auf 100 km.",
    "stand": "Preisliste und Broschüre 09/2025",
-   "linien": ["BLISS", "FOREST", "LUX"],
-   "gruppen": [
-    ["Antrieb", [["Systemleistung", "150 kW (204 PS)"], ["Elektromotor", "130 kW (177 PS)"], ["Verbrennungsmotor", "1.5 T-GDi, 110 kW (150 PS)"], ["Getriebe", "Hybridgetriebe DHT, Frontantrieb"], ["Hybridbatterie", "1,83 kWh"], ["Höchstgeschwindigkeit", "180 km/h"]]],
-    ["Maße und Gewichte", [["Länge / Breite / Höhe", "4.705 / 1.890 / 1.710 mm"], ["Radstand", "2.680 mm"], ["Kofferraum", "703 l, bis 1.662 l"], ["Leergewicht", "1.670 kg"], ["Zul. Gesamtgewicht", "2.250 kg"], ["Anhängelast gebremst", "1.300 kg"], ["Tank", "50 l"]]]
+   "linien": [
+    "BLISS",
+    "FOREST",
+    "LUX"
    ],
-   "garantie": "5 Jahre oder 100.000 km Herstellergarantie, Hochvoltkomponenten 7 Jahre oder 150.000 km, 6 Jahre gegen Durchrostung – jeweils das zuerst Erreichte, es gelten die Garantiebedingungen von KGM.",
+   "gruppen": [
+    [
+     "Antrieb",
+     [
+      [
+       "Systemleistung",
+       "150 kW (204 PS)"
+      ],
+      [
+       "Elektromotor",
+       "130 kW (177 PS)"
+      ],
+      [
+       "Verbrennungsmotor",
+       "1.5 T-GDi, 110 kW (150 PS)"
+      ],
+      [
+       "Getriebe",
+       "Hybridgetriebe DHT, Frontantrieb"
+      ],
+      [
+       "Hybridbatterie",
+       "1,83 kWh"
+      ],
+      [
+       "Höchstgeschwindigkeit",
+       "180 km/h"
+      ]
+     ]
+    ],
+    [
+     "Maße und Gewichte",
+     [
+      [
+       "Länge / Breite / Höhe",
+       "4.705 / 1.890 / 1.710 mm"
+      ],
+      [
+       "Radstand",
+       "2.680 mm"
+      ],
+      [
+       "Kofferraum",
+       "703 l, bis 1.662 l"
+      ],
+      [
+       "Leergewicht",
+       "1.670 kg"
+      ],
+      [
+       "Zul. Gesamtgewicht",
+       "2.250 kg"
+      ],
+      [
+       "Anhängelast gebremst",
+       "1.300 kg"
+      ],
+      [
+       "Tank",
+       "50 l"
+      ]
+     ]
+    ]
+   ],
+   "garantie": "5 Jahre oder 100.000 km Herstellergarantie, Hochvoltkomponenten 7 Jahre oder 150.000 km, 6 Jahre gegen Durchrostung, 5 Jahre europaweite KGM-Mobilitätsgarantie ab Erstzulassung – jeweils das zuerst Erreichte, es gelten die Garantiebedingungen von KGM.",
    "verbrauch": "Torres Hybrid: Kraftstoffverbrauch kombiniert 6,1 l/100 km; CO₂-Emissionen kombiniert 139 g/km; CO₂-Klasse E."
   },
   {
-   "id": "musso-ev", "name": "Musso EV", "datei": "kgm-musso-ev.html", "bild": "assets/img/mussoev.jpg",
+   "id": "musso-ev",
+   "name": "Musso EV",
+   "datei": "kgm-musso-ev.html",
+   "bild": "assets/img/mussoev.jpg",
    "intro": "Der elektrische Pick-up: wahlweise mit Allrad, bis 2,3 t Anhängelast und Strom für unterwegs (V2L).",
    "stand": "Preisliste 10/2026, Broschüre",
-   "linien": ["CORE", "LUX", "BLACK"],
-   "gruppen": [
-    ["Antrieb", [["Leistung 2WD", "152 kW (207 PS), 339 Nm"], ["Leistung 4WD", "175 kW (238 PS) Systemleistung, zwei E-Motoren"], ["0–100 km/h", "9,16 s (2WD) / 7,98 s (4WD)"], ["Höchstgeschwindigkeit", "162 km/h (2WD) / 177 km/h (4WD)"]]],
-    ["Batterie und Laden", [["Batterie", "LFP (Lithium-Eisenphosphat), 80,6 kWh"], ["Reichweite WLTP kombiniert", "420 km (2WD) / 379 km (4WD)"], ["Laden DC", "bis 120 kW, ca. 36 Min. (10–80 %)"], ["Laden AC", "Onboard-Ladegerät 10,5 kW"], ["Vehicle-to-Load (V2L)", "Serie, Adapter als Zubehör"]]],
-    ["Maße und Gewichte", [["Länge / Breite / Höhe", "5.160 / 1.920 / 1.740 mm"], ["Radstand", "3.150 mm"], ["Nutzlast", "bis 500 kg"], ["Zul. Gesamtgewicht", "3.070 kg (2WD) / 3.090 kg (4WD)"], ["Anhängelast gebremst", "1.800 kg (2WD) / 2.300 kg (4WD)"], ["Anhängelast ungebremst", "750 kg"]]]
+   "linien": [
+    "CORE",
+    "LUX",
+    "BLACK"
    ],
-   "garantie": "7 Jahre oder 150.000 km Herstellergarantie, Fahrbatterie 10 Jahre oder 1 Mio. km, 6 Jahre gegen Durchrostung – jeweils das zuerst Erreichte, es gelten die Garantiebedingungen von KGM.",
+   "gruppen": [
+    [
+     "Antrieb",
+     [
+      [
+       "Leistung 2WD",
+       "152 kW (207 PS), 339 Nm"
+      ],
+      [
+       "Leistung 4WD",
+       "175 kW (238 PS) Systemleistung, zwei E-Motoren"
+      ],
+      [
+       "0–100 km/h",
+       "9,16 s (2WD) / 7,98 s (4WD)"
+      ],
+      [
+       "Höchstgeschwindigkeit",
+       "162 km/h (2WD) / 177 km/h (4WD)"
+      ]
+     ]
+    ],
+    [
+     "Batterie und Laden",
+     [
+      [
+       "Batterie",
+       "LFP (Lithium-Eisenphosphat), 80,6 kWh"
+      ],
+      [
+       "Reichweite WLTP kombiniert",
+       "420 km (2WD) / 379 km (4WD)"
+      ],
+      [
+       "Laden DC",
+       "bis 120 kW, ca. 36 Min. (10–80 %)"
+      ],
+      [
+       "Laden AC",
+       "Onboard-Ladegerät 10,5 kW"
+      ],
+      [
+       "Vehicle-to-Load (V2L)",
+       "Serie, Adapter als Zubehör"
+      ]
+     ]
+    ],
+    [
+     "Maße und Gewichte",
+     [
+      [
+       "Länge / Breite / Höhe",
+       "5.160 / 1.920 / 1.740 mm"
+      ],
+      [
+       "Radstand",
+       "3.150 mm"
+      ],
+      [
+       "Nutzlast",
+       "bis 500 kg"
+      ],
+      [
+       "Zul. Gesamtgewicht",
+       "3.070 kg (2WD) / 3.090 kg (4WD)"
+      ],
+      [
+       "Anhängelast gebremst",
+       "1.800 kg (2WD) / 2.300 kg (4WD)"
+      ],
+      [
+       "Anhängelast ungebremst",
+       "750 kg"
+      ]
+     ]
+    ]
+   ],
+   "garantie": "7 Jahre oder 150.000 km Herstellergarantie, Fahrbatterie 10 Jahre oder 1 Mio. km, 6 Jahre gegen Durchrostung, 7 Jahre europaweite KGM-Mobilitätsgarantie ab Erstzulassung – jeweils das zuerst Erreichte, es gelten die Garantiebedingungen von KGM.",
    "verbrauch": "Musso EV: Stromverbrauch kombiniert 26,0–23,0 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A."
   },
   {
-   "id": "musso", "name": "Musso", "datei": "kgm-musso.html", "bild": "assets/img/musso.jpg",
+   "id": "musso",
+   "name": "Musso",
+   "datei": "kgm-musso.html",
+   "bild": "assets/img/musso.jpg",
    "intro": "Der Diesel-Pick-up mit Leiterrahmen und Allrad. Mit Automatik bis 3,5 t Anhängelast, als Musso Grand mit längerer Ladefläche.",
    "stand": "Preisliste 06/2026, Broschüre",
-   "linien": ["Musso CORE", "Musso LUX", "Musso Grand CORE", "Musso Grand LUX"],
-   "gruppen": [
-    ["Antrieb", [["Motor", "2.2 Diesel, 148 kW (202 PS)"], ["Drehmoment", "400 Nm (Schaltgetriebe) / 441 Nm (Automatik)"], ["Antrieb", "zuschaltbarer Allradantrieb"], ["Höchstgeschwindigkeit", "177 km/h (Schaltgetriebe) / 172 km/h (Automatik)"]]],
-    ["Maße und Gewichte", [["Länge / Breite / Höhe Musso", "5.150 / 1.950 / 1.865 mm"], ["Länge / Breite / Höhe Musso Grand", "5.460 / 1.950 / 1.875 mm"], ["Ladefläche Volumen", "1.011 l (Musso) / 1.262 l (Grand)"], ["Zul. Gesamtgewicht", "2.940 kg (Musso) / 3.290 kg (Grand)"], ["Anhängelast gebremst Automatik", "3.500 kg"], ["Anhängelast gebremst Schaltgetriebe", "2.800 kg (Musso) / 2.600 kg (Grand)"], ["Anhängelast ungebremst", "750 kg"]]]
+   "linien": [
+    "Musso CORE",
+    "Musso LUX",
+    "Musso Grand CORE",
+    "Musso Grand LUX"
    ],
-   "garantie": "5 Jahre oder 150.000 km Herstellergarantie, 6 Jahre gegen Durchrostung – jeweils das zuerst Erreichte, es gelten die Garantiebedingungen von KGM.",
+   "gruppen": [
+    [
+     "Antrieb",
+     [
+      [
+       "Motor",
+       "2.2 Diesel, 148 kW (202 PS)"
+      ],
+      [
+       "Drehmoment",
+       "400 Nm (Schaltgetriebe) / 441 Nm (Automatik)"
+      ],
+      [
+       "Antrieb",
+       "zuschaltbarer Allradantrieb"
+      ],
+      [
+       "Höchstgeschwindigkeit",
+       "177 km/h (Schaltgetriebe) / 172 km/h (Automatik)"
+      ]
+     ]
+    ],
+    [
+     "Maße und Gewichte",
+     [
+      [
+       "Länge / Breite / Höhe Musso",
+       "5.150 / 1.950 / 1.865 mm"
+      ],
+      [
+       "Länge / Breite / Höhe Musso Grand",
+       "5.460 / 1.950 / 1.875 mm"
+      ],
+      [
+       "Ladefläche Volumen",
+       "1.011 l (Musso) / 1.262 l (Grand)"
+      ],
+      [
+       "Zul. Gesamtgewicht",
+       "2.940 kg (Musso) / 3.290 kg (Grand)"
+      ],
+      [
+       "Anhängelast gebremst Automatik",
+       "3.500 kg"
+      ],
+      [
+       "Anhängelast gebremst Schaltgetriebe",
+       "2.800 kg (Musso) / 2.600 kg (Grand)"
+      ],
+      [
+       "Anhängelast ungebremst",
+       "750 kg"
+      ]
+     ]
+    ]
+   ],
+   "garantie": "5 Jahre oder 150.000 km Herstellergarantie, 6 Jahre gegen Durchrostung, 5 Jahre europaweite KGM-Mobilitätsgarantie ab Erstzulassung – jeweils das zuerst Erreichte, es gelten die Garantiebedingungen von KGM.",
    "verbrauch": "Musso: Kraftstoffverbrauch kombiniert 9,6–9,1 l/100 km; CO₂-Emissionen kombiniert 252–238 g/km; CO₂-Klasse G. Musso Grand: Kraftstoffverbrauch kombiniert 9,9–9,8 l/100 km; CO₂-Emissionen kombiniert 261–257 g/km; CO₂-Klasse G."
   },
   {
-   "id": "rexton", "name": "Rexton", "datei": "kgm-rexton.html", "bild": "assets/img/rexton.jpg",
+   "id": "rexton",
+   "name": "Rexton",
+   "datei": "kgm-rexton.html",
+   "bild": "assets/img/rexton.jpg",
    "intro": "Der große SUV mit Leiterrahmen, Allrad und 8-Stufen-Automatik. 3,5 t Anhängelast, auf Wunsch mit sieben Sitzen.",
    "stand": "Preisliste 03/2026, Broschüre 05/2025",
-   "linien": ["CORE", "BLISS", "LUX", "BLACK"],
-   "gruppen": [
-    ["Antrieb", [["Motor", "2.2 Diesel, 148 kW (202 PS)"], ["Drehmoment", "441 Nm"], ["Antrieb", "Allrad, 8-Stufen-Automatik"], ["Höchstgeschwindigkeit", "184 km/h"]]],
-    ["Maße und Gewichte", [["Länge / Breite / Höhe", "4.850 / 1.960 / 1.825 mm"], ["Radstand", "2.865 mm"], ["Sitzplätze", "5, optional 7"], ["Kofferraum (5-Sitzer)", "1.051 l, bis 1.977 l"], ["Zul. Gesamtgewicht", "2.800 kg (5-Sitzer) / 2.950 kg (7-Sitzer)"], ["Anhängelast gebremst / ungebremst", "3.500 / 750 kg"]]]
+   "linien": [
+    "CORE",
+    "BLISS",
+    "LUX",
+    "BLACK"
    ],
-   "garantie": "5 Jahre oder 150.000 km Herstellergarantie, 6 Jahre gegen Durchrostung – jeweils das zuerst Erreichte, es gelten die Garantiebedingungen von KGM.",
+   "gruppen": [
+    [
+     "Antrieb",
+     [
+      [
+       "Motor",
+       "2.2 Diesel, 148 kW (202 PS)"
+      ],
+      [
+       "Drehmoment",
+       "441 Nm"
+      ],
+      [
+       "Antrieb",
+       "Allrad, 8-Stufen-Automatik"
+      ],
+      [
+       "Höchstgeschwindigkeit",
+       "184 km/h"
+      ]
+     ]
+    ],
+    [
+     "Maße und Gewichte",
+     [
+      [
+       "Länge / Breite / Höhe",
+       "4.850 / 1.960 / 1.825 mm"
+      ],
+      [
+       "Radstand",
+       "2.865 mm"
+      ],
+      [
+       "Sitzplätze",
+       "5, optional 7"
+      ],
+      [
+       "Kofferraum (5-Sitzer)",
+       "1.051 l, bis 1.977 l"
+      ],
+      [
+       "Zul. Gesamtgewicht",
+       "2.800 kg (5-Sitzer) / 2.950 kg (7-Sitzer)"
+      ],
+      [
+       "Anhängelast gebremst / ungebremst",
+       "3.500 / 750 kg"
+      ]
+     ]
+    ]
+   ],
+   "garantie": "5 Jahre oder 150.000 km Herstellergarantie, 6 Jahre gegen Durchrostung, 5 Jahre europaweite KGM-Mobilitätsgarantie ab Erstzulassung – jeweils das zuerst Erreichte, es gelten die Garantiebedingungen von KGM.",
    "verbrauch": "Rexton: Kraftstoffverbrauch kombiniert 8,4–8,2 l/100 km; CO₂-Emissionen kombiniert 219–216 g/km; CO₂-Klasse G."
   }
  ]
