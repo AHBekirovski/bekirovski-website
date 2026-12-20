@@ -154,7 +154,7 @@ _ICON = {
  "YouTube": '<svg viewBox="0 0 24 24" width="24" height="22" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>',
  "TikTok": '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16.6 3c.4 2 1.6 3.4 3.6 3.6v3a7 7 0 0 1-3.6-1.1v6.3A5.8 5.8 0 1 1 10.8 9v3.1a2.8 2.8 0 1 0 2.8 2.8V3z"/></svg>',
 }
-social_html = "".join(f'<a href="{esc(u)}" target="_blank" rel="noopener" aria-label="{esc(n)}">{_ICON[n]}</a>' for n, u in site.get("social", {}).items() if u and n in _ICON)
+social_html = "".join((f'<a href="{esc(u)}" target="_blank" rel="noopener" aria-label="{esc(n)}">{_ICON[n]}</a>' if u else f'<span class="bald" title="{esc(n)} – folgt in Kürze" aria-label="{esc(n)} folgt in Kürze">{_ICON[n]}</span>') for n, u in site.get("social", {}).items() if n in _ICON)
 social_html = f'<div class="social">{social_html}</div>' if social_html else ""
 
 
