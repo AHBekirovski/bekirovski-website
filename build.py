@@ -94,7 +94,7 @@ def _nkarte(c):
         _v = _nverb(c, _n)
         if _v: _p[_i] += f'<i class="nv">{esc(_v)}</i>'
     lis = "</li>".join(_p)
-    rate = f'<em>Tivoli Nomad oder {c["rate"]}<small> mtl.*</small></em>' if c.get("rate") else ""
+    rate = f'<em>Tivoli Nomad ab {c["rate"]}<small> mtl.*</small></em>' if c.get("rate") else ""
     ab = min(p for _, p, _, _ in c["linien"])
     return (f'<div class="fcard nk" data-k="{c["kat"]}"><a class="fp" href="{c["ziel"]}"><img src="assets/img/{c["bild"]}" alt="KGM {esc(c["name"])}" loading="lazy"><span class="fbadge">Sondermodell</span></a>'
             f'<div class="fb"><b>{esc(c["name"])}</b><small>{esc(c["sub"])}</small><span class="fpr">ab {_eur(ab)}</span>{_zus(ab, c.get("uf"))}{rate}'
