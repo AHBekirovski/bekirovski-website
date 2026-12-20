@@ -318,3 +318,65 @@ nav.top .cta{white-space:nowrap;flex-shrink:0}
 .bk-side .btn:disabled{opacity:.45;cursor:not-allowed}
 .bk-demo{font-size:12px}
 @media(max-width:900px){.bk{grid-template-columns:1fr}.bk-side{position:static}}
+/* ===== Hell-Thema (Dez 2026): alles hell, Akzente Lila und Gold ===== */
+:root{color-scheme:light;--ink:#1f1d35;--mut:#5e5b7a;--gold-t:#8a6d33}
+body{background:#fff;color:var(--ink)}
+.btn.p{background:var(--ink2);color:#fff}
+.btn.s{background:#fff;color:var(--ink2);border:1.5px solid #cfcce0;backdrop-filter:none}
+.btn.d{background:var(--ink2);color:#fff}
+/* Kopfzeile */
+nav.top{background:rgba(255,255,255,.94);color:var(--ink2);box-shadow:0 1px 0 #ebe9f2}
+nav.top .logo i{background:#cfcce0}
+nav.top .korea{border:1px solid #e1dfeb}
+nav.top .bk-menu summary{border-color:#cfcce0}
+nav.top .bk-menu ul{background:#fff;box-shadow:0 12px 30px rgba(20,18,40,.15)}
+nav.top ul a:hover{color:var(--gold-t)}
+/* Startbild */
+.hero,.hero.split{background:var(--soft)}
+.hero-pic::after{background:linear-gradient(90deg,rgba(245,244,249,0) 55%,var(--soft) 100%)}
+@media(max-width:900px){.hero-pic::after{background:linear-gradient(180deg,rgba(245,244,249,0) 60%,var(--soft) 100%)}}
+.hero p{color:#3d3a58}.hero .vh{color:var(--mut)}.hero .date{color:var(--gold-t)}
+.hero .k i{background:#cfcce0}
+.hero small{color:var(--mut)}
+/* Angebote */
+.band.dark2,.band.offer{background:var(--soft);color:var(--ink)}
+.band.dark2 .lead,.band.dark2 .env,.band.offer .env,.band.offer .sub{color:var(--mut)}
+.band.offer .btn.s,.band.dark2 .btn.s{background:#fff;color:var(--ink2)}
+.band.offer .box,.band.dark2 .box{background:#fff;box-shadow:0 10px 30px rgba(20,18,40,.07)}
+.box ul{color:#4a4766}
+.price{color:var(--ink2)}
+.price span{color:var(--mut)}
+.offer.rate .price small{color:var(--gold-t)}
+.facts li{border-top-color:#d9d6e6}.facts small{color:var(--mut)}
+.offer .pic{background:#e9e7f1}
+#tivoli-nomad{background:linear-gradient(180deg,#fff 0,var(--soft) 100%)}
+/* Fotos der Modelle bleiben Fotos – Text weiß auf Bild */
+.model{color:#fff}
+.model .btn.s{background:rgba(30,28,50,.6);color:#fff;border:0;backdrop-filter:blur(6px)}
+/* Leistungsleiste */
+.trust span{color:var(--mut)}
+/* Formulare dunkler Rest */
+input,select,textarea{color:var(--ink);background:#fff;border:1.5px solid #cfcce0}
+.ok{color:var(--gold-t)}
+/* Fußzeile */
+footer{background:var(--soft);border-top:1px solid #e4e2ee;color:var(--ink)}
+footer h3{color:var(--gold-t)}
+footer p,footer .bot{color:var(--mut)}
+footer .bot{border-top-color:#e4e2ee}
+.people figure{background:var(--soft)}
+.people span{color:var(--gold-t)}
+.faq summary::after{color:var(--gold-t)}
+.mbar{background:rgba(255,255,255,.97)}
+/* Finder über die volle Breite – wie die Modellbilder */
+.finder{margin-top:0;padding:clamp(28px,4vw,56px) max(5vw,16px) 0;background:#fff}
+.fin{max-width:none;border-radius:0;box-shadow:none;padding:0}
+.fhead{max-width:none}
+.fcards{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));overflow:visible;scrollbar-width:none}
+.fcards::-webkit-scrollbar{display:none}
+.fnote{margin-top:16px}
+.trust{max-width:none;margin:0;padding:24px max(5vw,16px) clamp(32px,4vw,56px);background:#fff}
+@media(max-width:800px){
+ .fcards{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78%;overflow-x:auto}
+}
+@media(min-width:801px){.fcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1500px){.fcards{grid-template-columns:repeat(8,minmax(0,1fr))}}
