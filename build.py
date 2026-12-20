@@ -56,7 +56,7 @@ def _zus(ab, uf):
 SOFI = '<span class="sofi">2,99 % Sonderfinanzierung</span>'
 FINDER_NOMAD = [
     dict(name="Nomad", sub="Die günstigen Sondermodelle mit 163 PS", bild="tivoli-nomad.jpg", ziel="angebot-tivoli-nomad.html", kat="suv",
-         rate="199 €", uf=1249, ufl={"Torres Nomad": 1249, "Torres Hybrid Nomad": 1249}, linien=[
+         rate="191,92 €", uf=1249, ufl={"Torres Nomad": 1249, "Torres Hybrid Nomad": 1249}, linien=[
             ("Tivoli Nomad", _ab("tivoli", ["nomad"]), "konfigurator-tivoli.html?linie=nomad", True),
             ("Korando Nomad", _ab("korando", ["nomad"]), "konfigurator-korando.html?linie=nomad", False),
             ("Torres Nomad", _ab("torres", ["nomad"]), "konfigurator-torres.html?linie=nomad", False),
