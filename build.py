@@ -289,7 +289,8 @@ karten = "".join(f'''<a class="mcard" href="{d}"><b>{esc(k["modell"])}</b><small
 inhalt = f'''<section class="band"><div class="in"><p class="sub">KGM Konfigurator</p><h1 style="font-size:clamp(34px,5vw,56px);margin:0 0 12px">Ihren KGM konfigurieren</h1>
 <p class="lead">Modell wählen, Ausstattung zusammenstellen, Endpreis inklusive Überführung sehen und Angebot direkt bei uns anfordern.</p>
 <div class="mcards">{karten}</div>
-<p class="env">Preise: unverbindliche Preisempfehlung der KGM Europe GmbH zzgl. unserer Überführung. Zulassung inkl. Wunschkennzeichen auf Wunsch 149 €. Torres EVX Nomad: unser Angebotspreis.</p></div></section>'''
+<p class="env">Preise: unverbindliche Preisempfehlung der KGM Europe GmbH zzgl. unserer Überführung. Zulassung inkl. Wunschkennzeichen auf Wunsch 149 €. Torres EVX Nomad: unser Angebotspreis.</p>
+<ul class="env verb-ueb">{"".join("<li>" + esc(k.get("verbrauch", "")) + "</li>" for k, d, ab in konfigs if k.get("verbrauch"))}</ul></div></section>'''
 gebaut.append(seite("konfigurator.html", "KGM Konfigurator – alle Modelle | Autohaus Bekirovski Dormagen", "Alle KGM-Modelle online konfigurieren: Torres EVX, Torres, Actyon, Musso EV, Musso, Rexton, Korando und Tivoli – mit Endpreis inkl. Überführung.", inhalt))
 
 # Fragen und Antworten (FAQ) – auch für Google und KI-Suche
