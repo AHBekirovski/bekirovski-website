@@ -175,6 +175,21 @@ for m in modelle:
   <p class="env">{esc(m.get("verbrauch") or "Verbrauchsangaben folgen.")}</p></div>
 </section>'''
 
+# Fahrzeugbestand (mobile.de)
+import bestand as B
+_bp = ROOT / "content" / "bestand.json"
+_uf = {}
+for _kp in (ROOT / "content" / "konfigurator").glob("*.json"):
+    _uf[_kp.stem] = json.loads(_kp.read_text("utf-8")).get("ueberfuehrung", 0)
+fahrzeuge = B.aufbereiten(json.loads(_bp.read_text("utf-8")), _uf) if _bp.exists() else []
+for f in fahrzeuge:
+    if not f["verbrauch"]:
+        fehler.append(f'Bestand {f["nr"]}: Verbrauchsangaben fehlen')
+    gebaut.append(seite(f'fahrzeug-{f["id"]}.html', f'{f["titel"]} | Autohaus Bekirovski Dormagen',
+        f'{f["titel"]}, {f["zustand"]}, {f["kraftstoff"]} – jetzt beim KGM-Vertragshändler in Dormagen anfragen.',
+        B.detail_html(f, (ROOT / "content" / "konfigurator" / f"{f['mid']}.json").exists()) + B.schema(f, site["domain"]) + formular,
+        bild=(f["bilder"][0] if f["bilder"] else "assets/img/torres.jpg")))
+
 # Feste Seiten
 for p in sorted((ROOT / "pages").glob("*.html")):
     raw = p.read_text("utf-8")
@@ -186,6 +201,7 @@ for p in sorted((ROOT / "pages").glob("*.html")):
         return (f'<a class="pic" href="angebot-{m.group(1)}.html"><img src="assets/img/{m.group(1)}.jpg" alt="KGM {m.group(1).replace("-", " ").title()}"></a>') if f.exists() else ""
     body = re.sub(r"\{\{bild:([a-z0-9-]+)\}\}", _bild, body)
     body = body.replace("{{finder}}", finder_html)
+    body = body.replace("{{bestand}}", B.liste_html(fahrzeuge)).replace("{{bestand_gw}}", B.liste_html(fahrzeuge, nur_gw=True))
     body = body.replace("{{modelle}}", modell_html).replace("{{formular}}", formular)
     gebaut.append(seite(p.name, meta.get("titel", site["firma"]), meta.get("beschreibung", ""), body))
 

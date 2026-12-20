@@ -26,8 +26,6 @@ jobs:
           MOBILE_PASS: ${{ secrets.MOBILE_PASS }}
         run: python scripts/mobile_bestand.py
       - run: python build.py
-      - name: Rohdaten zur Prüfung mitveröffentlichen (vorübergehend)
-        run: if [ -f content/bestand.json ]; then cp content/bestand.json _site/bestand-roh.json; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
