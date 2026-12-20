@@ -10,6 +10,7 @@
         <p class="env" id="k-info"></p>
         <h2><span>2</span> Farbe</h2><div id="k-farben" class="kcol"></div><p id="k-farbname" class="env"></p>
         <h2><span>3</span> Optionen</h2><div id="k-optionen" class="kchk"></div>
+        <div id="k-zub-wrap" hidden><h2><span>4</span> Zubehör</h2><div id="k-zub" class="kchk"></div></div>
         <h2><span>+</span> Unser Service</h2><div id="k-extras" class="kchk"></div>
       </div>
       <aside class="ksum box">
@@ -34,7 +35,7 @@
 </section>
 <script>
 (function(){
-var D={{daten}}, S={linie:D.linien[0].id,farbe:null,opt:{},ext:{}};
+var D={{daten}}, S={linie:D.linien[0].id,farbe:null,opt:{},ext:{},zub:{}};
 var $=function(i){return document.getElementById(i)}, eur=function(n){return n.toLocaleString('de-DE')+' €'};
 var UF=D.ueberfuehrung||0, MP=D.metallic_preis||0, ZL=149; S.zl=false;
 function L(){return D.linien.find(function(l){return l.id===S.linie})}
@@ -62,12 +63,15 @@ function render(){
   $('k-optionen').innerHTML=(opts.map(function(o){var miss=(o.requires||[]).filter(function(r){return !has(r)&&O(r)&&!avail(O(r))});
       var dis=miss.length?' disabled':''; return '<label'+(dis?' class="serie"':'')+'><input type="checkbox" data-o="'+o.id+'"'+(S.opt[o.id]?' checked':'')+dis+'> '+o.name+'<b>'+(o.preis?eur(o.preis):'ohne Aufpreis')+'</b></label>'}).join('')+
     serieOpts.map(function(o){return '<label class="serie"><input type="checkbox" checked disabled> '+o.name+'<b>Serie</b></label>'}).join(''))||'<p class="env">Keine weiteren Optionen.</p>';
+  var Z=D.zubehoer||[]; $('k-zub-wrap').hidden=!Z.length;
+  $('k-zub').innerHTML=Z.map(function(z){return '<label><input type="checkbox" data-zb="'+z.id+'"'+(S.zub[z.id]?' checked':'')+'> '+z.name+'<b>'+eur(z.preis)+'</b></label>'}).join('');
   $('k-extras').innerHTML='<label><input type="checkbox" data-z="1"'+(S.zl?' checked':'')+'> Zulassung inkl. Wunschkennzeichen durch uns<b>'+eur(ZL)+'</b></label>'+D.extras.map(function(e){return '<label><input type="checkbox" data-e="'+e.id+'"'+(S.ext[e.id]?' checked':'')+'> '+e.name+'</label>'}).join('');
   var summe=l.preis, liste=[D.modell+' '+l.name+' ('+l.untertitel+')'+(l.inkl_ueberfuehrung?' inkl. Überführung':' – UPE')+': '+eur(l.preis),'Farbe: '+f.name];
   if(f.metallic&&!metSerie){summe+=MP; liste.push('Metallic-Lackierung: '+eur(MP))}
   opts.forEach(function(o){if(S.opt[o.id]){summe+=o.preis; liste.push(o.name+': '+(o.preis?eur(o.preis):'ohne Aufpreis'))}});
   serieOpts.forEach(function(o){liste.push(o.name+': Serie')});
   if(!l.inkl_ueberfuehrung&&UF){summe+=UF; liste.push('Überführung: '+eur(UF))}
+  (D.zubehoer||[]).forEach(function(z){if(S.zub[z.id]){summe+=z.preis; liste.push('Zubehör '+z.name+': '+eur(z.preis))}});
   if(S.zl){summe+=ZL; liste.push('Zulassung inkl. Wunschkennzeichen: '+eur(ZL))}
   D.extras.forEach(function(e){if(S.ext[e.id]) liste.push(e.name)});
   S.liste=liste; S.summe=summe;
@@ -84,7 +88,8 @@ document.addEventListener('change',function(e){var t=e.target;
     else{D.optionen.forEach(function(x){if((x.requires||[]).indexOf(o.id)>=0&&!serie(o.id)) delete S.opt[x.id]})}
     render()}
   if(t.dataset.e){S.ext[t.dataset.e]=t.checked; render()}
-  if(t.dataset.z){S.zl=t.checked; render()}});
+  if(t.dataset.z){S.zl=t.checked; render()}
+  if(t.dataset.zb){S.zub[t.dataset.zb]=t.checked; render()}});
 var art='Angebot anfordern'; document.querySelectorAll('#k-form button').forEach(function(b){b.addEventListener('click',function(){art=b.dataset.art})});
 $('k-form').addEventListener('submit',function(e){e.preventDefault();
   var body='Anfrage: '+art+'\n\nKonfiguration:\n- '+S.liste.join('\n- ')+'\nSumme: '+eur(S.summe)+'\n\nName: '+$('k-name').value+'\nTelefon: '+$('k-tel').value+'\nE-Mail: '+$('k-mail').value+'\n\n'+$('k-msg').value;
