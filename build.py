@@ -189,7 +189,7 @@ for m in modelle:
     if not m.get("verbrauch"):
         fehler.append(f'Modell "{m["name"]}": Verbrauchsangaben fehlen (content/modelle.json)')
     modell_html += f'''
-<section class="model" id="{esc(m["id"])}"><div class="mslides">{"".join('<img src="'+esc(x)+'" alt="KGM '+esc(m["name"])+'"'+(' class="on"' if n==0 else ' loading="lazy"')+'>' for n,x in enumerate(m.get("bilder") or [m["bild"]]))}</div>
+<section class="model" id="{esc(m["id"])}"><span class="siegel" aria-label="Made in Korea"><img src="assets/img/flagge-korea.png" alt=""><b>MADE IN</b><b>KOREA</b></span><div class="mslides">{"".join('<img src="'+esc(x)+'" alt="KGM '+esc(m["name"])+'"'+(' class="on"' if n==0 else ' loading="lazy"')+'>' for n,x in enumerate(m.get("bilder") or [m["bild"]]))}</div>
   <div><h2>{esc(m["name"])}</h2><p>{esc(m["sub"])}</p></div>
   <div><div class="row"><a class="btn p" href="#probefahrt" data-m="{esc(m["name"])}">Termin vereinbaren</a>{f'<a class="btn s" href="{esc(technik_datei[m["id"]])}#daten">Technische Daten</a>' if m["id"] in technik_datei else ""}<a class="btn s" href="konfigurator-{esc(m["id"])}.html">Konfigurieren</a></div>
   <p class="env">{esc(m.get("verbrauch") or "Verbrauchsangaben folgen.")}</p></div>
