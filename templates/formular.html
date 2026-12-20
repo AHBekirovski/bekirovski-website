@@ -1,20 +1,74 @@
 <section class="band" id="probefahrt">
   <div class="in">
     <h2>Termin vereinbaren</h2>
-    <p class="lead">Wir beraten ausschließlich nach Terminvereinbarung – vor Ort in Dormagen oder online per Video. So nehmen wir uns Zeit nur für Sie. Schlagen Sie uns einen Wunschtermin vor, wir bestätigen ihn persönlich.</p>
+    <p class="lead">Wir beraten ausschließlich nach Termin – vor Ort in Dormagen, am Telefon oder per Video. So nehmen wir uns Zeit nur für Sie.</p>
     {{buchung_knopf}}
-    <form class="f" id="f">
-      <label>Vorname und Name<input id="fname" name="Name" autocomplete="name" required></label>
-      <label>Telefon<input id="ftel" name="Telefon" type="tel" autocomplete="tel" required></label>
-      <label>E-Mail<input id="fmail" name="E-Mail" type="email" autocomplete="email"></label>
-      <label>Art des Termins<select id="fterm" name="Terminart"><option>Beratung vor Ort in Dormagen</option><option>Online-Beratung per Video</option><option>Telefonische Beratung</option><option>Probefahrt</option></select></label>
-      <label>Modell<select id="fmod" name="Modell">{{modell_optionen}}</select></label>
-      <label>Wunschtermin<input id="fdate" name="Wunschtermin" type="date"></label>
-      <label>Uhrzeit<select id="fzeit" name="Uhrzeit"><option>Vormittag</option><option>Mittag</option><option>Nachmittag</option><option>Abend</option></select></label>
-      <label>Kauf, Finanzierung oder Leasing<select id="fart" name="Art"><option>Noch offen</option><option>Kauf</option><option>Finanzierung</option><option>Leasing</option></select></label>
-      <label class="full">Nachricht<textarea id="fmsg" name="Nachricht"></textarea></label>
-      <div class="full"><button class="btn g" type="submit">Termin anfragen</button></div>
-      <p class="ok" id="ok" role="status"></p>
-    </form>
+    <div class="bk">
+      <div class="bk-main">
+        <h3 class="bk-h"><span>1</span>Wie möchten Sie beraten werden?</h3>
+        <div class="bk-arten" id="bk-arten">
+          <button type="button" class="bk-art on" data-art="Beratung vor Ort in Dormagen" data-min="60"><b>Beratung vor Ort</b><small>Emdener Str. 13, Dormagen</small><i>60 Min.</i></button>
+          <button type="button" class="bk-art" data-art="Probefahrt mit Beratung" data-min="90"><b>Probefahrt mit Beratung</b><small>Ihr Wunschmodell steht bereit</small><i>90 Min.</i></button>
+          <button type="button" class="bk-art" data-art="Telefonische Beratung" data-min="30"><b>Telefonische Beratung</b><small>Wir rufen Sie an</small><i>30 Min.</i></button>
+          <button type="button" class="bk-art" data-art="Video-Beratung" data-min="45"><b>Video-Beratung</b><small>Per Link im Browser</small><i>45 Min.</i><em>Demo</em></button>
+        </div>
+        <h3 class="bk-h"><span>2</span>Tag wählen</h3>
+        <div class="bk-tage" id="bk-tage" role="listbox" aria-label="Tag"></div>
+        <h3 class="bk-h"><span>3</span>Uhrzeit wählen</h3>
+        <div class="bk-zeiten" id="bk-zeiten" role="listbox" aria-label="Uhrzeit"></div>
+        <p class="env bk-demo">Vorschau: Die freien Zeiten werden später direkt aus unserem Kalender angezeigt. Ihr Termin gilt erst, wenn wir ihn persönlich bestätigt haben.</p>
+      </div>
+      <form class="f bk-side" id="f">
+        <h3 class="bk-h"><span>4</span>Ihre Angaben</h3>
+        <div class="bk-sum" id="bk-sum" aria-live="polite">Bitte Tag und Uhrzeit wählen.</div>
+        <input type="hidden" name="Terminart" id="bk-in-art" value="Beratung vor Ort in Dormagen">
+        <input type="hidden" name="Termin" id="bk-in-zeit" value="">
+        <label class="full">Vorname und Name<input id="fname" name="Name" autocomplete="name" required></label>
+        <label class="full">Telefon<input id="ftel" name="Telefon" type="tel" autocomplete="tel" required></label>
+        <label class="full">E-Mail<input id="fmail" name="E-Mail" type="email" autocomplete="email"></label>
+        <label class="full">Modell<select id="fmod" name="Modell">{{modell_optionen}}</select></label>
+        <label class="full">Kauf, Finanzierung oder Leasing<select id="fart" name="Art"><option>Noch offen</option><option>Kauf</option><option>Finanzierung</option><option>Leasing</option></select></label>
+        <label class="full">Nachricht (optional)<textarea id="fmsg" name="Nachricht" rows="3"></textarea></label>
+        <div class="full"><button class="btn g" type="submit" id="bk-go" disabled>Termin anfragen</button></div>
+        <p class="ok" id="ok" role="status"></p>
+      </form>
+    </div>
   </div>
 </section>
+<script>
+{
+  const START = new Date(2027, 0, 11);               // Eröffnung
+  const FREI = ['2027-01-01','2027-03-26','2027-03-29','2027-05-01','2027-05-06','2027-05-17','2027-05-27','2027-10-03','2027-11-01','2027-12-24','2027-12-25','2027-12-26','2027-12-31'];
+  const ZEIT = {werk: [10, 17], sa: [10, 14]};       // Mo–Fr 10–17, Sa 10–14 Uhr
+  const T = ['So','Mo','Di','Mi','Do','Fr','Sa'], M = ['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.'];
+  const $ = id => document.getElementById(id);
+  let min = 60, tag = null, zeit = null;
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const lang = d => T[d.getDay()] + ', ' + d.getDate() + '. ' + M[d.getMonth()] + ' ' + d.getFullYear();
+  function tage() {
+    const h = new Date(); h.setHours(0, 0, 0, 0); h.setDate(h.getDate() + 1);
+    let d = h < START ? new Date(START) : h, out = [];
+    while (out.length < 12) { if (d.getDay() !== 0 && !FREI.includes(iso(d))) out.push(new Date(d)); d.setDate(d.getDate() + 1); }
+    $('bk-tage').innerHTML = out.map((x, i) => `<button type="button" role="option" class="bk-tag${i === 0 ? ' on' : ''}" data-t="${iso(x)}"><small>${T[x.getDay()]}</small><b>${x.getDate()}</b><small>${M[x.getMonth()]}</small></button>`).join('');
+    tag = out[0]; zeiten();
+  }
+  function zeiten() {
+    const [a, e] = tag.getDay() === 6 ? ZEIT.sa : ZEIT.werk, s = [];
+    for (let m = a * 60; m + min <= e * 60; m += 30) s.push(String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'));
+    zeit = null;
+    $('bk-zeiten').innerHTML = s.map(z => `<button type="button" role="option" class="bk-zeit" data-z="${z}">${z}</button>`).join('');
+    sum();
+  }
+  function sum() {
+    const art = document.querySelector('.bk-art.on');
+    $('bk-in-art').value = art.dataset.art;
+    $('bk-in-zeit').value = zeit ? lang(tag) + ', ' + zeit + ' Uhr' : '';
+    $('bk-sum').innerHTML = zeit ? `<b>${art.dataset.art}</b><span>${lang(tag)} · ${zeit} Uhr · ${min} Min.</span>` : `<b>${art.dataset.art}</b><span>Bitte Tag und Uhrzeit wählen.</span>`;
+    $('bk-go').disabled = !zeit;
+  }
+  $('bk-arten').addEventListener('click', e => { const b = e.target.closest('.bk-art'); if (!b) return; document.querySelectorAll('.bk-art').forEach(x => x.classList.toggle('on', x === b)); min = +b.dataset.min; zeiten(); });
+  $('bk-tage').addEventListener('click', e => { const b = e.target.closest('.bk-tag'); if (!b) return; document.querySelectorAll('.bk-tag').forEach(x => x.classList.toggle('on', x === b)); const [y, m, d] = b.dataset.t.split('-'); tag = new Date(y, m - 1, d); zeiten(); });
+  $('bk-zeiten').addEventListener('click', e => { const b = e.target.closest('.bk-zeit'); if (!b) return; document.querySelectorAll('.bk-zeit').forEach(x => x.classList.toggle('on', x === b)); zeit = b.dataset.z; sum(); if (matchMedia('(max-width:900px)').matches) $('bk-sum').scrollIntoView({behavior: 'smooth', block: 'center'}); });
+  tage();
+}
+</script>

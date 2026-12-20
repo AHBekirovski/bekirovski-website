@@ -293,3 +293,28 @@ nav.top .cta{white-space:nowrap;flex-shrink:0}
 .band:not(.dark2):not(.offer) .ksum{background:var(--soft);border-radius:14px;padding:22px}
 .band:not(.dark2):not(.offer) .ksum form.f label{color:#5e5b7a}
 .band:not(.dark2):not(.offer) .kopt:hover,.band:not(.dark2):not(.offer) .mcard:hover{border-color:var(--gold)}
+/* Terminbuchung (Vorschau für Microsoft Bookings) */
+.bk{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:start}
+.bk-h{display:flex;align-items:center;gap:10px;font-size:19px;margin:26px 0 12px}
+.bk-h:first-child{margin-top:0}
+.bk-h span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ast);font-size:14px;flex:0 0 auto}
+.bk-arten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.bk-art{position:relative;display:flex;flex-direction:column;gap:3px;text-align:left;padding:16px;border-radius:12px;border:1.5px solid #d9d6e6;background:#fff;color:var(--ink2);font-family:inherit;cursor:pointer;min-height:44px}
+.bk-art b{font-size:16px}.bk-art small{color:#6a6788;font-size:13px}.bk-art i{font-style:normal;font-weight:600;font-size:13px;margin-top:6px;color:#8a6d33}
+.bk-art em{position:absolute;top:10px;right:10px;font-style:normal;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:#ece9f5;color:#5e5b7a;border-radius:999px;padding:2px 8px}
+.bk-art.on,.bk-tag.on,.bk-zeit.on{border-color:var(--ink2);background:var(--ink2);color:#fff}
+.bk-art.on small,.bk-art.on i{color:rgba(255,255,255,.8)}
+.bk-tage{display:grid;grid-auto-flow:column;grid-auto-columns:72px;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.bk-tage::-webkit-scrollbar{display:none}
+.bk-tag{display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 0;border-radius:12px;border:1.5px solid #d9d6e6;background:#fff;color:var(--ink2);font-family:inherit;cursor:pointer}
+.bk-tag b{font-size:22px;line-height:1.1}.bk-tag small{font-size:12px;color:inherit;opacity:.75}
+.bk-zeiten{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.bk-zeit{min-height:46px;border-radius:10px;border:1.5px solid #d9d6e6;background:#fff;color:var(--ink2);font:600 15px Pretendard,Arial,sans-serif;cursor:pointer}
+.bk-art:hover,.bk-tag:hover,.bk-zeit:hover{border-color:var(--gold)}
+.bk-side{background:#fff;border-radius:16px;padding:22px;box-shadow:0 10px 30px rgba(20,18,40,.08);position:sticky;top:96px;grid-template-columns:1fr!important}
+.bk-sum{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:10px;background:#f8f3ea;border:1px solid #ecdcbc;font-size:14px;color:#55526f}
+.bk-sum b{color:var(--ink2);font-size:16px}
+.bk-side .btn{width:100%;min-width:0}
+.bk-side .btn:disabled{opacity:.45;cursor:not-allowed}
+.bk-demo{font-size:12px}
+@media(max-width:900px){.bk{grid-template-columns:1fr}.bk-side{position:static}}
