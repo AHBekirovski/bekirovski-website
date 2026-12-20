@@ -517,3 +517,14 @@ nav.top{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .dg .env{color:rgba(255,255,255,.75);margin-top:16px}
 @media(max-width:1000px){.dg-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.dg{padding:22px 18px}.dg-steps{grid-template-columns:1fr}.dg h3{font-size:20px}}
+.ck + .ck{margin-top:12px}
+.lr{padding:0 22px}
+.lr table{width:100%;border-collapse:collapse;font-size:14.5px;color:#3b3858}
+.lr thead td{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:6px 10px;color:#8a6d33}
+.lr thead td:last-child{color:#a14a3a}
+.lr tbody th{text-align:left;color:#2F2C4D;padding:10px 10px 10px 0;width:18%;vertical-align:top}
+.lr tbody td{padding:10px;vertical-align:top;line-height:1.5;width:41%}
+.lr tbody tr{border-top:1px solid #ecebf2}
+.lr p{font-size:14.5px;color:#3b3858;margin:14px 0 0}
+@media(max-width:700px){.lr thead{display:none}.lr tbody tr{display:block;padding:10px 0}.lr tbody th,.lr tbody td{display:block;width:auto;padding:3px 0}
+.lr tbody td:nth-of-type(1)::before{content:"Akzeptiert: ";font-weight:700;color:#8a6d33}.lr tbody td:nth-of-type(2)::before{content:"Berechnet: ";font-weight:700;color:#a14a3a}}
