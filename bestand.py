@@ -23,12 +23,31 @@ AUSSTATTUNG = {
     "bluetooth": "Bluetooth", "usb": "USB", "integratedMusicStreaming": "Musik-Streaming", "emergencyCallSystem": "Notrufsystem",
     "tirePressureMonitoring": "Reifendruckkontrolle", "electricExteriorMirrors": "Elektrische Außenspiegel",
     "armRest": "Mittelarmlehne", "cargoBarrier": "Gepäckraumabtrennung", "trailerCoupling": "Anhängerkupplung",
+    "trailerCouplingFix": "Anhängerkupplung", "trailerCouplingDetachable": "Anhängerkupplung", "trailerCouplingSwiveling": "Anhängerkupplung",
+    "panoramicGlassRoof": "Panoramadach", "sunroof": "Schiebedach", "electricTailgate": "Elektrische Heckklappe", "headUpDisplay": "Head-up-Display",
+    "electricAdjustableSeats": "Elektrisch verstellbare Sitze", "memorySeats": "Sitze mit Memory", "massageSeats": "Massagesitze", "heatedWindshield": "Beheizbare Frontscheibe",
 }
 PARK = {"FRONT_SENSORS": "Parksensoren vorn", "REAR_SENSORS": "Parksensoren hinten", "REAR_VIEW_CAM": "Rückfahrkamera",
         "CAM_360_DEGREES": "360°-Kamera", "AUTOMATIC_PARKING": "Einparkassistent"}
 KLIMA = {"AUTOMATIC_CLIMATISATION": "Klimaautomatik", "AUTOMATIC_CLIMATISATION_2_ZONES": "2-Zonen-Klimaautomatik",
          "AUTOMATIC_CLIMATISATION_3_ZONES": "3-Zonen-Klimaautomatik", "MANUAL_CLIMATISATION": "Klimaanlage"}
 LICHT = {"LED_HEADLIGHTS": "LED-Scheinwerfer", "XENON_HEADLIGHTS": "Xenon-Scheinwerfer", "LASER_HEADLIGHTS": "Laserlicht"}
+
+GRUPPEN = [
+    ("Infotainment & Konnektivität", ["Navigationssystem", "Apple CarPlay", "Android Auto", "Digitales Cockpit", "Touchscreen", "Head-up-Display",
+                                      "Induktives Laden", "Sprachsteuerung", "Bluetooth", "USB", "Musik-Streaming"]),
+    ("Komfort", ["2-Zonen-Klimaautomatik", "3-Zonen-Klimaautomatik", "Klimaautomatik", "Klimaanlage", "Keyless Entry",
+                 "Ledersitze", "Teilleder", "Elektrisch verstellbare Sitze", "Sitze mit Memory", "Massagesitze", "Sitzheizung vorn", "Sitzheizung hinten", "Sitzbelüftung", "Lenkradheizung", "Lederlenkrad",
+                 "Multifunktionslenkrad", "Tempomat", "Mittelarmlehne", "Elektrische Außenspiegel"]),
+    ("Sicherheit & Assistenz", ["Spurhalteassistent", "Totwinkelassistent", "Notbremsassistent", "Abstandswarner",
+                                "Verkehrszeichenerkennung", "Müdigkeitswarner", "Parksensoren vorn", "Parksensoren hinten",
+                                "Rückfahrkamera", "360°-Kamera", "Einparkassistent", "Reifendruckkontrolle", "Notrufsystem", "Isofix"]),
+    ("Licht & Design", ["LED-Scheinwerfer", "Xenon-Scheinwerfer", "Laserlicht", "Ambientebeleuchtung", "Regensensor",
+                        "Lichtsensor", "Leichtmetallfelgen", "Dachreling"]),
+    ("Praktisch", ["Anhängerkupplung", "Panoramadach", "Schiebedach", "Elektrische Heckklappe", "Gepäckraumabtrennung"]),
+]
+HIGHLIGHT = ["Anhängerkupplung", "Panoramadach", "Head-up-Display", "Ledersitze", "360°-Kamera", "Sitzbelüftung", "Lenkradheizung", "Sitzheizung hinten", "Digitales Cockpit",
+             "Induktives Laden", "Keyless Entry", "Navigationssystem", "Apple CarPlay", "Totwinkelassistent", "LED-Scheinwerfer"]
 
 def _ja(v):
     return v is True or v == "true"
@@ -78,7 +97,8 @@ def aufbereiten(anzeigen, ueberfuehrung):
         preis = _num((a.get("price") or {}).get("consumerPriceGross"))
         mid = basismodell(a)
         uf = 0  # Bestandspreise enthalten die Überführung bereits (Vorgabe Dez 2026)
-        ausst = [t for k, t in AUSSTATTUNG.items() if _ja(a.get(k))]
+        ausst = list(dict.fromkeys(t for k, t in AUSSTATTUNG.items() if _ja(a.get(k))))
+        if a.get("interiorType") in ("FULL_LEATHER", "LEATHER", "PART_LEATHER"): ausst.append("Ledersitze" if a["interiorType"] != "PART_LEATHER" else "Teilleder")
         ausst += [PARK[p] for p in (a.get("parkingAssistants") or []) if p in PARK]
         if a.get("climatisation") in KLIMA: ausst.insert(0, KLIMA[a["climatisation"]])
         if a.get("headlightType") in LICHT: ausst.insert(0, LICHT[a["headlightType"]])
@@ -146,7 +166,23 @@ def detail_html(f, konfig_vorhanden):
              ("Farbe", f["farbe"]), ("Lieferbar ab", f["lieferung"] and f'{f["lieferung"][8:10]}.{f["lieferung"][5:7]}.{f["lieferung"][:4]}'),
              ("Fahrzeugnummer", f["nr"])]
     tab = "".join(f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in daten if v)
-    aus = "".join(f"<li>{esc(x)}</li>" for x in f["ausstattung"])
+    vorhanden = set(f["ausstattung"])
+    hl = [h for h in HIGHLIGHT if h in vorhanden][:6]
+    if f["antrieb"] == "Allrad": hl.insert(0, "Allradantrieb")
+    eck = [(f'{f["psv"]} PS' if f["psv"] else "", "Leistung"), (f["kraftstoff"], "Antrieb"), (f["getriebe"], "Getriebe"),
+           (f'{f["akku"]} kWh' if f["akku"] else (f["antrieb"] or ""), "Batterie" if f["akku"] else "Antriebsart")]
+    eck_html = "".join(f'<div><b>{esc(w)}</b><span>{esc(l)}</span></div>' for w, l in eck if w)
+    hl_html = "".join(f'<li>{esc(h)}</li>' for h in hl)
+    rest = set(vorhanden)
+    gruppen = ""
+    for titel, liste in GRUPPEN:
+        da = [x for x in liste if x in vorhanden]
+        rest -= set(da)
+        if da:
+            gruppen += f'<div class="sb-grp"><h3>{esc(titel)}</h3><ul>{"".join(f"<li>{esc(x)}</li>" for x in da)}</ul></div>'
+    if rest:
+        gruppen += f'<div class="sb-grp"><h3>Weitere Ausstattung</h3><ul>{"".join(f"<li>{esc(x)}</li>" for x in sorted(rest))}</ul></div>'
+    aus = gruppen
     konf = f'<a class="btn s" href="konfigurator-{esc(f["mid"])}.html">Modell konfigurieren</a>' if konfig_vorhanden else ""
     anfrage = f'Anfrage zu {f["titel"]} (Fahrzeug-Nr. {f["nr"]})'
     return f'''<section class="band sb-det"><div class="in">
@@ -155,9 +191,11 @@ def detail_html(f, konfig_vorhanden):
 <div class="sb-info"><span class="eyebrow">{esc(f["zustand"])}</span><h1>{esc(f["titel"])}</h1>
 <div class="sb-pr">{_preis(f)}</div>
 <div class="row"><a class="btn g" href="#probefahrt" data-m="{esc(f["modell"])}" data-anfrage="{esc(anfrage)}">Anfrage &amp; Probefahrt</a>{konf}<a class="btn s" href="tel:+492133930930">02133 930930</a></div>
+<div class="sb-eck">{eck_html}</div>
+{f'<h2 class="sb-h">Das Besondere</h2><ul class="sb-hl">{hl_html}</ul>' if hl_html else ""}
 <p class="env">{esc(f["verbrauch"] or "Verbrauchsangaben auf Anfrage.")}</p></div></div>
-<div class="sb-cols"><div><h2>Fahrzeugdaten</h2><table class="sb-tab">{tab}</table></div>
-<div><h2>Ausstattung (Auszug)</h2><ul class="sb-aus">{aus or "<li>Details auf Anfrage</li>"}</ul></div></div>
+<h2 class="sb-h2">Ausstattung</h2><div class="sb-grps">{aus or "<p>Details auf Anfrage.</p>"}</div>
+<h2 class="sb-h2">Fahrzeugdaten</h2><table class="sb-tab">{tab}</table>
 <p class="fnote">Preis inkl. 19 % MwSt. und inkl. Überführung. Zulassung auf Wunsch zzgl. 149 € inkl. Wunschkennzeichen. Irrtümer, Änderungen und Zwischenverkauf vorbehalten. Wir arbeiten bargeldlos – Zahlung ausschließlich per Überweisung.</p>
 </div></section>
 <script>document.querySelectorAll('[data-anfrage]').forEach(function(a){{a.addEventListener('click',function(){{var m=document.getElementById('fmsg');if(m&&!m.value)m.value=a.dataset.anfrage;}});}});</script>'''
