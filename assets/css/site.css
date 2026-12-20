@@ -394,3 +394,10 @@ nav.top .logo{margin-right:auto}
 nav.top .korea{margin-right:0;margin-left:0}
 nav.top > ul{margin-left:auto}
 #fcards .fcards[hidden],#fcards .fsec[hidden]{display:none}
+.sk{display:inline-block;margin:0 0 10px;background:var(--gold);color:var(--ast);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.sonder{background:#fff;border-radius:14px;padding:24px 26px;margin:28px 0 0;max-width:820px;box-shadow:0 10px 30px rgba(20,18,40,.06);border-left:4px solid var(--gold)}
+.sonder h3{margin:0 0 12px;font-size:20px}
+.sonder ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sonder li{display:grid;grid-template-columns:240px 1fr;gap:12px}
+.sonder li b{font-size:16px}.sonder li span{color:var(--mut)}
+@media(max-width:600px){.sonder li{grid-template-columns:1fr;gap:0}}

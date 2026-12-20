@@ -69,7 +69,7 @@ def _m(mid, **k):
     d = dict(name=kd["modell"], sub=kd.get("kurz", ""), ab=_ab(mid), ziel=f"konfigurator-{mid}.html", v=kd.get("verbrauch", ""))
     d.update(k); return d
 FINDER_MODELLE = [
-    _m("tivoli", bild="tivoli-nomad.jpg", kat="suv"),
+    _m("tivoli", bild="tivoli-nomad.jpg", kat="suv", badge="2,99 % Sonderfinanzierung"),
     _m("korando", bild="korando.jpg", kat="suv"),
     _m("torres", bild="torres.jpg", kat="suv hybrid"),
     _m("actyon", bild="actyon.jpg", kat="suv hybrid"),
@@ -85,7 +85,7 @@ FINDER_MODELLE = [
 ]
 def _karte(c, nomad=False):
     rate = f'<em>oder {c["rate"]}<small> mtl.*</small></em>' if c.get("rate") else ""
-    tag = '<span class="fbadge">Sondermodell</span>' if nomad else ""
+    tag = '<span class="fbadge">Sondermodell</span>' if nomad else (f'<span class="fbadge">{esc(c["badge"])}</span>' if c.get("badge") else "")
     dm = f' data-m="{esc(c["m"])}"' if c.get("m") else ""
     return (f'<a class="fcard" data-k="{c.get("kat", "suv")}" href="{c["ziel"]}"{dm}><div class="fp"><img src="assets/img/{c["bild"]}" alt="KGM {esc(c["name"])}" loading="lazy">{tag}</div>'
             f'<div class="fb"><b>{esc(c["name"])}</b><small>{esc(c["sub"])}</small>'
