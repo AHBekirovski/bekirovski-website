@@ -137,7 +137,7 @@ def karte(f):
                                      (f'{f["kw"]} kW ({f["psv"]} PS)' if f["kw"] else ""),
                                      ("" if f["neu"] else f'{_de(f["km"])} km'), f["farbe"]] if x)
     return (f'<a class="sb-card" href="fahrzeug-{esc(f["id"])}.html" data-m="{esc(f["modell"])}" data-z="{"neu" if f["neu"] else "gw"}">'
-            f'<div class="sb-img">{_bild(f)}</div><div class="sb-b"><b>{esc(f["titel"])}</b>'
+            f'<div class="sb-img">'+('<span class=\"siegel klein\" aria-label=\"Made in Korea\"><img src=\"assets/img/flagge-korea.png\" alt=\"\"><b>MADE IN</b><b>KOREA</b></span>' if f["titel"].startswith("KGM") else '')+f'{_bild(f)}</div><div class="sb-b"><b>{esc(f["titel"])}</b>'
             f'<span class="sb-f">{esc(fakten)}</span>{_preis(f)}'
             f'<i class="sb-v">{esc(f["verbrauch"])}</i></div></a>')
 

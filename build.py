@@ -96,7 +96,7 @@ def _nkarte(c):
     lis = "</li>".join(_p)
     rate = f'<em>Tivoli Nomad ab {c["rate"]}<small> mtl.*</small></em>' if c.get("rate") else ""
     ab = min(p for _, p, _, _ in c["linien"])
-    return (f'<div class="fcard nk" data-k="{c["kat"]}"><a class="fp" href="{c["ziel"]}"><img src="assets/img/{c["bild"]}" alt="KGM {esc(c["name"])}" loading="lazy"><span class="fbadge">Sondermodell</span></a>'
+    return (f'<div class="fcard nk" data-k="{c["kat"]}"><a class="fp" href="{c["ziel"]}"><span class="siegel klein" aria-label="Made in Korea"><img src="assets/img/flagge-korea.png" alt=""><b>MADE IN</b><b>KOREA</b></span><img src="assets/img/{c["bild"]}" alt="KGM {esc(c["name"])}" loading="lazy"><span class="fbadge">Sondermodell</span></a>'
             f'<div class="fb"><b>{esc(c["name"])}</b><small>{esc(c["sub"])}</small><span class="fpr">ab {_eur(ab)}</span>{_zus(ab, c.get("uf"))}{rate}'
             f'<ul class="nlist">{lis}</ul>{"" if all(_nverb(c, n) for n, _, _, _ in c["linien"]) else f'<i class="fv">{esc(c["v"])}</i>'}</div></div>')
 def _m(mid, **k):
@@ -123,7 +123,7 @@ def _karte(c, nomad=False):
     tag = '<span class="fbadge">Sondermodell</span>' if nomad else (f'<span class="fbadge">{esc(c["badge"])}</span>' if c.get("badge") else "")
     dm = f' data-m="{esc(c["m"])}"' if c.get("m") else ""
     sofi = SOFI if c.get("sofi") else ""
-    return (f'<a class="fcard" data-k="{c.get("kat", "suv")}" href="{c["ziel"]}"{dm}><div class="fp"><img src="assets/img/{c["bild"]}" alt="KGM {esc(c["name"])}" loading="lazy">{tag}</div>'
+    return (f'<a class="fcard" data-k="{c.get("kat", "suv")}" href="{c["ziel"]}"{dm}><div class="fp"><span class="siegel klein" aria-label="Made in Korea"><img src="assets/img/flagge-korea.png" alt=""><b>MADE IN</b><b>KOREA</b></span><img src="assets/img/{c["bild"]}" alt="KGM {esc(c["name"])}" loading="lazy">{tag}</div>'
             f'<div class="fb"><b>{esc(c["name"])}</b><small>{esc(c["sub"])}</small>'
             f'<span class="fpr">ab {_eur(c["ab"])}</span>{_zus(c["ab"], c.get("uf"))}{rate}{sofi}'
             f'<i class="fv">{esc(c["v"])}</i></div></a>')

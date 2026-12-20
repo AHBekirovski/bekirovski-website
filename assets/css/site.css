@@ -668,3 +668,9 @@ footer .mik{display:inline-flex;align-items:center;gap:6px}footer .mik img{borde
 .model>.siegel{z-index:4}
 .model .siegel img{position:static;inset:auto;opacity:1;width:68%;height:auto;object-fit:contain;transition:none}
 @media(max-width:800px){.siegel{width:54px;padding:8px 0 14px}.siegel b{font-size:8px}}
+/* kleiner Wimpel auf Fahrzeugkarten */
+.fp,.sb-img{position:relative}
+.siegel.klein{left:auto;right:12px;width:40px;padding:6px 0 11px;gap:1px;box-shadow:0 3px 10px rgba(0,0,0,.22)}
+.siegel.klein img{width:70%;margin:1px 0 3px}
+.siegel.klein b{font-size:6.5px;letter-spacing:.08em}
+.fp .siegel.klein img{width:70%;height:auto;object-fit:contain}
