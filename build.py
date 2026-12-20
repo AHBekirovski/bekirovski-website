@@ -48,28 +48,37 @@ def _ab(mid, nur=None, ohne=("nomad", "nomad-plus", "h-nomad")):
 def _eur(x):
     return format(x, ",").replace(",", ".") + " €"
 TV = "Kraftstoffverbrauch kombiniert"
+SOFI = '<span class="sofi">2,99 % Sonderfinanzierung</span>'
 FINDER_NOMAD = [
-    dict(name="Tivoli Nomad", sub="163 PS, Schaltgetriebe", ab=_ab("tivoli", ["nomad"]), bild="tivoli-nomad.jpg", ziel="angebot-tivoli-nomad.html", kat="suv",
-         rate="199 €", v="Tivoli Nomad 1.5 T-GDi 6MT 2WD: " + TV + " 7,1 l/100 km; CO₂-Emissionen kombiniert 162 g/km; CO₂-Klasse F."),
-    dict(name="Tivoli Nomad Plus", sub="Mit LED, Keyless-Go, 18\"-Felgen", ab=_ab("tivoli", ["nomad-plus"]), bild="tivoli-nomad.jpg", ziel="konfigurator-tivoli.html?linie=nomad-plus", kat="suv",
-         v="Tivoli Nomad Plus 1.5 T-GDi 6MT 2WD: " + TV + " 7,1 l/100 km; CO₂-Emissionen kombiniert 162 g/km; CO₂-Klasse F."),
-    dict(name="Korando Nomad", sub="Familien-SUV, 163 PS", ab=_ab("korando", ["nomad"]), bild="korando.jpg", ziel="konfigurator-korando.html?linie=nomad", kat="suv",
-         v="Korando Benzin 2WD 6MT: " + TV + " 8,7–7,7 l/100 km; CO₂-Emissionen kombiniert 199–176 g/km; CO₂-Klasse G."),
-    dict(name="Korando Nomad Plus", sub="Zweifarbig, 19\"-Felgen", ab=_ab("korando", ["nomad-plus"]), bild="korando.jpg", ziel="konfigurator-korando.html?linie=nomad-plus", kat="suv",
-         v="Korando Benzin 2WD 6MT: " + TV + " 8,7–7,7 l/100 km; CO₂-Emissionen kombiniert 199–176 g/km; CO₂-Klasse G."),
-    dict(name="Torres Nomad", sub="163 PS, Schaltgetriebe", ab=_ab("torres", ["nomad"]), bild="torres.jpg", ziel="konfigurator-torres.html?linie=nomad", kat="suv",
-         v="Torres Benzin 2WD 6MT: " + TV + " 7,9 l/100 km; CO₂-Emissionen kombiniert 180 g/km; CO₂-Klasse G."),
-    dict(name="Torres Hybrid Nomad", sub="Vollhybrid, 204 PS, Automatik", ab=_ab("torres", ["h-nomad"]), bild="torres.jpg", ziel="konfigurator-torres.html?linie=h-nomad", kat="suv hybrid",
-         v="Torres Hybrid 2WD AT: " + TV + " 6,1 l/100 km; CO₂-Emissionen kombiniert 139 g/km; CO₂-Klasse E."),
-    dict(name="Torres EVX Nomad", sub="Vollelektrisch, 503 km", ab=_ab("torres-evx", ["nomad"]), bild="torres-evx.jpg", ziel="angebot-torres-evx-nomad.html", kat="suv elektro",
+    dict(name="Nomad", sub="Die günstigen Sondermodelle mit 163 PS", bild="tivoli-nomad.jpg", ziel="angebot-tivoli-nomad.html", kat="suv hybrid",
+         rate="199 €", linien=[
+            ("Tivoli Nomad", _ab("tivoli", ["nomad"]), "konfigurator-tivoli.html?linie=nomad", True),
+            ("Korando Nomad", _ab("korando", ["nomad"]), "konfigurator-korando.html?linie=nomad", False),
+            ("Torres Nomad", _ab("torres", ["nomad"]), "konfigurator-torres.html?linie=nomad", False),
+            ("Torres Hybrid Nomad", _ab("torres", ["h-nomad"]), "konfigurator-torres.html?linie=h-nomad", False)],
+         v="Tivoli Nomad 6MT 2WD: " + TV + " 7,1 l/100 km; CO₂ 162 g/km; Klasse F. Korando Nomad 6MT 2WD: 8,7–7,7 l/100 km; CO₂ 199–176 g/km; Klasse G. Torres Nomad 6MT 2WD: 7,9 l/100 km; CO₂ 180 g/km; Klasse G. Torres Hybrid Nomad: 6,1 l/100 km; CO₂ 139 g/km; Klasse E (alle WLTP, kombiniert)."),
+    dict(name="Nomad Plus", sub="Mehr Ausstattung: LED, Keyless-Go, schwarze Felgen", bild="korando.jpg", ziel="konfigurator-korando.html?linie=nomad-plus", kat="suv",
+         linien=[
+            ("Tivoli Nomad Plus", _ab("tivoli", ["nomad-plus"]), "konfigurator-tivoli.html?linie=nomad-plus", True),
+            ("Korando Nomad Plus", _ab("korando", ["nomad-plus"]), "konfigurator-korando.html?linie=nomad-plus", False)],
+         v="Tivoli Nomad Plus 6MT 2WD: " + TV + " 7,1 l/100 km; CO₂ 162 g/km; Klasse F. Korando Nomad Plus 6MT 2WD: 8,7–7,7 l/100 km; CO₂ 199–176 g/km; Klasse G (WLTP, kombiniert)."),
+    dict(name="Torres EVX Nomad", sub="Vollelektrisch, 503 km Reichweite, Metallic ohne Aufpreis", bild="torres-evx.jpg", ziel="angebot-torres-evx-nomad.html", kat="suv elektro",
+         linien=[("Torres EVX Nomad", _ab("torres-evx", ["nomad"]), "konfigurator-torres-evx.html?linie=nomad", False)],
          v="Torres EVX: Stromverbrauch kombiniert 19,3 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A."),
 ]
+def _nkarte(c):
+    lis = "".join(f'<li><a href="{z}"><span>{esc(n)}{SOFI if t else ""}</span><b>ab {_eur(p)}</b></a></li>' for n, p, z, t in c["linien"])
+    rate = f'<em>Tivoli Nomad oder {c["rate"]}<small> mtl.*</small></em>' if c.get("rate") else ""
+    ab = min(p for _, p, _, _ in c["linien"])
+    return (f'<div class="fcard nk" data-k="{c["kat"]}"><a class="fp" href="{c["ziel"]}"><img src="assets/img/{c["bild"]}" alt="KGM {esc(c["name"])}" loading="lazy"><span class="fbadge">Sondermodell</span></a>'
+            f'<div class="fb"><b>{esc(c["name"])}</b><small>{esc(c["sub"])}</small><span class="fpr">ab {_eur(ab)}</span>{rate}'
+            f'<ul class="nlist">{lis}</ul><i class="fv">{esc(c["v"])}</i></div></div>')
 def _m(mid, **k):
     kd = _fk[mid]
     d = dict(name=kd["modell"], sub=kd.get("kurz", ""), ab=_ab(mid), ziel=f"konfigurator-{mid}.html", v=kd.get("verbrauch", ""))
     d.update(k); return d
 FINDER_MODELLE = [
-    _m("tivoli", bild="tivoli-nomad.jpg", kat="suv", badge="2,99 % Sonderfinanzierung"),
+    _m("tivoli", bild="tivoli-nomad.jpg", kat="suv", sofi=True),
     _m("korando", bild="korando.jpg", kat="suv"),
     _m("torres", bild="torres.jpg", kat="suv hybrid"),
     _m("actyon", bild="actyon.jpg", kat="suv hybrid"),
@@ -87,12 +96,13 @@ def _karte(c, nomad=False):
     rate = f'<em>oder {c["rate"]}<small> mtl.*</small></em>' if c.get("rate") else ""
     tag = '<span class="fbadge">Sondermodell</span>' if nomad else (f'<span class="fbadge">{esc(c["badge"])}</span>' if c.get("badge") else "")
     dm = f' data-m="{esc(c["m"])}"' if c.get("m") else ""
+    sofi = SOFI if c.get("sofi") else ""
     return (f'<a class="fcard" data-k="{c.get("kat", "suv")}" href="{c["ziel"]}"{dm}><div class="fp"><img src="assets/img/{c["bild"]}" alt="KGM {esc(c["name"])}" loading="lazy">{tag}</div>'
             f'<div class="fb"><b>{esc(c["name"])}</b><small>{esc(c["sub"])}</small>'
-            f'<span class="fpr">ab {_eur(c["ab"])}</span>{rate}'
+            f'<span class="fpr">ab {_eur(c["ab"])}</span>{rate}{sofi}'
             f'<i class="fv">{esc(c["v"])}</i></div></a>')
-finder_html = ('<h3 class="fsec">Nomad-Sondermodelle <small>solange der Vorrat reicht</small></h3><div class="fcards f4">'
-               + "".join(_karte(c, True) for c in FINDER_NOMAD) + '</div>'
+finder_html = ('<h3 class="fsec">Nomad-Sondermodelle <small>solange der Vorrat reicht</small></h3><div class="fcards f3">'
+               + "".join(_nkarte(c) for c in FINDER_NOMAD) + '</div>'
                + '<h3 class="fsec">Alle Modelle</h3><div class="fcards f5">' + "".join(_karte(c) for c in FINDER_MODELLE) + '</div>')
 
 modell_namen = [a["modell"] for a in angebote] + [m["name"] for m in modelle] + ["Gebrauchtwagen"]
