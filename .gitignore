@@ -2,3 +2,4 @@ _site/
 .DS_Store
 content/bestand.json
 assets/bestand/
+__pycache__/
