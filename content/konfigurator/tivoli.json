@@ -207,5 +207,10 @@
    "name": "Lieferung nach Hause (1 € pro km ab Dormagen)"
   }
  ],
- "kurz": "Kleiner SUV, Benziner"
+ "kurz": "Kleiner SUV, Benziner",
+ "rechner": {
+  "titel": "Sonderfinanzierung 2,99 % effektiv",
+  "url": "https://kess.creditplus.de/minirechner/index.jsf?code=2601091-1797765635724&init=true",
+  "hinweis": "Sonderkondition der Creditplus Bank AG für alle Tivoli-Modelle, Bonität vorausgesetzt. Der Rechner öffnet sich in einem eigenen Fenster. Powered by Creditplus."
+ }
 }

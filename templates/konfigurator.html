@@ -16,6 +16,7 @@
         <h3>Ihre Konfiguration</h3>
         <ul id="k-liste"></ul>
         <p class="kpreis"><b id="k-preis"></b><span id="k-preishinweis"></span></p>
+        <div id="k-rechner"></div>
         <p class="env" id="k-verbrauch"></p>
         <form id="k-form" class="f">
           <label>Name<input id="k-name" required></label>
@@ -72,6 +73,7 @@ function render(){
   $('k-liste').innerHTML=liste.map(function(x){return '<li>'+x+'</li>'}).join('');
   $('k-preis').textContent=eur(summe);
   $('k-preishinweis').textContent=' inkl. 19 % MwSt., Überführung und Zulassung';
+  if(D.rechner){$('k-rechner').innerHTML='<div class="krech"><p class="sk">'+D.rechner.titel+'</p><a class="btn g" href="'+D.rechner.url+'" target="_blank" rel="noopener" data-cp>Jetzt Rate berechnen</a><p class="env">Bitte im Rechner den Kaufpreis <b>'+eur(summe)+'</b> eingeben. '+D.rechner.hinweis+'</p></div>';}
   $('k-verbrauch').textContent=l.verbrauch||D.verbrauch;
 }
 document.addEventListener('click',function(e){var t=e.target.closest('[data-l],[data-f]'); if(!t) return; if(t.dataset.l){S.linie=t.dataset.l}else{S.farbe=t.dataset.f} render();});
@@ -89,4 +91,5 @@ $('k-stand').textContent='Preise und Ausstattung: '+D.stand+'. Unverbindliche Pr
 var q=new URLSearchParams(location.search).get('linie'); if(q&&D.linien.some(function(l){return l.id===q})) S.linie=q;
 render();
 })();
+document.addEventListener('click',function(e){var a=e.target.closest('[data-cp]');if(a&&matchMedia('(min-width:801px)').matches){e.preventDefault();window.open(a.href,'cprechner','width=732,height=840,toolbar=0,scrollbars=1,location=0,status=0,menubar=0,resizable=1,noopener');}});
 </script>

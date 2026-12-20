@@ -401,3 +401,6 @@ nav.top > ul{margin-left:auto}
 .sonder li{display:grid;grid-template-columns:240px 1fr;gap:12px}
 .sonder li b{font-size:16px}.sonder li span{color:var(--mut)}
 @media(max-width:600px){.sonder li{grid-template-columns:1fr;gap:0}}
+.krech{margin:4px 0 14px;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid #ecdcbc}
+.krech .btn{width:100%;min-width:0}
+.krech .env{margin-top:10px}
