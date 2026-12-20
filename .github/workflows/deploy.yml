@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "17 5,9,13,17 * * *"
 permissions:
   contents: read
   pages: write
@@ -18,7 +20,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Fahrzeugbestand von mobile.de laden
+        env:
+          MOBILE_USER: ${{ secrets.MOBILE_USER }}
+          MOBILE_PASS: ${{ secrets.MOBILE_PASS }}
+        run: python scripts/mobile_bestand.py
       - run: python build.py
+      - name: Rohdaten zur Prüfung mitveröffentlichen (vorübergehend)
+        run: if [ -f content/bestand.json ]; then cp content/bestand.json _site/bestand-roh.json; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
