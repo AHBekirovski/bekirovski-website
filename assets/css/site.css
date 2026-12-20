@@ -685,3 +685,17 @@ footer .social{display:block;padding:0}
 .soc-i a:hover{border-color:var(--gold);color:var(--gold-t)}
 .soc-i svg{width:20px;height:20px}
 footer .social{margin-top:26px}
+.nb-bild{margin:22px 0 10px}
+.nb-bild img{width:100%;height:auto;border-radius:14px;display:block;background:#eef}
+.nb-bild figcaption{font-size:12.5px;color:var(--mut,#666);margin-top:6px}
+.nb-fakten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:16px}
+.nb-fakten div{background:var(--soft);border-radius:12px;padding:16px 18px}
+.nb-fakten b{display:block;font-size:18px;margin-bottom:4px}
+.nb-fakten span{font-size:14.5px}
+.nb-schritte{list-style:none;padding:0;margin:16px 0 30px;border-left:2px solid #d9d6e6}
+.nb-schritte li{position:relative;padding:0 0 16px 22px}
+.nb-schritte li::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #d9d6e6}
+.nb-schritte li.ok::before{background:var(--gold);border-color:var(--gold)}
+.nb-schritte li.jetzt::before{border-color:var(--gold)}
+.nb-schritte b{display:block}
+.nb-schritte span{font-size:14px;color:var(--mut,#666)}
