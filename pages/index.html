@@ -104,8 +104,14 @@ t.forEach(b=>b.addEventListener('click',()=>{t.forEach(x=>x.setAttribute('aria-s
       <div><b>Leasing</b><span>Privat- und Gewerbeleasing mit fester Monatsrate.</span></div>
       <div><b>Mit Inzahlungnahme</b><span>Ihr bisheriges Fahrzeug verrechnen wir direkt als Anzahlung.</span></div>
     </div>
-    <div class="row" style="margin-top:28px"><a class="btn g" href="#probefahrt">Rate anfragen</a></div>
-    <p class="env">Ein Online-Ratenrechner direkt am Fahrzeug folgt. Alle Angebote nach Bonitätsprüfung durch die jeweilige Bank.</p>
+    <div class="row" style="margin-top:28px"><a class="btn g" href="https://kess.creditplus.de/minirechner/index.jsf?code=2601091-1797764742276&amp;init=true" target="_blank" rel="noopener" id="cp-rechner">Rate selbst berechnen</a><a class="btn s" href="#probefahrt" data-m="Finanzierung">Persönlich beraten lassen</a></div>
+    <p class="env">Der Ratenrechner ist ein Angebot unserer Partnerbank Creditplus Bank AG und öffnet sich in einem eigenen Fenster. Er rechnet mit den allgemeinen Konditionen der Bank – Aktionsangebote wie beim Tivoli Nomad sind darin nicht enthalten und oft deutlich günstiger. Die berechnete Rate ist unverbindlich; alle Angebote nach Bonitätsprüfung durch die jeweilige Bank. Powered by <a href="https://www.creditplus.de" target="_blank" rel="noopener">Creditplus</a>.</p>
+<script>
+document.getElementById('cp-rechner').addEventListener('click',function(e){
+  if (matchMedia('(min-width:801px)').matches) { e.preventDefault();
+    window.open(this.href,'cprechner','width=732,height=840,toolbar=0,scrollbars=1,location=0,status=0,menubar=0,resizable=1,noopener'); }
+});
+</script>
   </div>
 </section>
 
