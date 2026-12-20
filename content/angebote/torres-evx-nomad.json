@@ -7,12 +7,25 @@
   "preis": "34.990 €",
   "preis_hinweis": "inkl. 19 % MwSt. und Überführung",
   "bild": "",
-  "eckdaten": [["503 km", "Reichweite (WLTP)"], ["0 g/km", "CO₂-Emissionen"], ["A", "CO₂-Klasse"]],
+  "eckdaten": [
+    [
+      "503 km",
+      "Reichweite (WLTP)"
+    ],
+    [
+      "0 g/km",
+      "CO₂-Emissionen"
+    ],
+    [
+      "A",
+      "CO₂-Klasse"
+    ]
+  ],
   "box_titel": "Förderfähig",
   "vorteile": [
     "Bis zu 6.000 € E-Auto-Förderung für Privatpersonen, sofern die Voraussetzungen erfüllt sind",
     "Kauf, Finanzierung oder Leasing",
-    "Farben: Plasma Shadow, Space Black, Forest Green, Latte Greige, Grand White"
+    "Farben: Latte Greige, Iron Metal, Forest Green, Dandy Blue, Space Black – alle Metallic, ohne Aufpreis"
   ],
   "verbrauch": "Torres EVX: Stromverbrauch kombiniert 19,3 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 503 km (WLTP).",
   "text": ""

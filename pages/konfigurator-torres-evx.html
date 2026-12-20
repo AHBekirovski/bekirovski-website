@@ -38,7 +38,7 @@ function L(){return D.linien.find(function(l){return l.id===S.linie})}
 function avail(o){return o.linien.indexOf(S.linie)>=0}
 function render(){
   var l=L(); if(l.farben.indexOf(S.farbe)<0) S.farbe=l.farben[0];
-  $('k-linien').innerHTML=D.linien.map(function(x){return '<button type="button" class="kopt'+(x.id===S.linie?' on':'')+'" data-l="'+x.id+'"><b>'+x.name+'</b><small>'+x.untertitel+'</small><span>'+(x.inkl_ueberfuehrung?eur(x.preis)+'<i>inkl. Überführung</i>':'UPE '+eur(x.preis)+'<i>zzgl. Überführung</i>')+'</span></button>'}).join('');
+  $('k-linien').innerHTML=D.linien.map(function(x){return '<button type="button" class="kopt'+(x.id===S.linie?' on':'')+'" data-l="'+x.id+'"><b>'+x.name+'</b><small>'+x.untertitel+'</small><span>'+(x.inkl_ueberfuehrung?eur(x.preis)+'<i>inkl. Überführung</i>':(D.ueberfuehrung?eur(x.preis+D.ueberfuehrung)+'<i>inkl. Überführung</i>':'UPE '+eur(x.preis)+'<i>zzgl. Überführung</i>'))+'</span></button>'}).join('');
   $('k-high').innerHTML=l.highlights.length?'<p class="sub">Serienausstattung '+l.name+' (Auszug)</p><ul class="lines">'+l.highlights.map(function(h){return '<li>'+h+'</li>'}).join('')+'</ul>':'<p class="env">Die Serienausstattung der Linie '+l.name+' finden Sie in der <a href="https://www.kgm.de/broschueren" target="_blank" rel="noopener">KGM-Broschüre</a>.</p>';
   $('k-farben').innerHTML=l.farben.map(function(c){var f=D.farben[c];return '<button type="button" class="ksw'+(c===S.farbe?' on':'')+'" data-f="'+c+'" title="'+f.name+'" style="background:'+f.hex+'"></button>'}).join('');
   var f=D.farben[S.farbe]; var metSerie=l.serie.indexOf('metallic')>=0;
@@ -48,15 +48,16 @@ function render(){
   $('k-optionen').innerHTML=opts.map(function(o){return '<label><input type="checkbox" data-o="'+o.id+'"'+(S.opt[o.id]?' checked':'')+'> '+o.name+'<b>'+eur(o.preis)+'</b></label>'}).join('')+serieOpts.map(function(o){return '<label class="serie"><input type="checkbox" checked disabled> '+o.name+'<b>Serie</b></label>'}).join('')||'<p class="env">Keine weiteren Optionen.</p>';
   $('k-extras').innerHTML=D.extras.map(function(e){return '<label><input type="checkbox" data-e="'+e.id+'"'+(S.ext[e.id]?' checked':'')+'> '+e.name+'</label>'}).join('');
   Object.keys(S.opt).forEach(function(k){var o=D.optionen.find(function(x){return x.id===k}); if(!o||!avail(o)) delete S.opt[k]});
-  var summe=l.preis, liste=['Torres EVX '+l.name+(l.inkl_ueberfuehrung?'':' (UPE)')+': '+eur(l.preis), 'Farbe: '+f.name];
+  var summe=l.preis, liste=['Torres EVX '+l.name+(l.inkl_ueberfuehrung?' inkl. Überführung':' (UPE)')+': '+eur(l.preis), 'Farbe: '+f.name];
   if(f.metallic&&!metSerie){summe+=700; liste.push('Metallic-Lackierung: 700 €')}
   opts.forEach(function(o){if(S.opt[o.id]){summe+=o.preis; liste.push(o.name+': '+eur(o.preis))}});
   serieOpts.forEach(function(o){liste.push(o.name+': Serie')});
+  if(!l.inkl_ueberfuehrung&&D.ueberfuehrung){summe+=D.ueberfuehrung; liste.push('Überführung inkl. Zulassung: '+eur(D.ueberfuehrung))}
   D.extras.forEach(function(e){if(S.ext[e.id]) liste.push(e.name)});
   S.liste=liste; S.summe=summe;
   $('k-liste').innerHTML=liste.map(function(x){return '<li>'+x+'</li>'}).join('');
   $('k-preis').textContent=eur(summe);
-  $('k-preishinweis').textContent=l.inkl_ueberfuehrung?' inkl. 19 % MwSt. und Überführung':(D.ueberfuehrung?' inkl. 19 % MwSt. und Überführung ('+eur(D.ueberfuehrung)+')':' unverbindliche Preisempfehlung des Herstellers inkl. 19 % MwSt., zzgl. Überführung. Ihren Endpreis nennen wir im Angebot.');
+  $('k-preishinweis').textContent=l.inkl_ueberfuehrung?' inkl. 19 % MwSt. und Überführung':(D.ueberfuehrung?' inkl. 19 % MwSt., Überführung und Zulassung':' unverbindliche Preisempfehlung des Herstellers inkl. 19 % MwSt., zzgl. Überführung. Ihren Endpreis nennen wir im Angebot.');
 }
 document.addEventListener('click',function(e){var t=e.target.closest('[data-l],[data-f]'); if(!t) return; if(t.dataset.l){S.linie=t.dataset.l}else{S.farbe=t.dataset.f} render();});
 document.addEventListener('change',function(e){var t=e.target; if(t.dataset.o){S.opt[t.dataset.o]=t.checked; render()} if(t.dataset.e){S.ext[t.dataset.e]=t.checked; render()}});
