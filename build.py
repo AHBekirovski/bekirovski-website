@@ -115,7 +115,7 @@ finder_html = ('<h3 class="fsec">Nomad-Sondermodelle <small>solange der Vorrat r
 modell_namen = [a["modell"] for a in angebote] + [m["name"] for m in modelle] + ["Gebrauchtwagen"]
 buchung = site.get("buchung_url") or ""
 formular = fill(T("formular.html"), {
-    "modell_optionen": "".join(f"<option>{esc(n)}</option>" for n in dict.fromkeys(modell_namen)),
+    "modell_optionen": "<option>Noch unentschlossen – bitte beraten</option>" + "".join(f"<option>{esc(n)}</option>" for n in dict.fromkeys(modell_namen)),
     "buchung_knopf": f'<p><a class="btn g" href="{esc(buchung)}">Termin online buchen</a></p>' if buchung else "",
 })
 

@@ -38,7 +38,7 @@
 </section>
 <script>
 {const t=document.querySelectorAll('.ftabs button'),c=document.querySelectorAll('.fcard');
-t.forEach(b=>b.addEventListener('click',()=>{t.forEach(x=>x.setAttribute('aria-selected',x===b));const f=b.dataset.f;c.forEach(k=>k.hidden=f&&!k.dataset.k.split(' ').includes(f));document.querySelectorAll('#fcards .fcards').forEach(g=>{const leer=![...g.children].some(x=>!x.hidden);g.hidden=leer;g.previousElementSibling.hidden=leer;});}));}
+t.forEach(b=>b.addEventListener('click',()=>{t.forEach(x=>x.setAttribute('aria-selected',x===b));const f=b.dataset.f;c.forEach(k=>k.hidden=f&&!k.dataset.k.split(' ').includes(f));document.querySelectorAll('#fcards .fcards').forEach(g=>{const leer=![...g.children].some(x=>!x.hidden);g.hidden=leer;g.previousElementSibling.hidden=leer;const n=g.nextElementSibling;if(n&&n.classList.contains('fbsp'))n.hidden=leer;});}));}
 </script>
 
 
