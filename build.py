@@ -21,6 +21,8 @@ site = json.loads((ROOT / "site.json").read_text("utf-8"))
 T = lambda n: (ROOT / "templates" / n).read_text("utf-8")
 esc = html.escape
 fehler = []
+import hashlib
+VERSION = hashlib.md5((ROOT / "assets" / "css" / "site.css").read_bytes()).hexdigest()[:8]
 
 
 def fill(tpl, data):
@@ -59,6 +61,7 @@ def seite(datei, titel, beschreibung, inhalt, bild="assets/img/torres.jpg"):
         "draft": "" if site["live"] else '<div class="draft">Vorschau – diese Seite ist noch nicht offiziell gestartet</div>',
         "nav": nav, "probefahrt": buchung or "#probefahrt", "schema": schema,
         "jahr": max(2027, datetime.date.today().year), "inhalt": inhalt,
+        "version": VERSION,
     })
     (OUT / datei).write_text(fill(T("base.html"), data), "utf-8")
     return datei
