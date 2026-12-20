@@ -657,3 +657,5 @@ footer .mik{display:inline-flex;align-items:center;gap:6px}footer .mik img{borde
  .kp-sum td{font-weight:700;font-size:13pt;border-bottom:2px solid #000;padding-top:8px}
  .kp-small{font-size:8.5pt;color:#333}
 }
+.mcard .mverb{display:block;font-style:normal;font-size:12.5px;line-height:1.45;color:#5e5b7a;margin:6px 0 10px}
+.nlist .nv{display:block;font-style:normal;font-size:12.5px;line-height:1.4;color:#5e5b7a;padding:0 0 8px}

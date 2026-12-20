@@ -71,14 +71,34 @@ FINDER_NOMAD = [
          linien=[("Torres EVX Nomad", _ab("torres-evx", ["nomad"]), "konfigurator-torres-evx.html?linie=nomad", False)],
          v="Torres EVX: Stromverbrauch kombiniert 19,3 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A."),
 ]
+def _nverb(c, n):
+    """Pflichtangabe Pkw-EnVKV je Zeile: passenden Abschnitt aus c["v"] holen und vollständig ausschreiben."""
+    teile = re.split(r"\. (?=(?:Tivoli|Korando|Torres|Musso|Rexton|Actyon))", c["v"].rstrip("."))
+    for t in teile:
+        kopf = t.split(":")[0]
+        if kopf == n or kopf.startswith(n + " "):
+            rumpf = t.split(":", 1)[1].strip()
+            rumpf = re.sub(r"\s*\((?:alle )?WLTP, kombiniert\)", "", rumpf)
+            if "verbrauch" not in rumpf:
+                rumpf = "Kraftstoffverbrauch kombiniert " + rumpf
+            rumpf = rumpf.replace("Kraftstoffverbrauch kombiniert Kraftstoffverbrauch kombiniert", "Kraftstoffverbrauch kombiniert")
+            rumpf = re.sub(r"; CO₂ (?=\d)", "; CO₂-Emissionen kombiniert ", rumpf)
+            rumpf = re.sub(r"; Klasse ", "; CO₂-Klasse ", rumpf)
+            return f"{kopf}: {rumpf}."
+    return ""
 def _nkarte(c):
     uf = c.get("uf")
     lis = "".join(f'<li><a href="{z}"><span>{esc(n)}{SOFI if t else ""}</span><b>{('<small class="u">UPE</small> ab ' + _eur(p-c.get("ufl",{}).get(n,uf)) + '<small class="z">zzgl. ' + _eur(c.get("ufl",{}).get(n,uf)) + ' Überführung</small>') if uf else ('ab ' + _eur(p) + '<small class="z">inkl. Überführung</small>')}</b></a></li>' for n, p, z, t in c["linien"])
+    _p = lis.split("</li>")
+    for _i, (_n, _, _, _) in enumerate(c["linien"]):
+        _v = _nverb(c, _n)
+        if _v: _p[_i] += f'<i class="nv">{esc(_v)}</i>'
+    lis = "</li>".join(_p)
     rate = f'<em>Tivoli Nomad oder {c["rate"]}<small> mtl.*</small></em>' if c.get("rate") else ""
     ab = min(p for _, p, _, _ in c["linien"])
     return (f'<div class="fcard nk" data-k="{c["kat"]}"><a class="fp" href="{c["ziel"]}"><img src="assets/img/{c["bild"]}" alt="KGM {esc(c["name"])}" loading="lazy"><span class="fbadge">Sondermodell</span></a>'
             f'<div class="fb"><b>{esc(c["name"])}</b><small>{esc(c["sub"])}</small><span class="fpr">ab {_eur(ab)}</span>{_zus(ab, c.get("uf"))}{rate}'
-            f'<ul class="nlist">{lis}</ul><i class="fv">{esc(c["v"])}</i></div></div>')
+            f'<ul class="nlist">{lis}</ul>{"" if all(_nverb(c, n) for n, _, _, _ in c["linien"]) else f'<i class="fv">{esc(c["v"])}</i>'}</div></div>')
 def _m(mid, **k):
     kd = _fk[mid]
     d = dict(name=kd["modell"], sub=kd.get("kurz", ""), ab=_ab(mid), ziel=f"konfigurator-{mid}.html", v=kd.get("verbrauch", ""), uf=kd["ueberfuehrung"])
@@ -285,12 +305,12 @@ for kp in sorted((ROOT / "content" / "konfigurator").glob("*.json")):
         f'KGM {kd["modell"]} online konfigurieren: Linie, Farbe und Ausstattung wählen, Endpreis inkl. Überführung sehen und Angebot beim KGM-Vertragshändler in Dormagen anfordern.', inhalt))
 reihen = ["torres-evx", "torres", "actyon", "musso-ev", "musso", "rexton", "korando", "tivoli"]
 konfigs.sort(key=lambda k: reihen.index(k[0]["id"]) if k[0]["id"] in reihen else 99)
-karten = "".join(f'''<a class="mcard" href="{d}"><b>{esc(k["modell"])}</b><small>{esc(k.get("kurz", ""))}</small><span>ab {format(ab, ",").replace(",", ".")} € inkl. Überführung</span><i>Jetzt konfigurieren</i></a>''' for k, d, ab in konfigs)
+karten = "".join(f'''<a class="mcard" href="{d}"><b>{esc(k["modell"])}</b><small>{esc(k.get("kurz", ""))}</small><span>ab {format(ab, ",").replace(",", ".")} € inkl. Überführung</span><em class="mverb">{esc(k.get("verbrauch", ""))}</em><i>Jetzt konfigurieren</i></a>''' for k, d, ab in konfigs)
 inhalt = f'''<section class="band"><div class="in"><p class="sub">KGM Konfigurator</p><h1 style="font-size:clamp(34px,5vw,56px);margin:0 0 12px">Ihren KGM konfigurieren</h1>
 <p class="lead">Modell wählen, Ausstattung zusammenstellen, Endpreis inklusive Überführung sehen und Angebot direkt bei uns anfordern.</p>
 <div class="mcards">{karten}</div>
 <p class="env">Preise: unverbindliche Preisempfehlung der KGM Europe GmbH zzgl. unserer Überführung. Zulassung inkl. Wunschkennzeichen auf Wunsch 149 €. Torres EVX Nomad: unser Angebotspreis.</p>
-<ul class="env verb-ueb">{"".join("<li>" + esc(k.get("verbrauch", "")) + "</li>" for k, d, ab in konfigs if k.get("verbrauch"))}</ul></div></section>'''
+</div></section>'''
 gebaut.append(seite("konfigurator.html", "KGM Konfigurator – alle Modelle | Autohaus Bekirovski Dormagen", "Alle KGM-Modelle online konfigurieren: Torres EVX, Torres, Actyon, Musso EV, Musso, Rexton, Korando und Tivoli – mit Endpreis inkl. Überführung.", inhalt))
 
 # Fragen und Antworten (FAQ) – auch für Google und KI-Suche
