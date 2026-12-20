@@ -53,7 +53,8 @@ t.forEach(b=>b.addEventListener('click',()=>{t.forEach(x=>x.setAttribute('aria-s
     <div>{{bild:tivoli-nomad}}<div class="box">
       <h3>Ihre Rate auf einen Blick</h3>
       <ul><li>0 € Anzahlung</li><li>72 Monatsraten à 199 €</li><li>Schlussrate 8.545,50 € nach 73 Monaten</li><li>Effektiver Jahreszins 2,99 %</li></ul>
-      <a class="btn g" href="angebot-tivoli-nomad.html">Zum Angebot</a><a class="btn s" href="konfigurator-tivoli.html?linie=nomad">Jetzt konfigurieren</a>
+      <a class="btn g" href="angebot-tivoli-nomad.html">Zum Angebot</a><a class="btn s cp-tivoli" href="https://kess.creditplus.de/minirechner/index.jsf?code=2601091-1797765635724&amp;init=true" target="_blank" rel="noopener" data-cp>Jetzt Rate berechnen</a>
+      <p class="env cp-hint">Ratenrechner für den Tivoli Nomad: Bitte den Kaufpreis von 20.280 € eingeben. Der Rechner ist ein Angebot der Creditplus Bank AG und öffnet sich in einem eigenen Fenster. Powered by <a href="https://www.creditplus.de" target="_blank" rel="noopener">Creditplus</a>.</p>
     </div></div>
   </div>
   <div class="in"><p class="env">Finanzierungsbeispiel Tivoli Nomad 1.5 T-GDi 6MT 2WD in Grand White: Fahrzeugpreis 20.280,00 € (18.990,00 € zzgl. 1.290,00 € Überführung), abzüglich Finanzierungsnachlass 44,24 € (nur bei Finanzierung über die Creditplus Bank), Anzahlung 0,00 €, Nettodarlehensbetrag 20.235,76 €, Laufzeit 73 Monate, 72 Monatsraten à 199,00 € und eine Schlussrate von 8.545,50 €, Gesamtbetrag 22.873,50 €, gebundener Sollzins 2,95 % p. a., effektiver Jahreszins 2,99 %. Ein Angebot der Creditplus Bank AG, Augustenstraße 7, 70178 Stuttgart. Bonität vorausgesetzt. Zugleich repräsentatives Beispiel nach § 17 PAngV (2/3-Beispiel). Stand 20.12.2026.</p><p class="env">Tivoli Nomad 1.5 T-GDi 6MT 2WD: Kraftstoffverbrauch kombiniert 7,1 l/100 km; CO₂-Emissionen kombiniert 162 g/km; CO₂-Klasse F (WLTP).</p></div>
@@ -107,10 +108,10 @@ t.forEach(b=>b.addEventListener('click',()=>{t.forEach(x=>x.setAttribute('aria-s
     <div class="row" style="margin-top:28px"><a class="btn g" href="https://kess.creditplus.de/minirechner/index.jsf?code=2601091-1797764742276&amp;init=true" target="_blank" rel="noopener" id="cp-rechner">Rate selbst berechnen</a><a class="btn s" href="#probefahrt" data-m="Finanzierung">Persönlich beraten lassen</a></div>
     <p class="env">Der Ratenrechner ist ein Angebot unserer Partnerbank Creditplus Bank AG und öffnet sich in einem eigenen Fenster. Er rechnet mit den allgemeinen Konditionen der Bank – Aktionsangebote wie beim Tivoli Nomad sind darin nicht enthalten und oft deutlich günstiger. Die berechnete Rate ist unverbindlich; alle Angebote nach Bonitätsprüfung durch die jeweilige Bank. Powered by <a href="https://www.creditplus.de" target="_blank" rel="noopener">Creditplus</a>.</p>
 <script>
-document.getElementById('cp-rechner').addEventListener('click',function(e){
+document.querySelectorAll('#cp-rechner,[data-cp]').forEach(function(a){a.addEventListener('click',function(e){
   if (matchMedia('(min-width:801px)').matches) { e.preventDefault();
     window.open(this.href,'cprechner','width=732,height=840,toolbar=0,scrollbars=1,location=0,status=0,menubar=0,resizable=1,noopener'); }
-});
+});});
 </script>
   </div>
 </section>

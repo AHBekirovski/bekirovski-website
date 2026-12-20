@@ -35,5 +35,7 @@
  "text": "",
  "beispiel": "Finanzierungsbeispiel Tivoli Nomad 1.5 T-GDi 6MT 2WD in Grand White: Fahrzeugpreis 20.280,00 € (18.990,00 € zzgl. 1.290,00 € Überführung), abzüglich Finanzierungsnachlass 44,24 € (nur bei Finanzierung über die Creditplus Bank), Anzahlung 0,00 €, Nettodarlehensbetrag 20.235,76 €, Laufzeit 73 Monate, 72 Monatsraten à 199,00 € und eine Schlussrate von 8.545,50 €, Gesamtbetrag 22.873,50 €, gebundener Sollzins 2,95 % p. a., effektiver Jahreszins 2,99 %. Ein Angebot der Creditplus Bank AG, Augustenstraße 7, 70178 Stuttgart. Bonität vorausgesetzt. Zugleich repräsentatives Beispiel nach § 17 PAngV (2/3-Beispiel). Stand 20.12.2026.",
  "preis_zusatz": " im Monat",
- "konfigurator": "konfigurator-tivoli.html?linie=nomad"
+ "konfigurator": "konfigurator-tivoli.html?linie=nomad",
+ "rechner": "https://kess.creditplus.de/minirechner/index.jsf?code=2601091-1797765635724&init=true",
+ "rechner_hinweis": "Ratenrechner für den Tivoli Nomad: Bitte den Kaufpreis von 20.280 € eingeben. Der Rechner ist ein Angebot der Creditplus Bank AG und öffnet sich in einem eigenen Fenster. Powered by <a href=\"https://www.creditplus.de\" target=\"_blank\" rel=\"noopener\">Creditplus</a>."
 }

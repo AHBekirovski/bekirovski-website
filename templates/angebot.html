@@ -12,7 +12,7 @@
         <h3>{{box_titel}}</h3>
         <ul>{{vorteile}}</ul>
         <div class="row"><a class="btn g" href="#probefahrt" data-m="{{modell}}">Termin vereinbaren</a><a class="btn s" href="#probefahrt" data-m="{{modell}}">Angebot anfordern</a></div>
-        {{technik_link}}{{konf_link}}{{konf_eigen}}
+        {{technik_link}}{{konf_link}}{{konf_eigen}}{{rechner}}
       </div>
     </div>
   </div>
@@ -20,3 +20,4 @@
 </section>
 {{text_block}}
 {{formular}}
+<script>document.querySelectorAll('[data-cp]').forEach(function(a){a.addEventListener('click',function(e){if(matchMedia('(min-width:801px)').matches){e.preventDefault();window.open(this.href,'cprechner','width=732,height=840,toolbar=0,scrollbars=1,location=0,status=0,menubar=0,resizable=1,noopener');}});});</script>

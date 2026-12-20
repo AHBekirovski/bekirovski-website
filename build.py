@@ -190,6 +190,7 @@ for a in angebote:
         "beispiel": f'<p class="env">{esc(a["beispiel"])}</p>' if a.get("beispiel") else "",
         "preis_zusatz": f'<small>{esc(a["preis_zusatz"])}</small>' if a.get("preis_zusatz") else "",
         "rate_class": "rate" if a.get("preis_zusatz") else "",
+        "rechner": (f'<p><a class="btn s" href="{esc(a["rechner"])}" target="_blank" rel="noopener" data-cp>Jetzt Rate berechnen</a></p><p class="env">{a.get("rechner_hinweis", "")}</p>') if a.get("rechner") else "",
         "konf_eigen": f'<p><a class="btn g" href="{esc(a["konfigurator"])}">{esc(a["modell"])} konfigurieren</a></p>' if a.get("konfigurator") else "",
         "text_block": f'<section class="band light"><div class="in text">{a["text"]}</div></section>' if a.get("text") else "",
         "formular": formular,
