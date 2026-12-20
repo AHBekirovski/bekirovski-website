@@ -172,7 +172,8 @@
     ]
    ],
    "garantie": "5 Jahre oder 100.000 km Herstellergarantie, Hochvoltkomponenten 7 Jahre oder 150.000 km, 6 Jahre gegen Durchrostung, 5 Jahre europaweite KGM-Mobilitätsgarantie ab Erstzulassung – jeweils das zuerst Erreichte, es gelten die Garantiebedingungen von KGM.",
-   "verbrauch": "Torres Hybrid: Kraftstoffverbrauch kombiniert 6,1 l/100 km; CO₂-Emissionen kombiniert 139 g/km; CO₂-Klasse E."
+   "verbrauch": "Torres Hybrid: Kraftstoffverbrauch kombiniert 6,1 l/100 km; CO₂-Emissionen kombiniert 139 g/km; CO₂-Klasse E.",
+   "konfigurator": "konfigurator-torres.html"
   },
   {
    "id": "musso-ev",
@@ -264,7 +265,8 @@
     ]
    ],
    "garantie": "7 Jahre oder 150.000 km Herstellergarantie, Fahrbatterie 10 Jahre oder 1 Mio. km, 6 Jahre gegen Durchrostung, 7 Jahre europaweite KGM-Mobilitätsgarantie ab Erstzulassung – jeweils das zuerst Erreichte, es gelten die Garantiebedingungen von KGM.",
-   "verbrauch": "Musso EV: Stromverbrauch kombiniert 26,0–23,0 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A."
+   "verbrauch": "Musso EV: Stromverbrauch kombiniert 26,0–23,0 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A.",
+   "konfigurator": "konfigurator-musso-ev.html"
   },
   {
    "id": "musso",
@@ -336,7 +338,8 @@
     ]
    ],
    "garantie": "5 Jahre oder 150.000 km Herstellergarantie, 6 Jahre gegen Durchrostung, 5 Jahre europaweite KGM-Mobilitätsgarantie ab Erstzulassung – jeweils das zuerst Erreichte, es gelten die Garantiebedingungen von KGM.",
-   "verbrauch": "Musso: Kraftstoffverbrauch kombiniert 9,6–9,1 l/100 km; CO₂-Emissionen kombiniert 252–238 g/km; CO₂-Klasse G. Musso Grand: Kraftstoffverbrauch kombiniert 9,9–9,8 l/100 km; CO₂-Emissionen kombiniert 261–257 g/km; CO₂-Klasse G."
+   "verbrauch": "Musso: Kraftstoffverbrauch kombiniert 9,6–9,1 l/100 km; CO₂-Emissionen kombiniert 252–238 g/km; CO₂-Klasse G. Musso Grand: Kraftstoffverbrauch kombiniert 9,9–9,8 l/100 km; CO₂-Emissionen kombiniert 261–257 g/km; CO₂-Klasse G.",
+   "konfigurator": "konfigurator-musso.html"
   },
   {
    "id": "rexton",
@@ -404,7 +407,8 @@
     ]
    ],
    "garantie": "5 Jahre oder 150.000 km Herstellergarantie, 6 Jahre gegen Durchrostung, 5 Jahre europaweite KGM-Mobilitätsgarantie ab Erstzulassung – jeweils das zuerst Erreichte, es gelten die Garantiebedingungen von KGM.",
-   "verbrauch": "Rexton: Kraftstoffverbrauch kombiniert 8,4–8,2 l/100 km; CO₂-Emissionen kombiniert 219–216 g/km; CO₂-Klasse G."
+   "verbrauch": "Rexton: Kraftstoffverbrauch kombiniert 8,4–8,2 l/100 km; CO₂-Emissionen kombiniert 219–216 g/km; CO₂-Klasse G.",
+   "konfigurator": "konfigurator-rexton.html"
   }
  ]
 }

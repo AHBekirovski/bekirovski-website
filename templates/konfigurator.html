@@ -1,0 +1,90 @@
+<section class="band kfg">
+  <div class="in">
+    <p class="sub">KGM Konfigurator</p>
+    <h1>{{modell}} konfigurieren</h1>
+    <p class="lead">In drei Schritten zu Ihrem {{modell}}. Am Ende fordern Sie Ihr persönliches Angebot an oder reservieren unverbindlich.</p>
+    <div class="kgrid">
+      <div>
+        <h2><span>1</span> Antrieb und Ausstattungslinie</h2><div id="k-linien" class="kopts"></div>
+        <div id="k-high"></div>
+        <h2><span>2</span> Farbe</h2><div id="k-farben" class="kcol"></div><p id="k-farbname" class="env"></p>
+        <h2><span>3</span> Optionen</h2><div id="k-optionen" class="kchk"></div>
+        <h2><span>+</span> Unser Service</h2><div id="k-extras" class="kchk"></div>
+      </div>
+      <aside class="ksum box">
+        <h3>Ihre Konfiguration</h3>
+        <ul id="k-liste"></ul>
+        <p class="kpreis"><b id="k-preis"></b><span id="k-preishinweis"></span></p>
+        <p class="env" id="k-verbrauch"></p>
+        <form id="k-form" class="f">
+          <label>Name<input id="k-name" required></label>
+          <label>Telefon<input id="k-tel" type="tel" required></label>
+          <label>E-Mail<input id="k-mail" type="email"></label>
+          <label>Nachricht<textarea id="k-msg" rows="3"></textarea></label>
+          <div class="row"><button class="btn g" type="submit" data-art="Angebot anfordern">Angebot anfordern</button><button class="btn s" type="submit" data-art="Unverbindlich reservieren">Unverbindlich reservieren</button></div>
+          <p class="env">Unverbindlich und kostenlos. Ihre Anfrage öffnet Ihr E-Mail-Programm mit der fertigen Konfiguration. Wir melden uns persönlich mit Ihrem Angebot. Eine Reservierung bestätigen wir Ihnen schriftlich.</p>
+        </form>
+      </aside>
+    </div>
+    <p class="env" id="k-stand"></p>
+    <p class="env"><a href="konfigurator.html">Andere Modelle konfigurieren</a></p>
+  </div>
+</section>
+<script>
+(function(){
+var D={{daten}}, S={linie:D.linien[0].id,farbe:null,opt:{},ext:{}};
+var $=function(i){return document.getElementById(i)}, eur=function(n){return n.toLocaleString('de-DE')+' €'};
+var UF=D.ueberfuehrung||0, MP=D.metallic_preis||0;
+function L(){return D.linien.find(function(l){return l.id===S.linie})}
+function O(id){return D.optionen.find(function(o){return o.id===id})}
+function serie(id){return L().serie.indexOf(id)>=0}
+function avail(o){return o.linien.indexOf(S.linie)>=0}
+function has(id){return serie(id)||!!S.opt[id]}
+function endpreis(l){return l.inkl_ueberfuehrung?l.preis:l.preis+UF}
+function render(){
+  var l=L(); if(l.farben.indexOf(S.farbe)<0) S.farbe=l.farben[0];
+  Object.keys(S.opt).forEach(function(k){var o=O(k); if(!o||!avail(o)) delete S.opt[k]});
+  Object.keys(S.opt).forEach(function(k){var o=O(k); (o.requires||[]).forEach(function(r){if(!has(r)) delete S.opt[k]})});
+  var html='',grp=null;
+  D.linien.forEach(function(x){ if(x.gruppe&&x.gruppe!==grp){grp=x.gruppe; html+='<p class="kgrp">'+x.gruppe+'</p>'}
+    html+='<button type="button" class="kopt'+(x.id===S.linie?' on':'')+'" data-l="'+x.id+'"><b>'+x.name+'</b><small>'+x.untertitel+'</small><span>'+(x.inkl_ueberfuehrung&&x.id==='nomad'?'':'ab ')+eur(endpreis(x))+'<i>inkl. Überführung</i></span></button>'});
+  $('k-linien').innerHTML=html;
+  $('k-high').innerHTML=l.highlights&&l.highlights.length?'<p class="sub">Serienausstattung '+l.name+' (Auszug)</p><ul class="lines">'+l.highlights.map(function(h){return '<li>'+h+'</li>'}).join('')+'</ul>':'<p class="env">Die Serienausstattung der Linie '+l.name+' finden Sie in der <a href="https://www.kgm.de/broschueren" target="_blank" rel="noopener">KGM-Broschüre</a>.</p>';
+  var tf=S.opt.zweifarbig?(O('zweifarbig').farben_nicht||[]):[];
+  $('k-farben').innerHTML=l.farben.filter(function(c){return tf.indexOf(c)<0}).map(function(c){var f=D.farben[c];return '<button type="button" class="ksw'+(c===S.farbe?' on':'')+'" data-f="'+c+'" title="'+f.name+'" style="background:'+f.hex+'"></button>'}).join('');
+  if(tf.indexOf(S.farbe)>=0){S.farbe=l.farben.filter(function(c){return tf.indexOf(c)<0})[0]; return render();}
+  var f=D.farben[S.farbe], metSerie=serie('metallic');
+  $('k-farbname').textContent=f.name+(f.metallic?(metSerie?' – Metallic, serienmäßig':' – Metallic, '+eur(MP)):' – Uni')+' · Farbdarstellung nicht verbindlich';
+  var opts=D.optionen.filter(avail), serieOpts=D.optionen.filter(function(o){return serie(o.id)});
+  $('k-optionen').innerHTML=(opts.map(function(o){var miss=(o.requires||[]).filter(function(r){return !has(r)&&O(r)&&!avail(O(r))});
+      var dis=miss.length?' disabled':''; return '<label'+(dis?' class="serie"':'')+'><input type="checkbox" data-o="'+o.id+'"'+(S.opt[o.id]?' checked':'')+dis+'> '+o.name+'<b>'+(o.preis?eur(o.preis):'ohne Aufpreis')+'</b></label>'}).join('')+
+    serieOpts.map(function(o){return '<label class="serie"><input type="checkbox" checked disabled> '+o.name+'<b>Serie</b></label>'}).join(''))||'<p class="env">Keine weiteren Optionen.</p>';
+  $('k-extras').innerHTML=D.extras.map(function(e){return '<label><input type="checkbox" data-e="'+e.id+'"'+(S.ext[e.id]?' checked':'')+'> '+e.name+'</label>'}).join('');
+  var summe=l.preis, liste=[D.modell+' '+l.name+' ('+l.untertitel+')'+(l.inkl_ueberfuehrung?' inkl. Überführung':' – UPE')+': '+eur(l.preis),'Farbe: '+f.name];
+  if(f.metallic&&!metSerie){summe+=MP; liste.push('Metallic-Lackierung: '+eur(MP))}
+  opts.forEach(function(o){if(S.opt[o.id]){summe+=o.preis; liste.push(o.name+': '+(o.preis?eur(o.preis):'ohne Aufpreis'))}});
+  serieOpts.forEach(function(o){liste.push(o.name+': Serie')});
+  if(!l.inkl_ueberfuehrung&&UF){summe+=UF; liste.push('Überführung inkl. Zulassung: '+eur(UF))}
+  D.extras.forEach(function(e){if(S.ext[e.id]) liste.push(e.name)});
+  S.liste=liste; S.summe=summe;
+  $('k-liste').innerHTML=liste.map(function(x){return '<li>'+x+'</li>'}).join('');
+  $('k-preis').textContent=eur(summe);
+  $('k-preishinweis').textContent=' inkl. 19 % MwSt., Überführung und Zulassung';
+  $('k-verbrauch').textContent=l.verbrauch||D.verbrauch;
+}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-l],[data-f]'); if(!t) return; if(t.dataset.l){S.linie=t.dataset.l}else{S.farbe=t.dataset.f} render();});
+document.addEventListener('change',function(e){var t=e.target;
+  if(t.dataset.o){var o=O(t.dataset.o); S.opt[o.id]=t.checked;
+    if(t.checked){(o.requires||[]).forEach(function(r){if(!serie(r)&&O(r)&&avail(O(r))) S.opt[r]=true}); (o.excludes||[]).forEach(function(x){delete S.opt[x]})}
+    else{D.optionen.forEach(function(x){if((x.requires||[]).indexOf(o.id)>=0&&!serie(o.id)) delete S.opt[x.id]})}
+    render()}
+  if(t.dataset.e){S.ext[t.dataset.e]=t.checked; render()}});
+var art='Angebot anfordern'; document.querySelectorAll('#k-form button').forEach(function(b){b.addEventListener('click',function(){art=b.dataset.art})});
+$('k-form').addEventListener('submit',function(e){e.preventDefault();
+  var body='Anfrage: '+art+'\n\nKonfiguration:\n- '+S.liste.join('\n- ')+'\nSumme: '+eur(S.summe)+'\n\nName: '+$('k-name').value+'\nTelefon: '+$('k-tel').value+'\nE-Mail: '+$('k-mail').value+'\n\n'+$('k-msg').value;
+  location.href='mailto:bekirovski@bekirovski.de?subject='+encodeURIComponent(art+': '+D.modell+' '+L().name)+'&body='+encodeURIComponent(body);});
+$('k-stand').textContent='Preise und Ausstattung: '+D.stand+'. Unverbindliche Preisempfehlung des Herstellers zzgl. unserer Überführung inkl. Zulassung von '+eur(UF)+'. Änderungen und Irrtümer vorbehalten. Alle Angebote freibleibend.';
+var q=new URLSearchParams(location.search).get('linie'); if(q&&D.linien.some(function(l){return l.id===q})) S.linie=q;
+render();
+})();
+</script>

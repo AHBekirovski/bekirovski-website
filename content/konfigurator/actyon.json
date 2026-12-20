@@ -1,0 +1,224 @@
+{
+ "id": "actyon",
+ "modell": "Actyon",
+ "stand": "KGM Preisliste Actyon 03/2026",
+ "ueberfuehrung": 1490,
+ "metallic_preis": 700,
+ "verbrauch": "Actyon 1.5 T-GDi: Kraftstoffverbrauch kombiniert 9,0–8,0 l/100 km; CO₂-Emissionen kombiniert 205–181 g/km; CO₂-Klasse G. Actyon Hybrid: Kraftstoffverbrauch kombiniert 6,1 l/100 km; CO₂-Emissionen kombiniert 138 g/km; CO₂-Klasse E.",
+ "linien": [
+  {
+   "id": "core",
+   "name": "CORE",
+   "untertitel": "Benziner, Schaltgetriebe",
+   "preis": 35790,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "LAK",
+    "BAS",
+    "ADE",
+    "GAO",
+    "EBL"
+   ],
+   "serie": [],
+   "highlights": [],
+   "gruppe": "1.5 T-GDi Benziner, 163 PS",
+   "verbrauch": "Actyon 1.5 T-GDi: Kraftstoffverbrauch kombiniert 9,0–8,0 l/100 km; CO₂-Emissionen kombiniert 205–181 g/km; CO₂-Klasse G."
+  },
+  {
+   "id": "bliss",
+   "name": "BLISS",
+   "untertitel": "Benziner, Automatik",
+   "preis": 39450,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "LAK",
+    "BAS",
+    "ADE",
+    "GAO",
+    "EBL"
+   ],
+   "serie": [
+    "automatik"
+   ],
+   "highlights": [],
+   "gruppe": "1.5 T-GDi Benziner, 163 PS",
+   "verbrauch": "Actyon 1.5 T-GDi: Kraftstoffverbrauch kombiniert 9,0–8,0 l/100 km; CO₂-Emissionen kombiniert 205–181 g/km; CO₂-Klasse G."
+  },
+  {
+   "id": "lux",
+   "name": "LUX",
+   "untertitel": "Benziner, Automatik",
+   "preis": 42250,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "LAK",
+    "BAS",
+    "ADE",
+    "GAO",
+    "EBL"
+   ],
+   "serie": [
+    "automatik",
+    "heckklappe",
+    "iacc"
+   ],
+   "highlights": [],
+   "gruppe": "1.5 T-GDi Benziner, 163 PS",
+   "verbrauch": "Actyon 1.5 T-GDi: Kraftstoffverbrauch kombiniert 9,0–8,0 l/100 km; CO₂-Emissionen kombiniert 205–181 g/km; CO₂-Klasse G."
+  },
+  {
+   "id": "h-lux",
+   "name": "LUX Hybrid",
+   "untertitel": "Hybrid, DHT",
+   "preis": 44890,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "LAK",
+    "BAS",
+    "ADE",
+    "GAO",
+    "EBL"
+   ],
+   "serie": [
+    "heckklappe",
+    "iacc"
+   ],
+   "highlights": [],
+   "gruppe": "Dual-Tech-Hybrid, 204 PS",
+   "verbrauch": "Actyon Hybrid: Kraftstoffverbrauch kombiniert 6,1 l/100 km; CO₂-Emissionen kombiniert 138 g/km; CO₂-Klasse E."
+  }
+ ],
+ "farben": {
+  "WAA": {
+   "name": "Grand White",
+   "hex": "#F2F2F0",
+   "metallic": false
+  },
+  "LAK": {
+   "name": "Space Black",
+   "hex": "#16171A",
+   "metallic": true
+  },
+  "BAS": {
+   "name": "Dandy Blue",
+   "hex": "#3E5872",
+   "metallic": true
+  },
+  "ADE": {
+   "name": "Iron Metal",
+   "hex": "#6B6E72",
+   "metallic": true
+  },
+  "GAO": {
+   "name": "Forest Green",
+   "hex": "#3F4A3C",
+   "metallic": true
+  },
+  "EBL": {
+   "name": "Latte Greige",
+   "hex": "#B9AE9C",
+   "metallic": true
+  }
+ },
+ "optionen": [
+  {
+   "id": "automatik",
+   "name": "6-Stufen-Automatik",
+   "preis": 2200,
+   "linien": [
+    "core"
+   ]
+  },
+  {
+   "id": "allrad",
+   "name": "Allradantrieb (nur mit Automatik)",
+   "preis": 2200,
+   "linien": [
+    "core",
+    "bliss",
+    "lux"
+   ],
+   "requires": [
+    "automatik"
+   ]
+  },
+  {
+   "id": "iacc",
+   "name": "Intelligente adaptive Geschwindigkeitsregelung (nur mit Automatik)",
+   "preis": 500,
+   "linien": [
+    "core",
+    "bliss"
+   ],
+   "requires": [
+    "automatik"
+   ]
+  },
+  {
+   "id": "zweifarbig",
+   "name": "Zweifarbige Kontrastlackierung",
+   "preis": 600,
+   "linien": [
+    "bliss",
+    "lux",
+    "h-lux"
+   ],
+   "excludes": [
+    "panorama"
+   ],
+   "farben_nicht": [
+    "BAS",
+    "LAK"
+   ]
+  },
+  {
+   "id": "panorama",
+   "name": "Elektrisches Panorama-Glasschiebedach",
+   "preis": 1200,
+   "linien": [
+    "lux",
+    "h-lux"
+   ],
+   "excludes": [
+    "zweifarbig"
+   ]
+  },
+  {
+   "id": "heckklappe",
+   "name": "Elektrische Heckklappe",
+   "preis": 1100,
+   "linien": [
+    "bliss"
+   ]
+  },
+  {
+   "id": "interieur",
+   "name": "Zweifarbige Innenausstattung braun/beige",
+   "preis": 500,
+   "linien": [
+    "bliss",
+    "lux",
+    "h-lux"
+   ]
+  }
+ ],
+ "extras": [
+  {
+   "id": "inzahlungnahme",
+   "name": "Inzahlungnahme meines Fahrzeugs (Bewertung nach DAT)"
+  },
+  {
+   "id": "finanzierung",
+   "name": "Finanzierung oder Leasing anfragen"
+  },
+  {
+   "id": "lieferung",
+   "name": "Lieferung nach Hause (1 € pro km ab Dormagen)"
+  }
+ ],
+ "kurz": "Benziner oder Dual-Tech-Hybrid"
+}

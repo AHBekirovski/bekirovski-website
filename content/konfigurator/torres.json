@@ -1,0 +1,237 @@
+{
+ "id": "torres",
+ "modell": "Torres",
+ "stand": "KGM Preisliste Torres 09/2025",
+ "ueberfuehrung": 1490,
+ "metallic_preis": 700,
+ "verbrauch": "Torres 1.5 T-GDi: Kraftstoffverbrauch kombiniert 9,0–7,9 l/100 km; CO₂-Emissionen kombiniert 205–180 g/km; CO₂-Klasse G. Torres Hybrid: Kraftstoffverbrauch kombiniert 6,1 l/100 km; CO₂-Emissionen kombiniert 139 g/km; CO₂-Klasse E.",
+ "linien": [
+  {
+   "id": "core",
+   "name": "Core",
+   "untertitel": "Benziner, Schaltgetriebe",
+   "preis": 33900,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "LAK",
+    "BAS",
+    "ADE",
+    "GAO",
+    "EBL"
+   ],
+   "serie": [],
+   "highlights": [],
+   "gruppe": "1.5 T-GDi Benziner, 163 PS",
+   "verbrauch": "Torres 1.5 T-GDi: Kraftstoffverbrauch kombiniert 9,0–7,9 l/100 km; CO₂-Emissionen kombiniert 205–180 g/km; CO₂-Klasse G."
+  },
+  {
+   "id": "bliss",
+   "name": "Bliss",
+   "untertitel": "Benziner",
+   "preis": 35390,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "LAK",
+    "BAS",
+    "ADE",
+    "GAO",
+    "EBL"
+   ],
+   "serie": [],
+   "highlights": [],
+   "gruppe": "1.5 T-GDi Benziner, 163 PS",
+   "verbrauch": "Torres 1.5 T-GDi: Kraftstoffverbrauch kombiniert 9,0–7,9 l/100 km; CO₂-Emissionen kombiniert 205–180 g/km; CO₂-Klasse G."
+  },
+  {
+   "id": "forest",
+   "name": "Forest",
+   "untertitel": "Benziner, Automatik",
+   "preis": 40090,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "LAK",
+    "BAS",
+    "ADE",
+    "GAO",
+    "EBL"
+   ],
+   "serie": [
+    "automatik"
+   ],
+   "highlights": [],
+   "gruppe": "1.5 T-GDi Benziner, 163 PS",
+   "verbrauch": "Torres 1.5 T-GDi: Kraftstoffverbrauch kombiniert 9,0–7,9 l/100 km; CO₂-Emissionen kombiniert 205–180 g/km; CO₂-Klasse G."
+  },
+  {
+   "id": "lux",
+   "name": "Lux",
+   "untertitel": "Benziner, Automatik",
+   "preis": 44090,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "LAK",
+    "BAS",
+    "ADE",
+    "GAO",
+    "EBL"
+   ],
+   "serie": [
+    "automatik",
+    "felgen20"
+   ],
+   "highlights": [],
+   "gruppe": "1.5 T-GDi Benziner, 163 PS",
+   "verbrauch": "Torres 1.5 T-GDi: Kraftstoffverbrauch kombiniert 9,0–7,9 l/100 km; CO₂-Emissionen kombiniert 205–180 g/km; CO₂-Klasse G."
+  },
+  {
+   "id": "h-bliss",
+   "name": "Bliss Hybrid",
+   "untertitel": "Hybrid, DHT",
+   "preis": 39390,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "LAK",
+    "BAS",
+    "ADE",
+    "GAO",
+    "EBL"
+   ],
+   "serie": [],
+   "highlights": [],
+   "gruppe": "Dual-Tech-Hybrid, 204 PS",
+   "verbrauch": "Torres Hybrid: Kraftstoffverbrauch kombiniert 6,1 l/100 km; CO₂-Emissionen kombiniert 139 g/km; CO₂-Klasse E."
+  },
+  {
+   "id": "h-forest",
+   "name": "Forest Hybrid",
+   "untertitel": "Hybrid, DHT",
+   "preis": 41890,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "LAK",
+    "BAS",
+    "ADE",
+    "GAO",
+    "EBL"
+   ],
+   "serie": [],
+   "highlights": [],
+   "gruppe": "Dual-Tech-Hybrid, 204 PS",
+   "verbrauch": "Torres Hybrid: Kraftstoffverbrauch kombiniert 6,1 l/100 km; CO₂-Emissionen kombiniert 139 g/km; CO₂-Klasse E."
+  },
+  {
+   "id": "h-lux",
+   "name": "Lux Hybrid",
+   "untertitel": "Hybrid, DHT",
+   "preis": 45890,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "LAK",
+    "BAS",
+    "ADE",
+    "GAO",
+    "EBL"
+   ],
+   "serie": [
+    "felgen20"
+   ],
+   "highlights": [],
+   "gruppe": "Dual-Tech-Hybrid, 204 PS",
+   "verbrauch": "Torres Hybrid: Kraftstoffverbrauch kombiniert 6,1 l/100 km; CO₂-Emissionen kombiniert 139 g/km; CO₂-Klasse E."
+  }
+ ],
+ "farben": {
+  "WAA": {
+   "name": "Grand White",
+   "hex": "#F2F2F0",
+   "metallic": false
+  },
+  "LAK": {
+   "name": "Space Black",
+   "hex": "#16171A",
+   "metallic": true
+  },
+  "BAS": {
+   "name": "Dandy Blue",
+   "hex": "#3E5872",
+   "metallic": true
+  },
+  "ADE": {
+   "name": "Iron Metal",
+   "hex": "#6B6E72",
+   "metallic": true
+  },
+  "GAO": {
+   "name": "Forest Green",
+   "hex": "#3F4A3C",
+   "metallic": true
+  },
+  "EBL": {
+   "name": "Latte Greige",
+   "hex": "#B9AE9C",
+   "metallic": true
+  }
+ },
+ "optionen": [
+  {
+   "id": "automatik",
+   "name": "6-Stufen-Automatik inkl. adaptiver Geschwindigkeitsregelung",
+   "preis": 2200,
+   "linien": [
+    "bliss"
+   ]
+  },
+  {
+   "id": "allrad",
+   "name": "Allradantrieb (nur mit Automatik)",
+   "preis": 2000,
+   "linien": [
+    "bliss",
+    "forest",
+    "lux"
+   ],
+   "requires": [
+    "automatik"
+   ]
+  },
+  {
+   "id": "felgen20",
+   "name": "20\"-Leichtmetallfelgen Diamond Cut",
+   "preis": 600,
+   "linien": [
+    "forest",
+    "h-forest"
+   ]
+  },
+  {
+   "id": "panorama",
+   "name": "Panorama-Glasschiebedach und 360°-3D-Kamera",
+   "preis": 2100,
+   "linien": [
+    "h-lux"
+   ]
+  }
+ ],
+ "extras": [
+  {
+   "id": "inzahlungnahme",
+   "name": "Inzahlungnahme meines Fahrzeugs (Bewertung nach DAT)"
+  },
+  {
+   "id": "finanzierung",
+   "name": "Finanzierung oder Leasing anfragen"
+  },
+  {
+   "id": "lieferung",
+   "name": "Lieferung nach Hause (1 € pro km ab Dormagen)"
+  }
+ ],
+ "kurz": "Benziner oder Dual-Tech-Hybrid"
+}

@@ -1,0 +1,138 @@
+{
+ "id": "rexton",
+ "modell": "Rexton",
+ "stand": "KGM Preisliste Rexton 03/2026",
+ "ueberfuehrung": 1490,
+ "metallic_preis": 800,
+ "verbrauch": "Rexton: Kraftstoffverbrauch kombiniert 8,4–8,2 l/100 km; CO₂-Emissionen kombiniert 219–216 g/km; CO₂-Klasse G.",
+ "linien": [
+  {
+   "id": "core",
+   "name": "CORE",
+   "untertitel": "2.2 Diesel, Allrad, Automatik",
+   "preis": 47990,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "ACM",
+    "LAK"
+   ],
+   "serie": [],
+   "highlights": [],
+   "gruppe": ""
+  },
+  {
+   "id": "bliss",
+   "name": "BLISS",
+   "untertitel": "2.2 Diesel, Allrad, Automatik",
+   "preis": 52990,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "ACM",
+    "LAK"
+   ],
+   "serie": [],
+   "highlights": [],
+   "gruppe": ""
+  },
+  {
+   "id": "lux",
+   "name": "LUX",
+   "untertitel": "2.2 Diesel, Allrad, Automatik",
+   "preis": 55990,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "ACM",
+    "LAK"
+   ],
+   "serie": [],
+   "highlights": [],
+   "gruppe": ""
+  },
+  {
+   "id": "black",
+   "name": "BLACK",
+   "untertitel": "2.2 Diesel, Allrad, Automatik",
+   "preis": 58490,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "LAK"
+   ],
+   "serie": [
+    "metallic",
+    "felgen-dark"
+   ],
+   "highlights": [],
+   "gruppe": ""
+  }
+ ],
+ "farben": {
+  "WAA": {
+   "name": "Grand White",
+   "hex": "#F2F2F0",
+   "metallic": false
+  },
+  "ACM": {
+   "name": "Marble Grey",
+   "hex": "#8A8D90",
+   "metallic": true
+  },
+  "LAK": {
+   "name": "Space Black",
+   "hex": "#16171A",
+   "metallic": true
+  }
+ },
+ "optionen": [
+  {
+   "id": "siebensitzer",
+   "name": "Siebensitzer",
+   "preis": 900,
+   "linien": [
+    "bliss",
+    "lux",
+    "black"
+   ]
+  },
+  {
+   "id": "leder",
+   "name": "Ledersitze mit Wildleder, schwarz, inkl. Memory",
+   "preis": 700,
+   "linien": [
+    "lux",
+    "black"
+   ]
+  },
+  {
+   "id": "felgen20",
+   "name": "20\"-Leichtmetallfelgen Hochglanz",
+   "preis": 700,
+   "linien": [
+    "lux"
+   ]
+  },
+  {
+   "id": "felgen-dark",
+   "name": "20\"-Leichtmetallfelgen Hochglanz dunkel",
+   "preis": 0,
+   "linien": []
+  }
+ ],
+ "extras": [
+  {
+   "id": "inzahlungnahme",
+   "name": "Inzahlungnahme meines Fahrzeugs (Bewertung nach DAT)"
+  },
+  {
+   "id": "finanzierung",
+   "name": "Finanzierung oder Leasing anfragen"
+  },
+  {
+   "id": "lieferung",
+   "name": "Lieferung nach Hause (1 € pro km ab Dormagen)"
+  }
+ ],
+ "kurz": "Diesel-SUV, Allrad, 3,5 t Anhängelast"
+}

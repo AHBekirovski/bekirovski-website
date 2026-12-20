@@ -35,7 +35,8 @@
     "18\"-Leichtmetallfelgen",
     "Privacy Glass ab B-Säule",
     "2-Zonen-Klimaautomatik"
-   ]
+   ],
+   "gruppe": ""
   },
   {
    "id": "core",
@@ -53,7 +54,8 @@
    ],
    "serie": [],
    "highlights": [],
-   "upe": 41990
+   "upe": 41990,
+   "gruppe": ""
   },
   {
    "id": "bliss",
@@ -71,7 +73,8 @@
    ],
    "serie": [],
    "highlights": [],
-   "upe": 44990
+   "upe": 44990,
+   "gruppe": ""
   },
   {
    "id": "lux",
@@ -91,7 +94,8 @@
     "waermepumpe"
    ],
    "highlights": [],
-   "upe": 48990
+   "upe": 48990,
+   "gruppe": ""
   }
  ],
  "farben": {
@@ -128,17 +132,6 @@
  },
  "optionen": [
   {
-   "id": "metallic",
-   "name": "Metallic-Lackierung",
-   "preis": 700,
-   "linien": [
-    "core",
-    "bliss",
-    "lux"
-   ],
-   "auto": "farbe"
-  },
-  {
    "id": "waermepumpe",
    "name": "Wärmepumpe",
    "preis": 1300,
@@ -173,5 +166,8 @@
    "name": "Lieferung nach Hause (1 € pro km ab Dormagen)",
    "preis": null
   }
- ]
+ ],
+ "id": "torres-evx",
+ "metallic_preis": 700,
+ "kurz": "Vollelektrisch, 503 km Reichweite"
 }

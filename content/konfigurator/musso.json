@@ -1,0 +1,205 @@
+{
+ "id": "musso",
+ "modell": "Musso",
+ "stand": "KGM Preisliste Musso 06/2026",
+ "ueberfuehrung": 1490,
+ "metallic_preis": 800,
+ "verbrauch": "Musso: Kraftstoffverbrauch kombiniert 9,6–9,1 l/100 km; CO₂-Emissionen kombiniert 252–238 g/km; CO₂-Klasse G. Musso Grand: Kraftstoffverbrauch kombiniert 9,9–9,8 l/100 km; CO₂-Emissionen kombiniert 261–257 g/km; CO₂-Klasse G.",
+ "pruefen": true,
+ "linien": [
+  {
+   "id": "core",
+   "name": "Musso CORE",
+   "untertitel": "2.2 Diesel, Allrad",
+   "preis": 40990,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "BBE",
+    "ACM",
+    "GAM",
+    "OBH",
+    "EBK",
+    "LAK"
+   ],
+   "serie": [],
+   "highlights": [],
+   "gruppe": "Musso",
+   "verbrauch": "Musso: Kraftstoffverbrauch kombiniert 9,6–9,1 l/100 km; CO₂-Emissionen kombiniert 252–238 g/km; CO₂-Klasse G."
+  },
+  {
+   "id": "lux",
+   "name": "Musso LUX",
+   "untertitel": "2.2 Diesel, Allrad",
+   "preis": 49490,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "BBE",
+    "ACM",
+    "GAM",
+    "OBH",
+    "EBK",
+    "LAK"
+   ],
+   "serie": [
+    "automatik",
+    "assistenz"
+   ],
+   "highlights": [],
+   "gruppe": "Musso",
+   "verbrauch": "Musso: Kraftstoffverbrauch kombiniert 9,6–9,1 l/100 km; CO₂-Emissionen kombiniert 252–238 g/km; CO₂-Klasse G."
+  },
+  {
+   "id": "g-core",
+   "name": "Musso Grand CORE",
+   "untertitel": "2.2 Diesel, Allrad, lange Ladefläche",
+   "preis": 42490,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "BBE",
+    "ACM",
+    "GAM",
+    "OBH",
+    "EBK",
+    "LAK"
+   ],
+   "serie": [],
+   "highlights": [],
+   "gruppe": "Musso Grand",
+   "verbrauch": "Musso Grand: Kraftstoffverbrauch kombiniert 9,9–9,8 l/100 km; CO₂-Emissionen kombiniert 261–257 g/km; CO₂-Klasse G."
+  },
+  {
+   "id": "g-lux",
+   "name": "Musso Grand LUX",
+   "untertitel": "2.2 Diesel, Allrad, lange Ladefläche",
+   "preis": 50990,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "BBE",
+    "ACM",
+    "GAM",
+    "OBH",
+    "EBK",
+    "LAK"
+   ],
+   "serie": [
+    "automatik",
+    "assistenz"
+   ],
+   "highlights": [],
+   "gruppe": "Musso Grand",
+   "verbrauch": "Musso Grand: Kraftstoffverbrauch kombiniert 9,9–9,8 l/100 km; CO₂-Emissionen kombiniert 261–257 g/km; CO₂-Klasse G."
+  }
+ ],
+ "farben": {
+  "WAA": {
+   "name": "Grand White",
+   "hex": "#F2F2F0",
+   "metallic": false
+  },
+  "BBE": {
+   "name": "Ultra Marine",
+   "hex": "#1F3B63",
+   "metallic": true
+  },
+  "ACM": {
+   "name": "Marble Grey",
+   "hex": "#8A8D90",
+   "metallic": true
+  },
+  "GAM": {
+   "name": "Amazonia Green",
+   "hex": "#2F4A3A",
+   "metallic": true
+  },
+  "OBH": {
+   "name": "Smoke Taupe",
+   "hex": "#6E655C",
+   "metallic": true
+  },
+  "EBK": {
+   "name": "Sandstone Beige",
+   "hex": "#C8B79A",
+   "metallic": true
+  },
+  "LAK": {
+   "name": "Space Black",
+   "hex": "#16171A",
+   "metallic": true
+  }
+ },
+ "optionen": [
+  {
+   "id": "automatik",
+   "name": "6-Stufen-Automatik (bis 3,5 t Anhängelast)",
+   "preis": 2000,
+   "linien": [
+    "core",
+    "g-core"
+   ]
+  },
+  {
+   "id": "assistenz",
+   "name": "Assistenzpaket (Spurwechsel-, Totwinkel-, Querverkehrswarner)",
+   "preis": 800,
+   "linien": [
+    "core",
+    "g-core"
+   ]
+  },
+  {
+   "id": "sitzpaket",
+   "name": "Sitzpaket (TPU-Bezug, beheiztes Lederlenkrad, Sitzheizung, Sitzbelüftung)",
+   "preis": 1600,
+   "linien": [
+    "core",
+    "g-core"
+   ]
+  },
+  {
+   "id": "leder",
+   "name": "Lederausstattung Caramel Brown",
+   "preis": 0,
+   "linien": [
+    "lux",
+    "g-lux"
+   ]
+  },
+  {
+   "id": "felgen20",
+   "name": "20\"-Leichtmetallfelgen",
+   "preis": 750,
+   "linien": [
+    "lux",
+    "g-lux"
+   ]
+  },
+  {
+   "id": "glasdach",
+   "name": "Elektrisches Glasschiebedach",
+   "preis": 500,
+   "linien": [
+    "lux",
+    "g-lux"
+   ]
+  }
+ ],
+ "extras": [
+  {
+   "id": "inzahlungnahme",
+   "name": "Inzahlungnahme meines Fahrzeugs (Bewertung nach DAT)"
+  },
+  {
+   "id": "finanzierung",
+   "name": "Finanzierung oder Leasing anfragen"
+  },
+  {
+   "id": "lieferung",
+   "name": "Lieferung nach Hause (1 € pro km ab Dormagen)"
+  }
+ ],
+ "kurz": "Diesel-Pick-up, bis 3,5 t Anhängelast"
+}

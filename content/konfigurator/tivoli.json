@@ -1,0 +1,163 @@
+{
+ "id": "tivoli",
+ "modell": "Tivoli",
+ "stand": "KGM Preisliste Tivoli 2024/25, Stand 04/2025",
+ "ueberfuehrung": 1290,
+ "metallic_preis": 600,
+ "verbrauch": "Tivoli: Kraftstoffverbrauch kombiniert 8,4–7,1 l/100 km; CO₂-Emissionen kombiniert 192–162 g/km; CO₂-Klasse G–F.",
+ "pruefen": true,
+ "linien": [
+  {
+   "id": "core",
+   "name": "CORE",
+   "untertitel": "1.5 T-GDi Benziner",
+   "preis": 22900,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "ADE",
+    "EBL",
+    "LAK",
+    "BAS"
+   ],
+   "serie": [],
+   "highlights": [],
+   "gruppe": ""
+  },
+  {
+   "id": "bliss",
+   "name": "BLISS",
+   "untertitel": "1.5 T-GDi Benziner",
+   "preis": 25450,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "ADE",
+    "EBL",
+    "LAK",
+    "BAS"
+   ],
+   "serie": [],
+   "highlights": [],
+   "gruppe": ""
+  },
+  {
+   "id": "black",
+   "name": "BLACK",
+   "untertitel": "1.5 T-GDi Benziner",
+   "preis": 27450,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "ADE",
+    "EBL",
+    "LAK",
+    "BAS"
+   ],
+   "serie": [],
+   "highlights": [],
+   "gruppe": ""
+  },
+  {
+   "id": "lux",
+   "name": "LUX",
+   "untertitel": "1.5 T-GDi Benziner, Automatik",
+   "preis": 29900,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "ADE",
+    "EBL",
+    "LAK",
+    "BAS"
+   ],
+   "serie": [
+    "automatik"
+   ],
+   "highlights": [],
+   "gruppe": ""
+  }
+ ],
+ "farben": {
+  "WAA": {
+   "name": "Grand White",
+   "hex": "#F2F2F0",
+   "metallic": false
+  },
+  "ADE": {
+   "name": "Iron Metal",
+   "hex": "#6B6E72",
+   "metallic": true
+  },
+  "EBL": {
+   "name": "Latte Greige",
+   "hex": "#B9AE9C",
+   "metallic": true
+  },
+  "LAK": {
+   "name": "Space Black",
+   "hex": "#16171A",
+   "metallic": true
+  },
+  "BAS": {
+   "name": "Dandy Blue",
+   "hex": "#3E5872",
+   "metallic": true
+  }
+ },
+ "optionen": [
+  {
+   "id": "automatik",
+   "name": "6-Stufen-Automatik",
+   "preis": 2000,
+   "linien": [
+    "bliss",
+    "black"
+   ]
+  },
+  {
+   "id": "allrad",
+   "name": "Allradantrieb",
+   "preis": 2000,
+   "linien": [
+    "black",
+    "lux"
+   ],
+   "requires": [
+    "automatik"
+   ]
+  },
+  {
+   "id": "zweifarbig",
+   "name": "Zweifarbige Lackierung mit schwarzem Dach",
+   "preis": 600,
+   "linien": [
+    "black",
+    "lux"
+   ]
+  },
+  {
+   "id": "glasdach",
+   "name": "Elektrisches Glasschiebedach",
+   "preis": 700,
+   "linien": [
+    "lux"
+   ]
+  }
+ ],
+ "extras": [
+  {
+   "id": "inzahlungnahme",
+   "name": "Inzahlungnahme meines Fahrzeugs (Bewertung nach DAT)"
+  },
+  {
+   "id": "finanzierung",
+   "name": "Finanzierung oder Leasing anfragen"
+  },
+  {
+   "id": "lieferung",
+   "name": "Lieferung nach Hause (1 € pro km ab Dormagen)"
+  }
+ ],
+ "kurz": "Kleiner SUV, Benziner"
+}

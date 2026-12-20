@@ -1,0 +1,155 @@
+{
+ "id": "korando",
+ "modell": "Korando",
+ "stand": "KGM Preisliste Korando 2024/25, Stand 02/2025",
+ "ueberfuehrung": 1290,
+ "metallic_preis": 650,
+ "verbrauch": "Korando: Kraftstoffverbrauch kombiniert 8,7–7,7 l/100 km; CO₂-Emissionen kombiniert 199–176 g/km; CO₂-Klasse G.",
+ "pruefen": true,
+ "linien": [
+  {
+   "id": "core",
+   "name": "CORE",
+   "untertitel": "1.5 T-GDi Benziner",
+   "preis": 27990,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "EBL",
+    "ADE",
+    "BAS",
+    "LAK"
+   ],
+   "serie": [],
+   "highlights": [],
+   "gruppe": ""
+  },
+  {
+   "id": "bliss",
+   "name": "BLISS",
+   "untertitel": "1.5 T-GDi Benziner",
+   "preis": 31390,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "EBL",
+    "ADE",
+    "BAS",
+    "LAK"
+   ],
+   "serie": [],
+   "highlights": [],
+   "gruppe": ""
+  },
+  {
+   "id": "black",
+   "name": "BLACK EDITION",
+   "untertitel": "1.5 T-GDi Benziner, Automatik",
+   "preis": 37390,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "EBL",
+    "ADE",
+    "BAS",
+    "LAK"
+   ],
+   "serie": [
+    "automatik"
+   ],
+   "highlights": [],
+   "gruppe": ""
+  },
+  {
+   "id": "lux",
+   "name": "LUX",
+   "untertitel": "1.5 T-GDi Benziner, Automatik, Allrad",
+   "preis": 39890,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "EBL",
+    "ADE",
+    "BAS",
+    "LAK"
+   ],
+   "serie": [
+    "automatik",
+    "allrad"
+   ],
+   "highlights": [],
+   "gruppe": ""
+  }
+ ],
+ "farben": {
+  "WAA": {
+   "name": "Grand White",
+   "hex": "#F2F2F0",
+   "metallic": false
+  },
+  "EBL": {
+   "name": "Latte Greige",
+   "hex": "#B9AE9C",
+   "metallic": true
+  },
+  "ADE": {
+   "name": "Iron Metal",
+   "hex": "#6B6E72",
+   "metallic": true
+  },
+  "BAS": {
+   "name": "Dandy Blue",
+   "hex": "#3E5872",
+   "metallic": true
+  },
+  "LAK": {
+   "name": "Space Black",
+   "hex": "#16171A",
+   "metallic": true
+  }
+ },
+ "optionen": [
+  {
+   "id": "automatik",
+   "name": "6-Stufen-Automatik inkl. adaptiver Geschwindigkeitsregelung",
+   "preis": 2200,
+   "linien": [
+    "bliss"
+   ]
+  },
+  {
+   "id": "allrad",
+   "name": "Allradantrieb (nur mit Automatik)",
+   "preis": 2000,
+   "linien": [
+    "black"
+   ],
+   "requires": [
+    "automatik"
+   ]
+  },
+  {
+   "id": "glasdach",
+   "name": "Elektrisches Glasschiebedach",
+   "preis": 700,
+   "linien": [
+    "lux"
+   ]
+  }
+ ],
+ "extras": [
+  {
+   "id": "inzahlungnahme",
+   "name": "Inzahlungnahme meines Fahrzeugs (Bewertung nach DAT)"
+  },
+  {
+   "id": "finanzierung",
+   "name": "Finanzierung oder Leasing anfragen"
+  },
+  {
+   "id": "lieferung",
+   "name": "Lieferung nach Hause (1 € pro km ab Dormagen)"
+  }
+ ],
+ "kurz": "Kompakt-SUV, Benziner"
+}

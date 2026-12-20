@@ -92,7 +92,7 @@ for m in modelle:
     modell_html += f'''
 <section class="model" id="{esc(m["id"])}" style="background-image:url('{esc(m["bild"])}');background-position:{esc(m["pos"])}">
   <div><h2>{esc(m["name"])}</h2><p>{esc(m["sub"])}</p></div>
-  <div><div class="row"><a class="btn p" href="#probefahrt" data-m="{esc(m["name"])}">Probefahrt buchen</a><a class="btn s" href="{esc(technik_datei.get(m["id"], "fahrzeuge.html"))}">Technische Daten</a><a class="btn s" href="https://www.kgm.de/konfigurator" target="_blank" rel="noopener">Konfigurieren</a></div>
+  <div><div class="row"><a class="btn p" href="#probefahrt" data-m="{esc(m["name"])}">Probefahrt buchen</a><a class="btn s" href="{esc(technik_datei.get(m["id"], "fahrzeuge.html"))}">Technische Daten</a><a class="btn s" href="konfigurator-{esc(m["id"])}.html">Konfigurieren</a></div>
   <p class="env">{esc(m.get("verbrauch") or "Verbrauchsangaben folgen.")}</p></div>
 </section>'''
 
@@ -103,11 +103,6 @@ for p in sorted((ROOT / "pages").glob("*.html")):
     meta = json.loads(m.group(1)) if m else {}
     body = raw[m.end():] if m else raw
     body = body.replace("{{modelle}}", modell_html).replace("{{formular}}", formular)
-    for km in re.findall(r"\{\{konfig:([\w-]+)\}\}", body):
-        kd = json.loads((ROOT / "content" / "konfigurator" / f"{km}.json").read_text("utf-8"))
-        if not kd.get("ueberfuehrung") and any(not l.get("inkl_ueberfuehrung") for l in kd["linien"]):
-            fehler.append(f'Konfigurator {km}: Überführungspauschale fehlt – Endpreis nach PAngV nicht darstellbar')
-        body = body.replace("{{konfig:" + km + "}}", json.dumps(kd, ensure_ascii=False))
     gebaut.append(seite(p.name, meta.get("titel", site["firma"]), meta.get("beschreibung", ""), body))
 
 # Angebots-Landingpages
@@ -149,7 +144,7 @@ for t in technik:
     knopf2 = f'<a class="btn s" href="{esc(angebot["datei"])}">Aktuelles Angebot</a>' if angebot else '<a class="btn s" href="fahrzeuge.html">Fahrzeuge im Bestand</a>'
     inhalt = f'''<section class="band"><div class="in mhero">
   <div><p class="sub">KGM</p><h1>{esc(t["name"])}</h1><p class="lead">{esc(t["intro"])}</p>
-  <p class="sub">Ausstattungslinien</p><ul class="lines">{"".join(f'<li><a href="https://www.kgm.de/konfigurator" target="_blank" rel="noopener">{esc(x)}</a></li>' for x in t["linien"])}</ul>
+  <p class="sub">Ausstattungslinien</p><ul class="lines">{"".join(f'<li><a href="{esc(t.get("konfigurator") or "https://www.kgm.de/konfigurator")}">{esc(x)}</a></li>' for x in t["linien"])}</ul>
   <div class="row" style="margin-top:28px"><a class="btn g" href="#probefahrt" data-m="{esc(t["name"])}">Probefahrt buchen</a>{konf_knopf}{knopf2}</div>
   <p class="env">{konf_text}</p></div>
   <div><img src="{esc(t["bild"])}" alt="KGM {esc(t["name"])}"></div>
@@ -164,6 +159,29 @@ for t in technik:
 {formular}'''
     gebaut.append(seite(t["datei"], f'KGM {t["name"]}: Technische Daten, Anhängelast, Reichweite | Autohaus Bekirovski Dormagen',
         f'KGM {t["name"]} beim KGM-Vertragshändler in Dormagen: technische Daten, Maße, Anhängelast, Garantie und Verbrauch. Probefahrt vereinbaren.', inhalt, t["bild"]))
+
+# Konfiguratoren je Modell
+konfigs = []
+for kp in sorted((ROOT / "content" / "konfigurator").glob("*.json")):
+    kd = json.loads(kp.read_text("utf-8"))
+    if not kd.get("ueberfuehrung"):
+        fehler.append(f'Konfigurator {kd["id"]}: Überführungspauschale fehlt')
+    if kd.get("pruefen"):
+        fehler.append(f'Konfigurator {kd["id"]}: Optionszuordnung vor Livegang mit Original-Preisliste prüfen')
+    datei = f'konfigurator-{kd["id"]}.html'
+    inhalt = T("konfigurator.html").replace("{{modell}}", esc(kd["modell"])).replace("{{daten}}", json.dumps(kd, ensure_ascii=False))
+    ab = min((l["preis"] if l.get("inkl_ueberfuehrung") else l["preis"] + kd["ueberfuehrung"]) for l in kd["linien"])
+    konfigs.append((kd, datei, ab))
+    gebaut.append(seite(datei, f'KGM {kd["modell"]} konfigurieren | Autohaus Bekirovski Dormagen',
+        f'KGM {kd["modell"]} online konfigurieren: Linie, Farbe und Ausstattung wählen, Endpreis inkl. Überführung sehen und Angebot beim KGM-Vertragshändler in Dormagen anfordern.', inhalt))
+reihen = ["torres-evx", "torres", "actyon", "musso-ev", "musso", "rexton", "korando", "tivoli"]
+konfigs.sort(key=lambda k: reihen.index(k[0]["id"]) if k[0]["id"] in reihen else 99)
+karten = "".join(f'''<a class="mcard" href="{d}"><b>{esc(k["modell"])}</b><small>{esc(k.get("kurz", ""))}</small><span>ab {format(ab, ",").replace(",", ".")} € inkl. Überführung</span><i>Jetzt konfigurieren</i></a>''' for k, d, ab in konfigs)
+inhalt = f'''<section class="band"><div class="in"><p class="sub">KGM Konfigurator</p><h1 style="font-size:clamp(34px,5vw,56px);margin:0 0 12px">Ihren KGM konfigurieren</h1>
+<p class="lead">Modell wählen, Ausstattung zusammenstellen, Endpreis inklusive Überführung sehen und Angebot direkt bei uns anfordern.</p>
+<div class="mcards">{karten}</div>
+<p class="env">Preise: unverbindliche Preisempfehlung der KGM Europe GmbH zzgl. unserer Überführung inkl. Zulassung. Torres EVX Nomad: unser Angebotspreis.</p></div></section>'''
+gebaut.append(seite("konfigurator.html", "KGM Konfigurator – alle Modelle | Autohaus Bekirovski Dormagen", "Alle KGM-Modelle online konfigurieren: Torres EVX, Torres, Actyon, Musso EV, Musso, Rexton, Korando und Tivoli – mit Endpreis inkl. Überführung.", inhalt))
 
 # Fragen und Antworten (FAQ) – auch für Google und KI-Suche
 fdat = json.loads((ROOT / "content" / "fragen.json").read_text("utf-8"))

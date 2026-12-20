@@ -1,0 +1,144 @@
+{
+ "id": "musso-ev",
+ "modell": "Musso EV",
+ "stand": "KGM Preisliste Musso EV 10/2026",
+ "ueberfuehrung": 1490,
+ "metallic_preis": 700,
+ "verbrauch": "Musso EV: Stromverbrauch kombiniert 26,0–23,0 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A.",
+ "linien": [
+  {
+   "id": "core",
+   "name": "CORE",
+   "untertitel": "Elektro, 207 PS",
+   "preis": 41990,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "LAK",
+    "BBE",
+    "ACM",
+    "GAM"
+   ],
+   "serie": [],
+   "highlights": [],
+   "gruppe": ""
+  },
+  {
+   "id": "lux",
+   "name": "LUX",
+   "untertitel": "Elektro, 207 PS",
+   "preis": 48990,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "LAK",
+    "BBE",
+    "ACM",
+    "GAM"
+   ],
+   "serie": [
+    "waermepumpe"
+   ],
+   "highlights": [],
+   "gruppe": ""
+  },
+  {
+   "id": "black",
+   "name": "BLACK",
+   "untertitel": "Elektro, Allrad, 238 PS",
+   "preis": 54090,
+   "inkl_ueberfuehrung": false,
+   "farben": [
+    "WAA",
+    "LAK",
+    "BBE",
+    "ACM",
+    "GAM"
+   ],
+   "serie": [
+    "allrad",
+    "metallic",
+    "waermepumpe"
+   ],
+   "highlights": [],
+   "gruppe": ""
+  }
+ ],
+ "farben": {
+  "WAA": {
+   "name": "Grand White",
+   "hex": "#F2F2F0",
+   "metallic": false
+  },
+  "LAK": {
+   "name": "Space Black",
+   "hex": "#16171A",
+   "metallic": true
+  },
+  "BBE": {
+   "name": "Ultra Marine",
+   "hex": "#1F3B63",
+   "metallic": true
+  },
+  "ACM": {
+   "name": "Marble Grey",
+   "hex": "#8A8D90",
+   "metallic": true
+  },
+  "GAM": {
+   "name": "Amazonia Green",
+   "hex": "#2F4A3A",
+   "metallic": true
+  }
+ },
+ "optionen": [
+  {
+   "id": "allrad",
+   "name": "Allradantrieb 4x4 mit zwei E-Motoren (238 PS)",
+   "preis": 4000,
+   "linien": [
+    "core",
+    "lux"
+   ]
+  },
+  {
+   "id": "waermepumpe",
+   "name": "Wärmepumpe",
+   "preis": 1300,
+   "linien": [
+    "core"
+   ]
+  },
+  {
+   "id": "sitze",
+   "name": "Kunstledersitze, elektrisch, mit Sitzbelüftung und Sitzheizung vorn/hinten",
+   "preis": 1400,
+   "linien": [
+    "core"
+   ]
+  },
+  {
+   "id": "alpine",
+   "name": "Alpine Lautsprechersystem",
+   "preis": 400,
+   "linien": [
+    "black"
+   ]
+  }
+ ],
+ "extras": [
+  {
+   "id": "inzahlungnahme",
+   "name": "Inzahlungnahme meines Fahrzeugs (Bewertung nach DAT)"
+  },
+  {
+   "id": "finanzierung",
+   "name": "Finanzierung oder Leasing anfragen"
+  },
+  {
+   "id": "lieferung",
+   "name": "Lieferung nach Hause (1 € pro km ab Dormagen)"
+  }
+ ],
+ "kurz": "Elektro-Pick-up, bis 2,3 t Anhängelast"
+}
