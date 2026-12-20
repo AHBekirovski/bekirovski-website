@@ -507,3 +507,13 @@ nav.top{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .ck p{font-size:14.5px;color:#3b3858;margin:0 0 12px}
 .ck .env{padding:0 22px 18px;margin:6px 0 0;color:#5e5b7a}
 @media(max-width:800px){.ck-in{grid-template-columns:1fr}}
+/* Finanzierung digital */
+.dg{margin-top:24px;background:#2F2C4D;color:#fff;border-radius:16px;padding:26px 28px}
+.dg h3{font-size:24px;margin:0 0 6px;color:#fff}.dg-lead{margin:0 0 20px;color:rgba(255,255,255,.82);font-size:15.5px;max-width:52em}
+.dg-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:d}
+.dg-steps li{counter-increment:d;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px}
+.dg-steps li::before{content:counter(d);display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#C1A46E;color:#2F2C4D;font-weight:700;font-size:14px;margin-bottom:10px}
+.dg-steps b{display:block;font-size:16px;margin-bottom:4px}.dg-steps span{display:block;font-size:14px;line-height:1.5;color:rgba(255,255,255,.8)}
+.dg .env{color:rgba(255,255,255,.75);margin-top:16px}
+@media(max-width:1000px){.dg-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.dg{padding:22px 18px}.dg-steps{grid-template-columns:1fr}.dg h3{font-size:20px}}
