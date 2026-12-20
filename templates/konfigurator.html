@@ -7,6 +7,7 @@
       <div>
         <h2><span>1</span> Antrieb und Ausstattungslinie</h2><div id="k-linien" class="kopts"></div>
         <div id="k-high"></div>
+        <p class="env" id="k-info"></p>
         <h2><span>2</span> Farbe</h2><div id="k-farben" class="kcol"></div><p id="k-farbname" class="env"></p>
         <h2><span>3</span> Optionen</h2><div id="k-optionen" class="kchk"></div>
         <h2><span>+</span> Unser Service</h2><div id="k-extras" class="kchk"></div>
@@ -49,6 +50,7 @@ function render(){
   D.linien.forEach(function(x){ if(x.gruppe&&x.gruppe!==grp){grp=x.gruppe; html+='<p class="kgrp">'+x.gruppe+'</p>'}
     html+='<button type="button" class="kopt'+(x.id===S.linie?' on':'')+'" data-l="'+x.id+'"><b>'+x.name+'</b><small>'+x.untertitel+'</small><span>'+(x.inkl_ueberfuehrung&&x.id==='nomad'?'':'ab ')+eur(endpreis(x))+'<i>inkl. Überführung</i></span></button>'});
   $('k-linien').innerHTML=html;
+  $('k-info').textContent=l.info||'';
   $('k-high').innerHTML=l.highlights&&l.highlights.length?'<p class="sub">Serienausstattung '+l.name+' (Auszug)</p><ul class="lines">'+l.highlights.map(function(h){return '<li>'+h+'</li>'}).join('')+'</ul>':'<p class="env">Die Serienausstattung der Linie '+l.name+' finden Sie in der <a href="https://www.kgm.de/broschueren" target="_blank" rel="noopener">KGM-Broschüre</a>.</p>';
   var tf=S.opt.zweifarbig?(O('zweifarbig').farben_nicht||[]):[];
   $('k-farben').innerHTML=l.farben.filter(function(c){return tf.indexOf(c)<0}).map(function(c){var f=D.farben[c];return '<button type="button" class="ksw'+(c===S.farbe?' on':'')+'" data-f="'+c+'" title="'+f.name+'" style="background:'+f.hex+'"></button>'}).join('');
