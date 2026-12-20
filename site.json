@@ -14,6 +14,7 @@
   "nav": [
     ["Angebote", "fahrzeuge.html"],
     ["Modelle", "index.html#modelle"],
+    ["Konfigurator", "konfigurator-torres-evx.html"],
     ["Gebrauchtwagen", "index.html#gepruft"],
     ["Finanzierung", "index.html#finanzierung"],
     ["Service", "garantie-service.html"],

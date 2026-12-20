@@ -41,7 +41,7 @@ nav.top .bk-menu summary{list-style:none;cursor:pointer;font-size:14px;font-weig
 nav.top .bk-menu summary::-webkit-details-marker{display:none}
 nav.top .bk-menu ul{display:flex;flex-direction:column;gap:0;position:absolute;right:0;top:calc(100% + 8px);background:var(--ast2);border-radius:8px;padding:8px 0;min-width:200px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
 nav.top .bk-menu ul a{display:block;padding:12px 18px}
-@media(max-width:1180px){nav.top > ul{display:none}nav.top .bk-menu{display:block}}
+@media(max-width:1340px){nav.top > ul{display:none}nav.top .bk-menu{display:block}}
 
 /* Bänder */
 .band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
