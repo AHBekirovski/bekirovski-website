@@ -624,3 +624,18 @@ footer .mik{display:inline-flex;align-items:center;gap:6px}footer .mik img{borde
 .sb-det h2.sb-h{font-size:15px;line-height:1.3;margin:0 0 8px}
 .sb-det h2.sb-h2{font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:40px 0 14px}
 @media(max-width:800px){.sb-grp ul{columns:2;column-gap:14px;font-size:13.5px}.sb-grp li{break-inside:avoid}.sb-info .row .btn{flex:1 1 100%}}
+/* Service-Anfrage */
+.sv-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.sv-chips label{display:flex;align-items:center;gap:6px;border:1.5px solid #d9d6e6;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;background:#fff}
+.sv-chips label:has(input:checked){border-color:#2F2C4D;background:#2F2C4D;color:#fff}
+.sv-chips input{accent-color:#c4a46f}
+.sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 16px;margin-bottom:16px}
+.sv-grid .full{grid-column:1/-1}
+@media(max-width:800px){.sv-grid{grid-template-columns:1fr 1fr}}
+.sv{max-width:900px}
+.sv-q{font-weight:600;margin:8px 0 4px}
+.sv-grid label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:#5e5b7a}
+.sv-grid input,.sv-grid select,.sv-grid textarea{border:1px solid #d9d6e6;border-radius:8px;padding:11px 12px;font:inherit;font-size:15px;color:#2F2C4D;background:#fff;width:100%;box-sizing:border-box}
+.sv-chips input{width:16px;height:16px;margin:0}
+.sv .row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px}
+.sv-chips label{min-height:0;line-height:1.2;padding:9px 14px;margin:0}

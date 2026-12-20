@@ -35,8 +35,45 @@
     <p class="env">Bitte vor Inanspruchnahme die KGM Assistance oder uns kontaktieren. Hinweise finden Sie auch im Serviceheft.</p>
 
     <h2 style="margin-top:44px">Wartung, Inspektion und Reparatur</h2>
-    <p>Wir sind Ihr Ansprechpartner für Inspektion nach Herstellervorgaben, Reparatur und Garantiearbeiten an Ihrem KGM und Ihrem SsangYong. Verwendet werden KGM-Originalteile, das zentrale KGM-Teilelager in Breda liefert in der Regel über Nacht. Bis unsere eigene Werkstatt in Dormagen fertig gebaut ist, arbeiten wir mit ausgewählten Partnerbetrieben zusammen. Den Termin vereinbaren Sie direkt bei uns.</p>
-    <div class="row" style="margin-top:20px"><a class="btn g" href="#probefahrt" data-m="Service-Termin">Service-Termin anfragen</a><a class="btn s" href="tel:+492133930930">02133-930930</a></div>
+    <p>Wir sind Ihr Ansprechpartner für Inspektion nach Herstellervorgaben, Reparatur und Garantiearbeiten an Ihrem KGM und Ihrem SsangYong. Verwendet werden KGM-Originalteile, das zentrale KGM-Teilelager in Breda liefert in der Regel über Nacht. Alles aus einer Hand: Sie vereinbaren den Termin bei uns, wir organisieren Durchführung und Abrechnung und bleiben Ihr Ansprechpartner von der Annahme bis zur Rückgabe.</p>
+    <div class="row" style="margin-top:20px"><a class="btn g" href="#service-termin">Service-Termin anfragen</a><a class="btn s" href="tel:+492133930930">02133-930930</a></div>
   </div>
 </section>
-{{formular}}
+
+<section class="band light" id="service-termin">
+  <div class="in">
+    <h2>Service-Termin anfragen</h2>
+    <p class="lead">Ein Ansprechpartner für alles rund um Ihren KGM oder SsangYong. Wir melden uns mit einem Terminvorschlag und einem Kostenrahmen.</p>
+    <form class="sv" id="sv">
+      <p class="sv-q">Was dürfen wir für Sie tun?</p>
+      <div class="sv-chips">
+        <label><input type="checkbox" name="Leistung" value="Inspektion / Wartung"> Inspektion / Wartung</label>
+        <label><input type="checkbox" name="Leistung" value="Reparatur"> Reparatur</label>
+        <label><input type="checkbox" name="Leistung" value="Garantie / Kulanz"> Garantie / Kulanz</label>
+        <label><input type="checkbox" name="Leistung" value="HU / AU"> HU / AU</label>
+        <label><input type="checkbox" name="Leistung" value="Räderwechsel / Reifen"> Räderwechsel / Reifen</label>
+        <label><input type="checkbox" name="Leistung" value="Zubehör / Teile"> Zubehör / Teile</label>
+        <label><input type="checkbox" name="Leistung" value="Rückruf / Software-Update"> Rückruf / Software-Update</label>
+        <label><input type="checkbox" name="Leistung" value="Sonstiges"> Sonstiges</label>
+      </div>
+      <div class="sv-grid">
+        <label>Marke<select name="Marke"><option>KGM</option><option>SsangYong</option><option>Andere Marke</option></select></label>
+        <label>Modell<input name="Modell" placeholder="z. B. Torres, Rexton"></label>
+        <label>Kennzeichen<input name="Kennzeichen" placeholder="z. B. NE-AB 123"></label>
+        <label>Kilometerstand<input name="Kilometerstand" inputmode="numeric" placeholder="z. B. 45.000"></label>
+        <label>Erstzulassung<input name="Erstzulassung" placeholder="MM/JJJJ"></label>
+        <label>Wunschtermin<input name="Wunschtermin" type="date"></label>
+        <label class="full">Beschreibung<textarea name="Beschreibung" rows="3" placeholder="Was ist zu tun oder was ist Ihnen aufgefallen?"></textarea></label>
+        <label>Vorname und Name<input name="Name" autocomplete="name" required></label>
+        <label>Telefon<input name="Telefon" type="tel" autocomplete="tel" required></label>
+        <label class="full">E-Mail<input name="E-Mail" type="email" autocomplete="email"></label>
+      </div>
+      <div class="row"><button class="btn g" type="submit">Service-Anfrage senden</button><a class="btn s" href="tel:+492133930930">02133-930930</a></div>
+      <p class="env">Unverbindlich. Ihre Anfrage öffnet Ihr E-Mail-Programm mit allen Angaben. Der Termin gilt, sobald wir ihn bestätigt haben. Hinweise zum Datenschutz finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+    </form>
+  </div>
+</section>
+<script>document.getElementById('sv').addEventListener('submit',function(e){e.preventDefault();var f=e.target,z=[],l=[].slice.call(f.querySelectorAll('[name=Leistung]:checked')).map(function(x){return x.value});
+z.push('Leistung: '+(l.join(', ')||'-'));[].slice.call(f.elements).forEach(function(x){if(x.name&&x.name!=='Leistung'&&x.value)z.push(x.name+': '+x.value)});
+location.href='mailto:bekirovski@bekirovski.de?subject='+encodeURIComponent('Service-Anfrage'+(f.Kennzeichen.value?' '+f.Kennzeichen.value:''))+'&body='+encodeURIComponent(z.join('\n'));});</script>
+
