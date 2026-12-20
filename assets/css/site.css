@@ -36,12 +36,12 @@ nav.top ul a{text-decoration:none;padding:10px 0}
 nav.top ul a:hover{color:var(--gold)}
 nav.top .cta{min-width:0;min-height:38px;font-size:14px;padding:0 16px}
 nav.top ul a{white-space:nowrap}
-nav.top .menu{display:none;position:relative}
-nav.top .menu summary{list-style:none;cursor:pointer;font-size:14px;font-weight:600;padding:10px 12px;border:1px solid rgba(255,255,255,.3);border-radius:6px}
-nav.top .menu summary::-webkit-details-marker{display:none}
-nav.top .menu ul{display:flex;flex-direction:column;gap:0;position:absolute;right:0;top:calc(100% + 8px);background:var(--ast2);border-radius:8px;padding:8px 0;min-width:200px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
-nav.top .menu ul a{display:block;padding:12px 18px}
-@media(max-width:1180px){nav.top > ul{display:none}nav.top .menu{display:block}}
+nav.top .bk-menu{display:none;position:relative}
+nav.top .bk-menu summary{list-style:none;cursor:pointer;font-size:14px;font-weight:600;padding:10px 12px;border:1px solid rgba(255,255,255,.3);border-radius:6px}
+nav.top .bk-menu summary::-webkit-details-marker{display:none}
+nav.top .bk-menu ul{display:flex;flex-direction:column;gap:0;position:absolute;right:0;top:calc(100% + 8px);background:var(--ast2);border-radius:8px;padding:8px 0;min-width:200px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+nav.top .bk-menu ul a{display:block;padding:12px 18px}
+@media(max-width:1180px){nav.top > ul{display:none}nav.top .bk-menu{display:block}}
 
 /* Bänder */
 .band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
@@ -171,7 +171,7 @@ nav.top .korea img{height:20px;width:auto;border-radius:2px}
 .mhero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .mhero img{width:100%;height:auto;border-radius:8px}
 @media(max-width:800px){.mhero{grid-template-columns:1fr}}
-@media(max-width:420px){nav.top .menu summary{padding:8px 8px;font-size:13px}nav.top .cta{padding:0 8px;font-size:12px}nav.top{gap:6px}}
+@media(max-width:420px){nav.top .bk-menu summary{padding:8px 8px;font-size:13px}nav.top .cta{padding:0 8px;font-size:12px}nav.top{gap:6px}}
 .light .spec th{color:var(--mut2)}
 .light .spec th,.light .spec td{border-top-color:rgba(0,0,0,.1)}
 .mhero h1{font-size:clamp(40px,6vw,72px);margin:0 0 12px}
