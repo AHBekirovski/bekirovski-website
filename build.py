@@ -73,7 +73,7 @@ FINDER_NOMAD = [
 ]
 def _nkarte(c):
     uf = c.get("uf")
-    lis = "".join(f'<li><a href="{z}"><span>{esc(n)}{SOFI if t else ""}</span><b>{('UPE ' + _eur(p-c.get("ufl",{}).get(n,uf)) + '<small> + ' + _eur(c.get("ufl",{}).get(n,uf)) + ' ÜF</small>') if uf else ('ab ' + _eur(p) + '<small> inkl. ÜF</small>')}</b></a></li>' for n, p, z, t in c["linien"])
+    lis = "".join(f'<li><a href="{z}"><span>{esc(n)}{SOFI if t else ""}</span><b>{('<small class="u">UPE</small> ab ' + _eur(p-c.get("ufl",{}).get(n,uf)) + '<small class="z">zzgl. ' + _eur(c.get("ufl",{}).get(n,uf)) + ' Überführung</small>') if uf else ('ab ' + _eur(p) + '<small class="z">inkl. Überführung</small>')}</b></a></li>' for n, p, z, t in c["linien"])
     rate = f'<em>Tivoli Nomad oder {c["rate"]}<small> mtl.*</small></em>' if c.get("rate") else ""
     ab = min(p for _, p, _, _ in c["linien"])
     return (f'<div class="fcard nk" data-k="{c["kat"]}"><a class="fp" href="{c["ziel"]}"><img src="assets/img/{c["bild"]}" alt="KGM {esc(c["name"])}" loading="lazy"><span class="fbadge">Sondermodell</span></a>'
@@ -171,7 +171,7 @@ for m in modelle:
     modell_html += f'''
 <section class="model" id="{esc(m["id"])}" style="background-image:url('{esc(m["bild"])}');background-position:{esc(m["pos"])}">
   <div><h2>{esc(m["name"])}</h2><p>{esc(m["sub"])}</p></div>
-  <div><div class="row"><a class="btn p" href="#probefahrt" data-m="{esc(m["name"])}">Termin vereinbaren</a>{f'<a class="btn s" href="{esc(technik_datei[m["id"]])}">Technische Daten</a>' if m["id"] in technik_datei else ""}<a class="btn s" href="konfigurator-{esc(m["id"])}.html">Konfigurieren</a></div>
+  <div><div class="row"><a class="btn p" href="#probefahrt" data-m="{esc(m["name"])}">Termin vereinbaren</a>{f'<a class="btn s" href="{esc(technik_datei[m["id"]])}#daten">Technische Daten</a>' if m["id"] in technik_datei else ""}<a class="btn s" href="konfigurator-{esc(m["id"])}.html">Konfigurieren</a></div>
   <p class="env">{esc(m.get("verbrauch") or "Verbrauchsangaben folgen.")}</p></div>
 </section>'''
 
@@ -212,7 +212,7 @@ for a in angebote:
         "text_block": f'<section class="band light"><div class="in text">{a["text"]}</div></section>' if a.get("text") else "",
         "formular": formular,
         "konf_link": next((f'<p><a class="btn g" href="{esc(t["konfigurator"])}?linie=nomad">Nomad konfigurieren</a></p>' for t in technik if a["modell"].startswith(t["name"]) and t.get("konfigurator")), ""),
-        "technik_link": next((f'<p style="margin-top:14px"><a href="{esc(t["datei"])}">Technische Daten {esc(t["name"])}</a></p>' for t in technik if a["modell"].startswith(t["name"])), ""),
+        "technik_link": next((f'<p style="margin-top:14px"><a href="{esc(t["datei"])}#daten">Technische Daten {esc(t["name"])}</a></p>' for t in technik if a["modell"].startswith(t["name"])), ""),
     })
     gebaut.append(seite(a["datei"], a["titel"], a["beschreibung"], inhalt, a.get("bild") or "assets/img/torres.jpg"))
 
@@ -242,7 +242,7 @@ for t in technik:
   <p class="env">{konf_text}</p></div>
   <div><img src="{esc(t["bild"])}" alt="KGM {esc(t["name"])}"></div>
 </div></section>
-<section class="band light"><div class="in">
+<section class="band light" id="daten"><div class="in">
   <h2>Technische Daten</h2>
   <div class="spec">{tabellen}</div>
   <h2 style="margin-top:40px">Garantie</h2><p>{esc(t["garantie"])}</p>
