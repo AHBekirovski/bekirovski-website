@@ -1,0 +1,71 @@
+<!--{"titel":"Torres EVX konfigurieren | Autohaus Bekirovski Dormagen","beschreibung":"KGM Torres EVX und Sondermodell Nomad online konfigurieren: Linie, Farbe und Ausstattung wählen, Angebot anfordern oder unverbindlich reservieren beim KGM-Vertragshändler in Dormagen."}-->
+<section class="band kfg">
+  <div class="in">
+    <p class="sub">KGM Konfigurator</p>
+    <h1>Torres EVX konfigurieren</h1>
+    <p class="lead">In drei Schritten zu Ihrem Torres EVX. Am Ende fordern Sie Ihr persönliches Angebot an oder reservieren unverbindlich.</p>
+    <div class="kgrid">
+      <div>
+        <h2><span>1</span> Ausstattungslinie</h2><div id="k-linien" class="kopts"></div>
+        <div id="k-high"></div>
+        <h2><span>2</span> Farbe</h2><div id="k-farben" class="kcol"></div><p id="k-farbname" class="env"></p>
+        <h2><span>3</span> Optionen</h2><div id="k-optionen" class="kchk"></div>
+        <h2><span>+</span> Unser Service</h2><div id="k-extras" class="kchk"></div>
+      </div>
+      <aside class="ksum box">
+        <h3>Ihre Konfiguration</h3>
+        <ul id="k-liste"></ul>
+        <p class="kpreis"><b id="k-preis"></b><span id="k-preishinweis"></span></p>
+        <p class="env" id="k-verbrauch"></p>
+        <form id="k-form" class="f">
+          <label>Name<input id="k-name" required></label>
+          <label>Telefon<input id="k-tel" type="tel" required></label>
+          <label>E-Mail<input id="k-mail" type="email"></label>
+          <label>Nachricht<textarea id="k-msg" rows="3"></textarea></label>
+          <div class="row"><button class="btn g" type="submit" data-art="Angebot anfordern">Angebot anfordern</button><button class="btn s" type="submit" data-art="Unverbindlich reservieren">Unverbindlich reservieren</button></div>
+          <p class="env">Unverbindlich und kostenlos. Ihre Anfrage öffnet Ihr E-Mail-Programm mit der fertigen Konfiguration. Wir melden uns persönlich mit Ihrem Angebot. Eine Reservierung bestätigen wir Ihnen schriftlich.</p>
+        </form>
+      </aside>
+    </div>
+    <p class="env" id="k-stand"></p>
+  </div>
+</section>
+<script>
+(function(){
+var D={{konfig:torres-evx}}, S={linie:'nomad',farbe:null,opt:{},ext:{}};
+var $=function(i){return document.getElementById(i)}, eur=function(n){return n.toLocaleString('de-DE')+' €'};
+function L(){return D.linien.find(function(l){return l.id===S.linie})}
+function avail(o){return o.linien.indexOf(S.linie)>=0}
+function render(){
+  var l=L(); if(l.farben.indexOf(S.farbe)<0) S.farbe=l.farben[0];
+  $('k-linien').innerHTML=D.linien.map(function(x){return '<button type="button" class="kopt'+(x.id===S.linie?' on':'')+'" data-l="'+x.id+'"><b>'+x.name+'</b><small>'+x.untertitel+'</small><span>'+(x.inkl_ueberfuehrung?eur(x.preis)+'<i>inkl. Überführung</i>':'UPE '+eur(x.preis)+'<i>zzgl. Überführung</i>')+'</span></button>'}).join('');
+  $('k-high').innerHTML=l.highlights.length?'<p class="sub">Serienausstattung '+l.name+' (Auszug)</p><ul class="lines">'+l.highlights.map(function(h){return '<li>'+h+'</li>'}).join('')+'</ul>':'<p class="env">Die Serienausstattung der Linie '+l.name+' finden Sie in der <a href="https://www.kgm.de/broschueren" target="_blank" rel="noopener">KGM-Broschüre</a>.</p>';
+  $('k-farben').innerHTML=l.farben.map(function(c){var f=D.farben[c];return '<button type="button" class="ksw'+(c===S.farbe?' on':'')+'" data-f="'+c+'" title="'+f.name+'" style="background:'+f.hex+'"></button>'}).join('');
+  var f=D.farben[S.farbe]; var metSerie=l.serie.indexOf('metallic')>=0;
+  $('k-farbname').textContent=f.name+(f.metallic?(metSerie?' – Metallic, serienmäßig':' – Metallic, 700 €'):' – Uni')+' · Farbdarstellung nicht verbindlich';
+  var opts=D.optionen.filter(function(o){return !o.auto&&avail(o)});
+  var serieOpts=D.optionen.filter(function(o){return !o.auto&&l.serie.indexOf(o.id)>=0});
+  $('k-optionen').innerHTML=opts.map(function(o){return '<label><input type="checkbox" data-o="'+o.id+'"'+(S.opt[o.id]?' checked':'')+'> '+o.name+'<b>'+eur(o.preis)+'</b></label>'}).join('')+serieOpts.map(function(o){return '<label class="serie"><input type="checkbox" checked disabled> '+o.name+'<b>Serie</b></label>'}).join('')||'<p class="env">Keine weiteren Optionen.</p>';
+  $('k-extras').innerHTML=D.extras.map(function(e){return '<label><input type="checkbox" data-e="'+e.id+'"'+(S.ext[e.id]?' checked':'')+'> '+e.name+'</label>'}).join('');
+  Object.keys(S.opt).forEach(function(k){var o=D.optionen.find(function(x){return x.id===k}); if(!o||!avail(o)) delete S.opt[k]});
+  var summe=l.preis, liste=['Torres EVX '+l.name+(l.inkl_ueberfuehrung?'':' (UPE)')+': '+eur(l.preis), 'Farbe: '+f.name];
+  if(f.metallic&&!metSerie){summe+=700; liste.push('Metallic-Lackierung: 700 €')}
+  opts.forEach(function(o){if(S.opt[o.id]){summe+=o.preis; liste.push(o.name+': '+eur(o.preis))}});
+  serieOpts.forEach(function(o){liste.push(o.name+': Serie')});
+  D.extras.forEach(function(e){if(S.ext[e.id]) liste.push(e.name)});
+  S.liste=liste; S.summe=summe;
+  $('k-liste').innerHTML=liste.map(function(x){return '<li>'+x+'</li>'}).join('');
+  $('k-preis').textContent=eur(summe);
+  $('k-preishinweis').textContent=l.inkl_ueberfuehrung?' inkl. 19 % MwSt. und Überführung':(D.ueberfuehrung?' inkl. 19 % MwSt. und Überführung ('+eur(D.ueberfuehrung)+')':' unverbindliche Preisempfehlung des Herstellers inkl. 19 % MwSt., zzgl. Überführung. Ihren Endpreis nennen wir im Angebot.');
+}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-l],[data-f]'); if(!t) return; if(t.dataset.l){S.linie=t.dataset.l}else{S.farbe=t.dataset.f} render();});
+document.addEventListener('change',function(e){var t=e.target; if(t.dataset.o){S.opt[t.dataset.o]=t.checked; render()} if(t.dataset.e){S.ext[t.dataset.e]=t.checked; render()}});
+var art='Angebot anfordern'; document.querySelectorAll('#k-form button').forEach(function(b){b.addEventListener('click',function(){art=b.dataset.art})});
+$('k-form').addEventListener('submit',function(e){e.preventDefault();
+  var body='Anfrage: '+art+'\n\nKonfiguration:\n- '+S.liste.join('\n- ')+'\nSumme: '+eur(S.summe)+'\n\nName: '+$('k-name').value+'\nTelefon: '+$('k-tel').value+'\nE-Mail: '+$('k-mail').value+'\n\n'+$('k-msg').value;
+  location.href='mailto:bekirovski@bekirovski.de?subject='+encodeURIComponent(art+': Torres EVX '+L().name)+'&body='+encodeURIComponent(body);});
+$('k-verbrauch').textContent=D.verbrauch; $('k-stand').textContent='Preise und Ausstattung: '+D.stand+'. Änderungen und Irrtümer vorbehalten. Alle Angebote freibleibend.';
+var q=new URLSearchParams(location.search).get('linie'); if(q&&D.linien.some(function(l){return l.id===q})) S.linie=q;
+render();
+})();
+</script>

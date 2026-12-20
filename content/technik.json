@@ -92,7 +92,8 @@
     ]
    ],
    "garantie": "7 Jahre oder 150.000 km Herstellergarantie, Fahrbatterie 10 Jahre oder 1 Mio. km, 6 Jahre gegen Durchrostung, 7 Jahre europaweite KGM-Mobilitätsgarantie ab Erstzulassung – jeweils das zuerst Erreichte, es gelten die Garantiebedingungen von KGM.",
-   "verbrauch": "Torres EVX: Stromverbrauch kombiniert 19,3 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 503 km (WLTP)."
+   "verbrauch": "Torres EVX: Stromverbrauch kombiniert 19,3 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 503 km (WLTP).",
+   "konfigurator": "konfigurator-torres-evx.html"
   },
   {
    "id": "torres",

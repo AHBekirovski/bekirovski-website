@@ -1,0 +1,33 @@
+{
+ "modell": "Torres EVX",
+ "stand": "KGM Preisliste Torres EVX 04/2026, Sondermodell Nomad laut kgm.de",
+ "ueberfuehrung": null,
+ "verbrauch": "Torres EVX: Stromverbrauch kombiniert 19,3 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 503 km (WLTP).",
+ "linien": [
+  {"id": "nomad", "name": "Nomad", "untertitel": "Sondermodell – unser Angebot", "preis": 34990, "inkl_ueberfuehrung": true,
+   "info": "Metallic-Lackierung, Wärmepumpe und 360°-Kamera serienmäßig.",
+   "farben": ["EBL", "ADE", "GAO", "BAS", "LAK"], "serie": ["metallic", "waermepumpe"],
+   "highlights": ["Wärmepumpe", "360°-Kamerasystem", "12,3\"-Navigation mit Apple CarPlay und Android Auto", "Kabelloses Laden", "Sitzheizung und -belüftung vorn, Sitzheizung hinten", "Lenkradheizung", "Adaptive Geschwindigkeitsregelung", "Keyless-Go", "Vehicle-to-Load (V2L)", "18\"-Leichtmetallfelgen", "Privacy Glass ab B-Säule", "2-Zonen-Klimaautomatik"]},
+  {"id": "core", "name": "CORE", "untertitel": "Einstieg", "preis": 41990, "inkl_ueberfuehrung": false, "farben": ["WAA", "LAK", "BAS", "ADE", "GAO", "EBL"], "serie": [], "highlights": []},
+  {"id": "bliss", "name": "BLISS", "untertitel": "Komfort", "preis": 44990, "inkl_ueberfuehrung": false, "farben": ["WAA", "LAK", "BAS", "ADE", "GAO", "EBL"], "serie": [], "highlights": []},
+  {"id": "lux", "name": "LUX", "untertitel": "Topausstattung", "preis": 48990, "inkl_ueberfuehrung": false, "farben": ["WAA", "LAK", "BAS", "ADE", "GAO", "EBL"], "serie": ["waermepumpe"], "highlights": []}
+ ],
+ "farben": {
+  "WAA": {"name": "Grand White", "hex": "#F2F2F0", "metallic": false},
+  "LAK": {"name": "Space Black", "hex": "#16171A", "metallic": true},
+  "BAS": {"name": "Dandy Blue", "hex": "#3E5872", "metallic": true},
+  "ADE": {"name": "Iron Metal", "hex": "#6B6E72", "metallic": true},
+  "GAO": {"name": "Forest Green", "hex": "#3F4A3C", "metallic": true},
+  "EBL": {"name": "Latte Greige", "hex": "#B9AE9C", "metallic": true}
+ },
+ "optionen": [
+  {"id": "metallic", "name": "Metallic-Lackierung", "preis": 700, "linien": ["core", "bliss", "lux"], "auto": "farbe"},
+  {"id": "waermepumpe", "name": "Wärmepumpe", "preis": 1300, "linien": ["core", "bliss"]},
+  {"id": "panorama", "name": "Elektrisches Panorama-Glasschiebedach", "preis": 1300, "linien": ["lux", "nomad"]}
+ ],
+ "extras": [
+  {"id": "inzahlungnahme", "name": "Inzahlungnahme meines Fahrzeugs (Bewertung nach DAT)", "preis": null},
+  {"id": "finanzierung", "name": "Finanzierung oder Leasing anfragen", "preis": null},
+  {"id": "lieferung", "name": "Lieferung nach Hause (1 € pro km ab Dormagen)", "preis": null}
+ ]
+}

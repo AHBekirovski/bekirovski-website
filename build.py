@@ -103,6 +103,11 @@ for p in sorted((ROOT / "pages").glob("*.html")):
     meta = json.loads(m.group(1)) if m else {}
     body = raw[m.end():] if m else raw
     body = body.replace("{{modelle}}", modell_html).replace("{{formular}}", formular)
+    for km in re.findall(r"\{\{konfig:([\w-]+)\}\}", body):
+        kd = json.loads((ROOT / "content" / "konfigurator" / f"{km}.json").read_text("utf-8"))
+        if not kd.get("ueberfuehrung") and any(not l.get("inkl_ueberfuehrung") for l in kd["linien"]):
+            fehler.append(f'Konfigurator {km}: Überführungspauschale fehlt – Endpreis nach PAngV nicht darstellbar')
+        body = body.replace("{{konfig:" + km + "}}", json.dumps(kd, ensure_ascii=False))
     gebaut.append(seite(p.name, meta.get("titel", site["firma"]), meta.get("beschreibung", ""), body))
 
 # Angebots-Landingpages
@@ -118,6 +123,7 @@ for a in angebote:
         "verbrauch": esc(a.get("verbrauch", "")),
         "text_block": f'<section class="band light"><div class="in text">{a["text"]}</div></section>' if a.get("text") else "",
         "formular": formular,
+        "konf_link": next((f'<p><a class="btn g" href="{esc(t["konfigurator"])}?linie=nomad">Nomad konfigurieren</a></p>' for t in technik if a["modell"].startswith(t["name"]) and t.get("konfigurator")), ""),
         "technik_link": next((f'<p style="margin-top:14px"><a href="{esc(t["datei"])}">Technische Daten {esc(t["name"])}</a></p>' for t in technik if a["modell"].startswith(t["name"])), ""),
     })
     gebaut.append(seite(a["datei"], a["titel"], a["beschreibung"], inhalt, a.get("bild") or "assets/img/torres.jpg"))
@@ -136,12 +142,16 @@ for t in technik:
         f'<table><caption>{esc(g)}</caption>' + "".join(f"<tr><th>{esc(a)}</th><td>{esc(b)}</td></tr>" for a, b in rows) + "</table>"
         for g, rows in t["gruppen"])
     angebot = next((a for a in angebote if a["modell"].startswith(t["name"])), None)
+    eigen = t.get("konfigurator")
+    konf_knopf = f'<a class="btn s" href="{esc(eigen)}">Jetzt konfigurieren</a>' if eigen else '<a class="btn s" href="https://www.kgm.de/konfigurator" target="_blank" rel="noopener">Jetzt konfigurieren</a>'
+    konf_text = ("In unserem Konfigurator wählen Sie Linie, Farbe und Optionen und fordern direkt bei uns Ihr Angebot an." if eigen else
+                 "Der Konfigurator von KGM zeigt Ausstattung, Farben und die unverbindliche Preisempfehlung (UPE) des Herstellers zzgl. Überführung. Wählen Sie am Ende „Autohaus Bekirovski“ als Händler – wir melden uns mit Ihrem persönlichen Angebot.")
     knopf2 = f'<a class="btn s" href="{esc(angebot["datei"])}">Aktuelles Angebot</a>' if angebot else '<a class="btn s" href="fahrzeuge.html">Fahrzeuge im Bestand</a>'
     inhalt = f'''<section class="band"><div class="in mhero">
   <div><p class="sub">KGM</p><h1>{esc(t["name"])}</h1><p class="lead">{esc(t["intro"])}</p>
   <p class="sub">Ausstattungslinien</p><ul class="lines">{"".join(f'<li><a href="https://www.kgm.de/konfigurator" target="_blank" rel="noopener">{esc(x)}</a></li>' for x in t["linien"])}</ul>
-  <div class="row" style="margin-top:28px"><a class="btn g" href="#probefahrt" data-m="{esc(t["name"])}">Probefahrt buchen</a><a class="btn s" href="https://www.kgm.de/konfigurator" target="_blank" rel="noopener">Jetzt konfigurieren</a>{knopf2}</div>
-  <p class="env">Der Konfigurator von KGM zeigt Ausstattung, Farben und die unverbindliche Preisempfehlung (UPE) des Herstellers zzgl. Überführung. Wählen Sie am Ende „Autohaus Bekirovski“ als Händler – wir melden uns mit Ihrem persönlichen Angebot.</p></div>
+  <div class="row" style="margin-top:28px"><a class="btn g" href="#probefahrt" data-m="{esc(t["name"])}">Probefahrt buchen</a>{konf_knopf}{knopf2}</div>
+  <p class="env">{konf_text}</p></div>
   <div><img src="{esc(t["bild"])}" alt="KGM {esc(t["name"])}"></div>
 </div></section>
 <section class="band light"><div class="in">

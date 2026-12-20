@@ -178,3 +178,28 @@ nav.top .korea img{height:20px;width:auto;border-radius:2px}
 nav.top .cta{white-space:nowrap;flex-shrink:0}
 @media(max-width:340px){nav.top .logo img{height:12px}nav.top .logo .w{height:15px}nav.top .logo{gap:6px}nav.top .korea{padding:3px}nav.top .korea b{display:none}}
 .lines a{text-decoration:none;color:inherit}.lines li:hover{border-color:var(--gold)}
+/* Konfigurator */
+.kfg h1{font-size:clamp(34px,5vw,56px);margin:0 0 12px}
+.kgrid{display:grid;grid-template-columns:1fr 380px;gap:40px;margin-top:28px;align-items:start}
+.kgrid h2{font-size:20px;margin:34px 0 14px;display:flex;align-items:center;gap:10px}
+.kgrid h2 span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ast);font-size:14px}
+.kopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kopt{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;font-family:inherit;cursor:pointer}
+.kopt.on{border-color:var(--gold);background:rgba(193,164,110,.12)}
+.kopt b{font-size:18px}.kopt small{color:var(--mut)}.kopt span{margin-top:8px;font-weight:600}.kopt i{display:block;font-style:normal;font-weight:400;font-size:12px;color:var(--mut)}
+.kcol{display:flex;gap:12px;flex-wrap:wrap}
+.ksw{width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer}
+.ksw.on{outline:3px solid var(--gold);outline-offset:3px}
+.kchk{display:grid;gap:10px}
+.kchk label{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid rgba(255,255,255,.15);border-radius:8px;cursor:pointer}
+.kchk label b{margin-left:auto;font-weight:600}.kchk .serie{opacity:.7}
+.ksum{position:sticky;top:96px}
+.ksum ul{padding-left:18px;margin:0 0 14px;color:var(--mut);font-size:14px}
+.kpreis b{display:block;font-size:34px;color:var(--gold)}.kpreis span{font-size:12px;color:var(--mut)}
+@media(max-width:900px){.kgrid{grid-template-columns:1fr}.ksum{position:static}}
+.ksum form.f{display:grid;grid-template-columns:1fr;gap:12px}
+.ksum form.f .row{display:grid;grid-template-columns:1fr;gap:10px}
+.ksum form.f .btn{min-width:0;width:100%}
+.ksum form.f .env{grid-column:1}
+.kchk label{justify-content:flex-start;text-align:left;font-size:15px}
+.kchk input[type=checkbox]{width:20px;height:20px;min-height:0;padding:0;margin:0;flex:0 0 auto;accent-color:var(--gold)}
