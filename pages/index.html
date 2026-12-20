@@ -43,7 +43,13 @@ t.forEach(b=>b.addEventListener('click',()=>{t.forEach(x=>x.setAttribute('aria-s
 
 
 
+<div class="mhead"><h2>Unsere Modelle</h2><span>Zum Blättern wischen ›</span><div class="mnav"><button type="button" aria-label="Zurück" data-d="-1">‹</button><button type="button" aria-label="Weiter" data-d="1">›</button></div></div>
 <div id="modelle">{{modelle}}</div>
+<script>
+{const M=document.getElementById('modelle');
+ const setW=()=>{const c=M.querySelector('.model');if(c)M.style.setProperty('--mw',c.getBoundingClientRect().width+'px')};setW();addEventListener('resize',setW);
+ document.querySelectorAll('.mhead .mnav button').forEach(b=>b.addEventListener('click',()=>{const c=M.querySelector('.model');M.scrollBy({left:(+b.dataset.d)*(c.getBoundingClientRect().width+16),behavior:'smooth'})}));}
+</script>
 
 <section class="band light gw" id="gepruft">
   <div class="in">
