@@ -416,3 +416,19 @@ nav.top > ul{margin-left:auto}
 .nk .fb small{min-height:0}
 @media(max-width:800px){.fcards.f3{grid-auto-columns:88%}.nlist li a{font-size:14px}.nlist li b{font-size:14px}.nlist li a span{min-width:0}}
 .nlist li a span{flex:1 1 auto;min-width:0}.nlist li a b{flex:0 0 auto}.nlist .sofi{white-space:normal}
+/* Startbild niedriger, damit die Modellauswahl schneller sichtbar ist */
+@media(min-width:901px){
+ .hero.split{min-height:0;height:clamp(420px,56vh,560px)}
+ .hero.split .hero-txt{padding:28px max(4vw,20px) 28px 0}
+ .hero .k .w{height:38px}.hero .k i{height:38px}.hero .k img{height:22px}
+ .hero h1{margin:18px 0 10px}
+ .hero p{margin-bottom:14px}
+ .hero .date{margin:2px 0 20px}
+ .hero small{margin-top:18px}
+}
+@media(min-width:901px){
+ .hero.split{height:auto;min-height:clamp(380px,50vh,540px);grid-template-columns:58% 42%}
+ .hero-pic{inset:0 42% 0 0}
+ .hero h1{font-size:clamp(34px,3.4vw,58px)}
+ .hero .row .btn{min-width:200px}
+}
