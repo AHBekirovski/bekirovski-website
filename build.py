@@ -328,6 +328,21 @@ heute = datetime.date.today().isoformat()
     + "</urlset>\n", "utf-8")
 (OUT / ".nojekyll").write_text("", "utf-8")
 
+# Linkprüfung: Termin-Links auf Seiten ohne Terminformular auf die Startseite umleiten, interne Links prüfen
+import re as _re
+_dateien = {p.name for p in OUT.glob("*.html")}
+for _p in OUT.glob("*.html"):
+    _h = _p.read_text("utf-8")
+    if 'id="probefahrt"' not in _h and 'href="#probefahrt"' in _h:
+        _h = _h.replace('href="#probefahrt"', 'href="index.html#probefahrt"')
+        _p.write_text(_h, "utf-8")
+    for _l in set(_re.findall(r'href="([a-z0-9\-]+\.html)(?:[#?][^"]*)?"', _h)):
+        if _l not in _dateien:
+            fehler.append(f"{_p.name}: Link auf fehlende Seite {_l}")
+    for _a in set(_re.findall(r'href="#([a-z0-9\-]+)"', _h)):
+        if f'id="{_a}"' not in _h:
+            fehler.append(f"{_p.name}: Sprungmarke #{_a} fehlt")
+
 print(f"{len(gebaut)} Seiten gebaut: " + ", ".join(gebaut))
 if fehler:
     print("\nHinweise:\n- " + "\n- ".join(fehler))

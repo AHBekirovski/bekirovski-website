@@ -129,7 +129,7 @@ def _bild(f, cls=""):
 def _preis(f):
     if not f["gesamt"]:
         return '<span class="sb-p">Preis auf Anfrage</span>'
-    z = ('<small>inkl. Überführung · Zulassung auf Wunsch zzgl. 149 € inkl. Wunschkennzeichen</small>' if f["neu"] else "")
+    z = ('<small>Sonderpreis für dieses Fahrzeug inkl. Überführung · Zulassung auf Wunsch zzgl. 149 € inkl. Wunschkennzeichen</small>' if f["neu"] else "")
     return f'<span class="sb-p">{eur(f["gesamt"])}</span>{z}'
 
 def karte(f):
@@ -151,7 +151,7 @@ def liste_html(fz, nur_gw=False):
     chips = '<button type="button" class="on" data-f="">Alle ({})</button>'.format(len(fz)) + "".join(
         f'<button type="button" data-f="{esc(m)}">{esc(m)} ({sum(1 for f in fz if f["modell"] == m)})</button>' for m in modelle)
     return (f'<div class="sb-chips" role="tablist">{chips}</div><div class="sb-grid">{"".join(karte(f) for f in fz)}</div>'
-            '<p class="fnote">Alle Preise inkl. 19 % MwSt. und inkl. Überführung. Die Zulassung übernehmen wir auf Wunsch für 149 € inkl. Wunschkennzeichen. '
+            '<p class="fnote">Bestands- und Vorlauffahrzeuge zum Sonderpreis – in der Regel günstiger als ein individuell bestelltes Fahrzeug aus dem Konfigurator. Alle Preise inkl. 19 % MwSt. und inkl. Überführung. Die Zulassung übernehmen wir auf Wunsch für 149 € inkl. Wunschkennzeichen. '
             'Irrtümer und Zwischenverkauf vorbehalten.</p>'
             '<script>(function(){var b=document.querySelectorAll(".sb-chips button"),c=document.querySelectorAll(".sb-card");'
             'b.forEach(function(x){x.addEventListener("click",function(){b.forEach(function(y){y.classList.toggle("on",y===x)});'
@@ -206,7 +206,9 @@ def schema(f, domain):
     d = {"@context": "https://schema.org", "@type": "Car", "name": f["titel"], "brand": {"@type": "Brand", "name": "KGM"},
          "itemCondition": "https://schema.org/NewCondition" if f["neu"] else "https://schema.org/UsedCondition",
          "mileageFromOdometer": {"@type": "QuantitativeValue", "value": f["km"], "unitCode": "KMT"},
-         "offers": {"@type": "Offer", "price": f["gesamt"], "priceCurrency": "EUR", "availability": "https://schema.org/InStock",
+         "offers": {"@type": "Offer", "price": f["gesamt"], "priceCurrency": "EUR",
+                    "availability": "https://schema.org/PreOrder" if f["lieferung"] and f["lieferung"] > __import__("datetime").date.today().isoformat() else "https://schema.org/InStock",
+                    **({"availabilityStarts": f["lieferung"]} if f["lieferung"] else {}),
                     "url": f'{domain}/fahrzeug-{f["id"]}.html'}}
     if f["bilder"]:
         d["image"] = [f'{domain}/{b}' for b in f["bilder"]]
