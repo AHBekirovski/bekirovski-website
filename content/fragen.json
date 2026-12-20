@@ -111,8 +111,8 @@
   {
    "gruppe": "Kauf",
    "frage": "Liefern Sie auch außerhalb der Region?",
-   "antwort": "",
-   "offen": true
+   "antwort": "Ja, wir liefern bundesweit. Zulassung und Überführung übernimmt unser Partner Kroschke, Ihr KGM kommt auf Wunsch zugelassen direkt zu Ihnen. Die Kosten nennen wir Ihnen vorab im Angebot.",
+   "offen": false
   },
   {
    "gruppe": "Autohaus",
