@@ -1,3 +1,8 @@
+/* Schrift Pretendard (SIL Open Font License), lokal eingebunden – keine Drittanbieter */
+@font-face{font-family:'Pretendard';font-weight:400;font-style:normal;font-display:swap;src:url('../fonts/Pretendard-Regular.woff2') format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:500;font-style:normal;font-display:swap;src:url('../fonts/Pretendard-Medium.woff2') format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:600;font-style:normal;font-display:swap;src:url('../fonts/Pretendard-SemiBold.woff2') format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:700;font-style:normal;font-display:swap;src:url('../fonts/Pretendard-Bold.woff2') format('woff2')}
 /* Bekirovski | KGM – gemeinsames Design für alle Seiten */
 :root{color-scheme:dark;--ast:#2F2C4D;--ast2:#24223c;--gold:#C1A46E;--ink:#fff;--mut:rgba(255,255,255,.72);--light:#f4f3f8;--mut2:#5b5873}
 *{box-sizing:border-box;min-width:0}
