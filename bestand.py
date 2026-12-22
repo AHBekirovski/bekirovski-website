@@ -133,13 +133,31 @@ def _preis(f):
     return f'<span class="sb-p">{eur(f["gesamt"])}</span>{z}'
 
 def karte(f):
-    fakten = " · ".join(x for x in [f["zustand"], f["kraftstoff"], f["getriebe"],
-                                     (f'{f["kw"]} kW ({f["psv"]} PS)' if f["kw"] else ""),
-                                     ("" if f["neu"] else f'{_de(f["km"])} km'), f["farbe"]] if x)
-    return (f'<a class="sb-card" href="fahrzeug-{esc(f["id"])}.html" data-m="{esc(f["modell"])}" data-z="{"neu" if f["neu"] else "gw"}">'
-            f'<div class="sb-img">'+('<span class=\"siegel klein\" aria-label=\"Made in Korea\"><img src=\"assets/img/flagge-korea.png\" alt=\"\"><b>MADE IN</b><b>KOREA</b></span>' if f["titel"].startswith("KGM") else '')+f'{_bild(f)}</div><div class="sb-b"><b>{esc(f["titel"])}</b>'
-            f'<span class="sb-f">{esc(fakten)}</span>{_preis(f)}'
-            f'<i class="sb-v">{esc(f["verbrauch"])}</i></div></a>')
+    """Bestandsfahrzeug im gleichen Kartenformat wie die Modellkarten der Startseite (uk)."""
+    ziel = f'fahrzeug-{esc(f["id"])}.html'
+    chips = [x for x in [f["kraftstoff"], f["getriebe"], (f'{f["psv"]} PS' if f["psv"] else ""),
+                         ("" if f["neu"] else f'{_de(f["km"])} km'), f["farbe"]] if x][:3]
+    sub = " · ".join(x for x in [f["zustand"], f["farbe"] if f["farbe"] not in chips else ""] if x)
+    if f["gesamt"]:
+        preis = (f'<p class="uk-r">{eur(f["gesamt"])}</p><p class="uk-rz">'
+                 + ("Sonderpreis inkl. Überführung" if f["neu"] else "Preis inkl. MwSt.") + '</p>'
+                 + ('<p class="uk-k"><small>Zulassung auf Wunsch zzgl. 149 € inkl. Wunschkennzeichen</small></p>' if f["neu"] else ""))
+    else:
+        preis = '<p class="uk-r uk-r0">Preis auf Anfrage</p>'
+    siegel = ('<span class="siegel klein" aria-label="Made in Korea"><img src="assets/img/flagge-korea.png" alt=""><b>MADE IN</b><b>KOREA</b></span>'
+              if f["titel"].startswith("KGM") else "")
+    _lf = f["lieferung"]
+    if not f["neu"]: _bt = "Gebraucht"
+    elif _lf and _lf > __import__("datetime").date.today().isoformat(): _bt = f"Lieferbar ab {_lf[5:7]}/{_lf[:4]}"
+    else: _bt = "Sofort verfügbar"
+    badge = f'<span class="uk-b">{_bt}</span>'
+    return (f'<article class="fcard uk sb-card" data-m="{esc(f["modell"])}" data-z="{"neu" if f["neu"] else "gw"}">'
+            f'<a class="uk-img" href="{ziel}" tabindex="-1" aria-hidden="true">{siegel}{_bild(f)}{badge}</a>'
+            f'<div class="uk-b0"><h4><a href="{ziel}">{esc(f["titel"])}</a></h4><p class="uk-s">{esc(sub)}</p>'
+            f'<ul class="uk-c">{"".join(f"<li>{esc(x)}</li>" for x in chips)}</ul>'
+            f'<div class="uk-p">{preis}</div>'
+            f'<div class="uk-a"><a class="btn s" href="#probefahrt" data-m="{esc(f["modell"])}">Termin</a><a class="btn p" href="{ziel}">Ansehen</a></div>'
+            f'<p class="uk-v">{esc(f["verbrauch"])}</p></div></article>')
 
 def liste_html(fz, nur_gw=False):
     fz = [f for f in fz if (not f["neu"]) or not nur_gw]
@@ -223,5 +241,5 @@ def teaser_html(fz, n=4):
     if not wahl:
         return ""
     return (f'<section class="band light sb-teaser"><div class="in"><span class="eyebrow">Aus unserem Bestand</span>'
-            f'<h2>Aktuelle Angebote</h2><div class="sb-grid">{"".join(karte(f) for f in wahl[:n])}</div>'
+            f'<h2>Aktuelle Angebote</h2><div class="fcards ug">{"".join(karte(f) for f in wahl[:n])}</div>'
             f'<p style="margin-top:22px"><a class="btn g" href="fahrzeuge.html">Alle {len(fz)} Angebote ansehen</a></p></div></section>')
