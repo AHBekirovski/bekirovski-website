@@ -57,6 +57,8 @@ def _zus(ab, uf):
 RATEN = {"Tivoli Nomad": ("144,23 €", 1), "Korando Nomad": ("222,39 €", 2), "Torres Nomad": ("275,28 €", 3),
          "Torres Hybrid Nomad": ("310,54 €", 4), "Tivoli Nomad Plus": ("158,85 €", 5), "Korando Nomad Plus": ("244,43 €", 6),
          "Torres EVX Nomad": ("308,44 €", 7)}
+RATEN_M = {"Tivoli": ("170,22 €", 8), "Korando": ("266,47 €", 9), "Torres": ("318,56 €", 10), "Actyon": ("335,23 €", 11),
+           "Torres EVX": ("389,88 €", 12), "Rexton": ("442,77 €", 13), "Musso": ("381,06 €", 14), "Musso Grand": ("394,29 €", 15), "Musso EV": ("389,88 €", 16)}
 def _rz(n):
     r = RATEN.get(n)
     return f'<small class="rt">oder {r[0]} mtl.<sup>{r[1]}</sup></small>' if r else ""
@@ -133,7 +135,8 @@ FINDER_MODELLE = [
     _m("musso-ev", chips=["Elektro bis 238 PS", "Allrad möglich", "Pick-up"], bild="mussoev-karte.jpg", kat="pickup elektro gewerbe"),
 ]
 def _karte(c, nomad=False):
-    rate = f'<em>oder {c["rate"]}<small> mtl.*</small></em>' if c.get("rate") else ""
+    _rm = RATEN_M.get(c["name"])
+    rate = f'<em class="rtk">oder {_rm[0]}<small> mtl.<sup>{_rm[1]}</sup></small><small class="rtz">20 % Anzahlung, 60 Monatsraten, Schlussrate</small></em>' if _rm else ""
     tag = '<span class="fbadge">Sondermodell</span>' if nomad else (f'<span class="fbadge">{esc(c["badge"])}</span>' if c.get("badge") else "")
     dm = f' data-m="{esc(c["m"])}"' if c.get("m") else ""
     sofi = SOFI if c.get("sofi") else ""
@@ -144,8 +147,8 @@ def _karte(c, nomad=False):
             f'<i class="fv">{esc(c["v"])}</i></div></a>')
 finder_html = ('<h3 class="fsec">Nomad-Sondermodelle <small>solange der Vorrat reicht</small></h3><div class="fcards f3">'
                + "".join(_nkarte(c) for c in FINDER_NOMAD) + '</div>'
-               + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'content','finanzierungsbeispiel.html'),encoding='utf-8').read()
-               + '<h3 class="fsec">Alle Modelle</h3><div class="fcards f5">' + "".join(_karte(c) for c in FINDER_MODELLE) + '</div>')
+               + '<h3 class="fsec">Alle Modelle</h3><div class="fcards f5">' + "".join(_karte(c) for c in FINDER_MODELLE) + '</div>'
+               + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'content','finanzierungsbeispiel.html'),encoding='utf-8').read())
 
 modell_namen = [a["modell"] for a in angebote] + [m["name"] for m in modelle] + ["Gebrauchtwagen"]
 buchung = site.get("buchung_url") or ""
