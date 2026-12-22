@@ -53,11 +53,18 @@ def _zus(ab, uf):
     # Aufschlüsselung unter dem Endpreis: UPE + Überführung (Zulassung optional 149 €)
     if not uf: return '<span class="fupe">inkl. Überführung</span>'
     return f'<span class="fupe">UPE {_eur(ab-uf)} + {_eur(uf)} Überführung</span>'
+# Finanzierungsraten Creditplus (KESS, Stand 22.12.2026): 20 % Anzahlung, 61 Monate, Schlussrate 50 %
+RATEN = {"Tivoli Nomad": ("144,23 €", 1), "Korando Nomad": ("222,39 €", 2), "Torres Nomad": ("275,28 €", 3),
+         "Torres Hybrid Nomad": ("310,54 €", 4), "Tivoli Nomad Plus": ("158,85 €", 5), "Korando Nomad Plus": ("244,43 €", 6),
+         "Torres EVX Nomad": ("308,44 €", 7)}
+def _rz(n):
+    r = RATEN.get(n)
+    return f'<small class="rt">oder {r[0]} mtl.<sup>{r[1]}</sup></small>' if r else ""
 SOFI = '<span class="sofi">2,99 % Sonderfinanzierung</span>'
 FINDER_NOMAD = [
     dict(name="Nomad", sub="Die günstigen Sondermodelle mit 163 PS", bild="tivoli-nomad.jpg", ziel="angebot-tivoli-nomad.html", kat="suv", cta="Tivoli Nomad Angebot ansehen",
          hl=["Vier Modelle zur Wahl: Tivoli, Korando, Torres, Torres Hybrid", "Turbobenziner 163 PS oder Hybrid 204 PS", "Apple CarPlay und Android Auto", "Tivoli: 2,99 % Sonderfinanzierung"],
-         rate="191,92 €", uf=1249, ufl={"Torres Nomad": 1249, "Torres Hybrid Nomad": 1249}, linien=[
+         uf=1249, ufl={"Torres Nomad": 1249, "Torres Hybrid Nomad": 1249}, linien=[
             ("Tivoli Nomad", _ab("tivoli", ["nomad"]), "konfigurator-tivoli.html?linie=nomad", True),
             ("Korando Nomad", _ab("korando", ["nomad"]), "konfigurator-korando.html?linie=nomad", False),
             ("Torres Nomad", _ab("torres", ["nomad"]), "konfigurator-torres.html?linie=nomad", False),
@@ -91,13 +98,14 @@ def _nverb(c, n):
     return ""
 def _nkarte(c):
     uf = c.get("uf")
-    lis = "".join(f'<li><a href="{z}"><span>{esc(n)}{SOFI if t else ""}</span><b>{('<small class="u">UPE</small> ab ' + _eur(p-c.get("ufl",{}).get(n,uf)) + '<small class="z">zzgl. ' + _eur(c.get("ufl",{}).get(n,uf)) + ' Überführung</small>') if uf else ('ab ' + _eur(p) + '<small class="z">inkl. Überführung</small>')}</b></a></li>' for n, p, z, t in c["linien"])
+    lis = "".join(f'<li><a href="{z}"><span>{esc(n)}{SOFI if t else ""}</span><b>{('<small class="u">UPE</small> ab ' + _eur(p-c.get("ufl",{}).get(n,uf)) + '<small class="z">zzgl. ' + _eur(c.get("ufl",{}).get(n,uf)) + ' Überführung</small>') if uf else ('ab ' + _eur(p) + '<small class="z">inkl. Überführung</small>')}{_rz(n)}</b></a></li>' for n, p, z, t in c["linien"])
     _p = lis.split("</li>")
     for _i, (_n, _, _, _) in enumerate(c["linien"]):
         _v = _nverb(c, _n)
         if _v: _p[_i] += f'<i class="nv">{esc(_v)}</i>'
     lis = "</li>".join(_p)
-    rate = f'<em>Tivoli Nomad ab {c["rate"]}<small> mtl.*</small></em>' if c.get("rate") else ""
+    _r = sorted((float(RATEN[n][0][:-2].replace(".", "").replace(",", ".")), RATEN[n]) for n, _, _, _ in c["linien"] if n in RATEN)
+    rate = f'<em class="rtk">ab {_r[0][1][0]}<small> mtl.<sup>{_r[0][1][1]}</sup></small><small class="rtz">20 % Anzahlung, 60 Monatsraten, Schlussrate</small></em>' if _r else ""
     ab = min(p for _, p, _, _ in c["linien"])
     return (f'<div class="fcard nk" data-k="{c["kat"]}"><a class="fp" href="{c["ziel"]}"><span class="siegel klein" aria-label="Made in Korea"><img src="assets/img/flagge-korea.png" alt=""><b>MADE IN</b><b>KOREA</b></span><img src="assets/img/{c["bild"]}" alt="KGM {esc(c["name"])}" loading="lazy"><span class="fbadge">Sondermodell</span>{f'<span class="fflag">{esc(c["flag"])}</span>' if c.get("flag") else ""}</a>'
             f'<div class="fb"><b>{esc(c["name"])}</b><small>{esc(c["sub"])}</small>'
