@@ -55,19 +55,22 @@ def _zus(ab, uf):
     return f'<span class="fupe">UPE {_eur(ab-uf)} + {_eur(uf)} Überführung</span>'
 SOFI = '<span class="sofi">2,99 % Sonderfinanzierung</span>'
 FINDER_NOMAD = [
-    dict(name="Nomad", sub="Die günstigen Sondermodelle mit 163 PS", bild="tivoli-nomad.jpg", ziel="angebot-tivoli-nomad.html", kat="suv",
+    dict(name="Nomad", sub="Die günstigen Sondermodelle mit 163 PS", bild="tivoli-nomad.jpg", ziel="angebot-tivoli-nomad.html", kat="suv", cta="Tivoli Nomad Angebot ansehen",
+         hl=["Vier Modelle zur Wahl: Tivoli, Korando, Torres, Torres Hybrid", "Turbobenziner 163 PS oder Hybrid 204 PS", "Apple CarPlay und Android Auto", "Tivoli: 2,99 % Sonderfinanzierung"],
          rate="191,92 €", uf=1249, ufl={"Torres Nomad": 1249, "Torres Hybrid Nomad": 1249}, linien=[
             ("Tivoli Nomad", _ab("tivoli", ["nomad"]), "konfigurator-tivoli.html?linie=nomad", True),
             ("Korando Nomad", _ab("korando", ["nomad"]), "konfigurator-korando.html?linie=nomad", False),
             ("Torres Nomad", _ab("torres", ["nomad"]), "konfigurator-torres.html?linie=nomad", False),
             ("Torres Hybrid Nomad", _ab("torres", ["h-nomad"]), "konfigurator-torres.html?linie=h-nomad", False)],
          v="Tivoli Nomad 6MT 2WD: " + TV + " 7,1 l/100 km; CO₂ 162 g/km; Klasse F. Korando Nomad 6MT 2WD: 8,7–7,7 l/100 km; CO₂ 199–176 g/km; Klasse G. Torres Nomad 6MT 2WD: 7,9 l/100 km; CO₂ 180 g/km; Klasse G. Torres Hybrid Nomad: 6,1 l/100 km; CO₂ 139 g/km; Klasse E (alle WLTP, kombiniert)."),
-    dict(name="Nomad Plus", sub="Mehr Ausstattung: LED, Keyless-Go, schwarze Felgen", bild="korando.jpg", ziel="konfigurator-korando.html?linie=nomad-plus", kat="suv", uf=1249,
+    dict(name="Nomad Plus", sub="Mehr Ausstattung: LED, Keyless-Go, schwarze Felgen", bild="korando.jpg", ziel="konfigurator-korando.html?linie=nomad-plus", kat="suv", uf=1249, cta="Nomad Plus konfigurieren",
+         hl=["Keyless-Go mit Start-/Stopp-Knopf", "LED-Haupt- und Nebelscheinwerfer", "Schwarze Leichtmetallfelgen, 18 oder 19 Zoll", "Korando zweifarbig mit schwarzem Dach"],
          linien=[
             ("Tivoli Nomad Plus", _ab("tivoli", ["nomad-plus"]), "konfigurator-tivoli.html?linie=nomad-plus", True),
             ("Korando Nomad Plus", _ab("korando", ["nomad-plus"]), "konfigurator-korando.html?linie=nomad-plus", False)],
          v="Tivoli Nomad Plus 6MT 2WD: " + TV + " 7,1 l/100 km; CO₂ 162 g/km; Klasse F. Korando Nomad Plus 6MT 2WD: 8,7–7,7 l/100 km; CO₂ 199–176 g/km; Klasse G (WLTP, kombiniert)."),
-    dict(name="Torres EVX Nomad", sub="Vollelektrisch, 503 km Reichweite, Metallic ohne Aufpreis", bild="torres-evx.jpg", ziel="angebot-torres-evx-nomad.html", kat="suv elektro",
+    dict(name="Torres EVX Nomad", sub="Vollelektrisch, 503 km Reichweite, Metallic ohne Aufpreis", bild="torres-evx.jpg", ziel="angebot-torres-evx-nomad.html", kat="suv elektro", cta="Torres EVX Nomad Angebot ansehen", flag="Kurzfristig lieferbar",
+         hl=["503 km Reichweite (WLTP)", "Wärmepumpe und 360°-Kamera serienmäßig", "12,3\"-Navigation mit Apple CarPlay und Android Auto", "Sitzheizung und -belüftung, Lenkradheizung", "Adaptive Geschwindigkeitsregelung, Keyless-Go", "Kabelloses Laden, 2-Zonen-Klimaautomatik", "Strom für Geräte unterwegs (V2L)", "Metallic-Lack ohne Aufpreis"],
          linien=[("Torres EVX Nomad", _ab("torres-evx", ["nomad"]), "konfigurator-torres-evx.html?linie=nomad", False)],
          v="Torres EVX: Stromverbrauch kombiniert 19,3 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A."),
 ]
@@ -96,27 +99,30 @@ def _nkarte(c):
     lis = "</li>".join(_p)
     rate = f'<em>Tivoli Nomad ab {c["rate"]}<small> mtl.*</small></em>' if c.get("rate") else ""
     ab = min(p for _, p, _, _ in c["linien"])
-    return (f'<div class="fcard nk" data-k="{c["kat"]}"><a class="fp" href="{c["ziel"]}"><span class="siegel klein" aria-label="Made in Korea"><img src="assets/img/flagge-korea.png" alt=""><b>MADE IN</b><b>KOREA</b></span><img src="assets/img/{c["bild"]}" alt="KGM {esc(c["name"])}" loading="lazy"><span class="fbadge">Sondermodell</span></a>'
-            f'<div class="fb"><b>{esc(c["name"])}</b><small>{esc(c["sub"])}</small><span class="fpr">ab {_eur(ab)}</span>{_zus(ab, c.get("uf"))}{rate}'
-            f'<ul class="nlist">{lis}</ul>{"" if all(_nverb(c, n) for n, _, _, _ in c["linien"]) else f'<i class="fv">{esc(c["v"])}</i>'}</div></div>')
+    return (f'<div class="fcard nk" data-k="{c["kat"]}"><a class="fp" href="{c["ziel"]}"><span class="siegel klein" aria-label="Made in Korea"><img src="assets/img/flagge-korea.png" alt=""><b>MADE IN</b><b>KOREA</b></span><img src="assets/img/{c["bild"]}" alt="KGM {esc(c["name"])}" loading="lazy"><span class="fbadge">Sondermodell</span>{f'<span class="fflag">{esc(c["flag"])}</span>' if c.get("flag") else ""}</a>'
+            f'<div class="fb"><b>{esc(c["name"])}</b><small>{esc(c["sub"])}</small>'
+            + (f'<ul class="nhl">{"".join(f"<li>{esc(h)}</li>" for h in c["hl"])}</ul>' if c.get("hl") else "")
+            + f'<span class="fpr">ab {_eur(ab)}</span>{_zus(ab, c.get("uf"))}{rate}'
+            f'<ul class="nlist">{lis}</ul>{"" if all(_nverb(c, n) for n, _, _, _ in c["linien"]) else f'<i class="fv">{esc(c["v"])}</i>'}'
+            + (f'<a class="ncta" href="{c["ziel"]}">{esc(c["cta"])} →</a>' if c.get("cta") else "") + '</div></div>')
 def _m(mid, **k):
     kd = _fk[mid]
     d = dict(name=kd["modell"], sub=kd.get("kurz", ""), ab=_ab(mid), ziel=f"konfigurator-{mid}.html", v=kd.get("verbrauch", ""), uf=kd["ueberfuehrung"])
     d.update(k); return d
 FINDER_MODELLE = [
-    _m("tivoli", bild="tivoli-nomad.jpg", kat="suv", sofi=True),
-    _m("korando", bild="korando.jpg", kat="suv"),
-    _m("torres", bild="torres-karte.jpg", kat="suv hybrid"),
-    _m("actyon", bild="actyon-karte.jpg", kat="suv hybrid"),
-    _m("torres-evx", bild="torres-evx.jpg", kat="suv elektro"),
-    dict(name="Torres EVX Cargo Van", sub="Elektro-Transporter für Gewerbe, ca. 2.000 l", ab=38990 + 1249, uf=1249, bild="cargo-van.jpg", ziel="#probefahrt", m="Torres EVX Cargo Van", kat="elektro gewerbe",
+    _m("tivoli", chips=["Turbobenziner 163 PS", "Schalter oder Automatik", "Kompakt für die Stadt"], bild="tivoli-nomad.jpg", kat="suv", sofi=True),
+    _m("korando", chips=["Turbobenziner 163 PS", "Schalter oder Automatik", "Allrad möglich"], bild="korando.jpg", kat="suv"),
+    _m("torres", chips=["Benziner 163 PS", "Hybrid 204 PS", "Schalter oder Automatik"], bild="torres-karte.jpg", kat="suv hybrid"),
+    _m("actyon", chips=["Benziner oder Hybrid", "Dual-Tech-Hybrid (DHT)", "Schalter oder Automatik"], bild="actyon-karte.jpg", kat="suv hybrid"),
+    _m("torres-evx", chips=["503 km Reichweite", "Vollelektrisch", "Drei Ausstattungen"], bild="torres-evx.jpg", kat="suv elektro"),
+    dict(name="Torres EVX Cargo Van", sub="Elektro-Transporter für Gewerbe, ca. 2.000 l", chips=["Ca. 2.000 l Laderaum", "498 km Reichweite", "Elektro"], ab=38990 + 1249, uf=1249, bild="cargo-van.jpg", ziel="#probefahrt", m="Torres EVX Cargo Van", kat="elektro gewerbe",
          v="Torres EVX Cargo Van: Stromverbrauch kombiniert 19,7 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 498 km (WLTP)."),
-    _m("rexton", bild="rexton-karte.jpg", kat="suv zug gewerbe"),
-    _m("musso", sub="Diesel-Pick-up, bis 3,5 t Anhängelast", ab=_ab("musso", ["core", "lux"]), bild="musso-karte.jpg", kat="pickup zug gewerbe",
+    _m("rexton", chips=["3,5 t Anhängelast", "Allrad und Automatik", "2.2 Diesel"], bild="rexton-karte.jpg", kat="suv zug gewerbe"),
+    _m("musso", chips=["3,5 t Anhängelast", "Allrad", "2.2 Diesel"], sub="Diesel-Pick-up, bis 3,5 t Anhängelast", ab=_ab("musso", ["core", "lux"]), bild="musso-karte.jpg", kat="pickup zug gewerbe",
        v="Musso: " + TV + " 9,6–9,1 l/100 km; CO₂-Emissionen kombiniert 252–238 g/km; CO₂-Klasse G."),
-    _m("musso", name="Musso Grand", sub="Pick-up mit langer Ladefläche", ab=_ab("musso", ["g-core", "g-lux"]), bild="musso-grand-karte.jpg", ziel="konfigurator-musso.html?linie=g-core", kat="pickup zug gewerbe",
+    _m("musso", chips=["Lange Ladefläche", "3,5 t Anhängelast", "Allrad"], name="Musso Grand", sub="Pick-up mit langer Ladefläche", ab=_ab("musso", ["g-core", "g-lux"]), bild="musso-grand-karte.jpg", ziel="konfigurator-musso.html?linie=g-core", kat="pickup zug gewerbe",
        v=[l for l in _fk["musso"]["linien"] if l["id"] == "g-core"][0].get("verbrauch", "")),
-    _m("musso-ev", bild="mussoev-karte.jpg", kat="pickup elektro gewerbe"),
+    _m("musso-ev", chips=["Elektro bis 238 PS", "Allrad möglich", "Pick-up"], bild="mussoev-karte.jpg", kat="pickup elektro gewerbe"),
 ]
 def _karte(c, nomad=False):
     rate = f'<em>oder {c["rate"]}<small> mtl.*</small></em>' if c.get("rate") else ""
@@ -125,6 +131,7 @@ def _karte(c, nomad=False):
     sofi = SOFI if c.get("sofi") else ""
     return (f'<a class="fcard" data-k="{c.get("kat", "suv")}" href="{c["ziel"]}"{dm}><div class="fp"><span class="siegel klein" aria-label="Made in Korea"><img src="assets/img/flagge-korea.png" alt=""><b>MADE IN</b><b>KOREA</b></span><img src="assets/img/{c["bild"]}" alt="KGM {esc(c["name"])}" loading="lazy">{tag}</div>'
             f'<div class="fb"><b>{esc(c["name"])}</b><small>{esc(c["sub"])}</small>'
+            + (f'<span class="fchips">{"".join(f"<i>{esc(x)}</i>" for x in c["chips"])}</span>' if c.get("chips") else "") +
             f'<span class="fpr">ab {_eur(c["ab"])}</span>{_zus(c["ab"], c.get("uf"))}{rate}{sofi}'
             f'<i class="fv">{esc(c["v"])}</i></div></a>')
 finder_html = ('<h3 class="fsec">Nomad-Sondermodelle <small>solange der Vorrat reicht</small></h3><div class="fcards f3">'
