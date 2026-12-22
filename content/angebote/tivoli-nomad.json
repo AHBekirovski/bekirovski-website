@@ -1,19 +1,19 @@
 {
  "datei": "angebot-tivoli-nomad.html",
- "titel": "KGM Tivoli Nomad für 191,92 € im Monat ohne Anzahlung | Autohaus Bekirovski Dormagen",
- "beschreibung": "KGM Tivoli Nomad mit 163 PS für 191,92 € im Monat, 0 € Anzahlung, 2,99 % effektiv. Endpreis 20.239 € inkl. Überführung. KGM-Vertragshändler in Dormagen, Lieferung bundesweit.",
+ "titel": "KGM Tivoli Nomad für 144,23 € im Monat | Autohaus Bekirovski Dormagen",
+ "beschreibung": "KGM Tivoli Nomad mit 163 PS für 144,23 € im Monat bei 20 % Anzahlung, 2,99 % effektiv, 61 Monate. Endpreis 20.239 € inkl. Überführung. KGM-Vertragshändler in Dormagen, Lieferung bundesweit.",
  "modell": "Tivoli Nomad",
- "unterzeile": "Der kompakte SUV mit 163 PS. Ohne Anzahlung – mit Sonderfinanzierung zu 2,99 % effektivem Jahreszins.",
- "preis": "191,92 €",
- "preis_hinweis": "0 € Anzahlung · Kaufpreis 20.239 € inkl. 19 % MwSt. und Überführung",
+ "unterzeile": "Der kompakte SUV mit 163 PS. Mit Sonderfinanzierung zu 2,99 % effektivem Jahreszins.",
+ "preis": "144,23 €",
+ "preis_hinweis": "20 % Anzahlung · Kaufpreis 20.239 € inkl. 19 % MwSt. und Überführung",
  "bild": "",
  "eckdaten": [
   [
-   "0 €",
-   "Anzahlung"
+   "4.047,80 €",
+   "Anzahlung (20 %)"
   ],
   [
-   "72 × 191,92 €",
+   "60 × 144,23 €",
    "Monatsraten"
   ],
   [
@@ -23,9 +23,10 @@
  ],
  "box_titel": "Sonderkondition: Ihre Rate auf einen Blick",
  "vorteile": [
-  "0 € Anzahlung",
-  "72 Monatsraten à 191,92 €",
-  "Schlussrate 9.107,55 € nach 73 Monaten – ablösen, weiterfinanzieren oder in Zahlung geben",
+  "20 % Anzahlung: 4.047,80 €",
+  "60 Monatsraten à 144,23 €",
+  "Schlussrate 9.495,00 € nach 61 Monaten – ablösen, weiterfinanzieren oder in Zahlung geben",
+  "61 Monate Laufzeit – so lang wie die 5-Jahres-Garantie",
   "1,5-Liter-Turbobenziner mit 120 kW (163 PS), 6-Gang-Schaltgetriebe, Frontantrieb",
   "Navigation mit Apple CarPlay und Android Auto, Rückfahrkamera, Sitzheizung vorn",
   "5 Jahre Garantie und Mobilitätsgarantie",
@@ -33,7 +34,7 @@
  ],
  "verbrauch": "Tivoli Nomad 1.5 T-GDi 6MT 2WD: Kraftstoffverbrauch kombiniert 7,1 l/100 km; CO₂-Emissionen kombiniert 162 g/km; CO₂-Klasse F (WLTP).",
  "text": "",
- "beispiel": "Finanzierungsbeispiel Tivoli Nomad 1.5 T-GDi 6MT 2WD in Grand White: Fahrzeugpreis 20.239,00 € (18.990,00 € zzgl. 1.249,00 € Überführung), Anzahlung 0,00 €, Nettodarlehensbetrag 20.239,00 €, Laufzeit 73 Monate, 72 Monatsraten à 191,92 € und eine Schlussrate von 9.107,55 €, Gesamtbetrag 22.925,79 €, gebundener Sollzins 2,95 % p. a., effektiver Jahreszins 2,99 %. Ein Angebot der Creditplus Bank AG, Augustenstraße 7, 70178 Stuttgart. Bonität vorausgesetzt. Zugleich repräsentatives Beispiel nach § 17 PAngV (2/3-Beispiel). Stand 20.12.2026.",
+ "beispiel": "Finanzierungsbeispiel Tivoli Nomad 1.5 T-GDi 6MT 2WD: Fahrzeugpreis 20.239,00 € (18.990,00 € zzgl. 1.249,00 € Überführung), Anzahlung 4.047,80 €, Nettodarlehensbetrag 16.191,20 €, Laufzeit 61 Monate, 60 Monatsraten à 144,23 € und eine Schlussrate von 9.495,00 €, Gesamtbetrag 18.148,80 €, gebundener Sollzins 2,95 % p. a., effektiver Jahreszins 2,99 %. Ein Angebot der Creditplus Bank AG, Augustenstraße 7, 70178 Stuttgart. Bonität vorausgesetzt. Zugleich repräsentatives Beispiel nach § 17 PAngV. Stand 22.12.2026.",
  "preis_zusatz": " im Monat",
  "konfigurator": "konfigurator-tivoli.html?linie=nomad",
  "rechner": "https://kess.creditplus.de/minirechner/index.jsf?code=2601091-1797765635724&init=true",
