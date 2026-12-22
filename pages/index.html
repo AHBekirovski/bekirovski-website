@@ -17,6 +17,7 @@
       <h2 id="finder-h">Welcher KGM passt zu Ihnen?</h2>
       <div class="ftabs" role="tablist" aria-label="Fahrzeugart">
         <button role="tab" aria-selected="true" data-f="">Alle</button>
+        <button role="tab" aria-selected="false" data-f="nomad">Sondermodelle</button>
         <button role="tab" aria-selected="false" data-f="suv">SUV</button>
         <button role="tab" aria-selected="false" data-f="pickup">Pick-up</button>
         <button role="tab" aria-selected="false" data-f="elektro">Elektro</button>
@@ -44,13 +45,7 @@ t.forEach(b=>b.addEventListener('click',()=>{t.forEach(x=>x.setAttribute('aria-s
 
 
 {{bestand_teaser}}
-<div id="modelle">{{modelle}}</div>
-<script>
-{const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
- document.querySelectorAll('.model .mslides').forEach(box=>{const im=[...box.querySelectorAll('img')];if(im.length<2||red)return;
-  let i=0,t=null;const go=()=>{im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on')};
-  new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){if(!t)t=setInterval(go,4500)}else{clearInterval(t);t=null}})},{threshold:.3}).observe(box);});}
-</script>
+
 
 <section class="band light gw" id="gepruft">
   <div class="in">

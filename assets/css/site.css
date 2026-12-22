@@ -725,3 +725,51 @@ em.rtk small{font-size:13px;font-weight:600}
 em.rtk small.rtz{display:block;font-size:11.5px;font-weight:500;color:#5e5b7a}
 .fbsp-box{margin:14px 0 4px}.fbsp-box .fbsp{margin:4px 0}
 .nlist li a span .sofi{max-width:100%;white-space:normal;line-height:1.25}
+/* ===== Einheitliche Modellkarte (uk) ===== */
+#fcards .fcards.ug{display:grid;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;overflow:visible;padding:2px}
+@media(min-width:1500px){#fcards .fcards.ug{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1100px){#fcards .fcards.ug{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){#fcards .fcards.ug{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}}
+.uk{display:flex;flex-direction:column;border:1px solid #e4e2ee;border-radius:16px;overflow:hidden;background:#fff;transition:transform .15s,box-shadow .15s,border-color .15s;scroll-snap-align:start}
+.uk:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,18,40,.12);border-color:var(--gold)}
+.uk[hidden]{display:none}
+.uk-img{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#f1f0f5}
+.uk-img>img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.uk:hover .uk-img>img{transform:scale(1.04)}
+.uk-img .siegel.klein{left:12px;width:44px;padding:6px 0 10px}
+.uk-img .siegel.klein b{font-size:7px}
+.uk-b{position:absolute;top:12px;right:12px;background:var(--gold);color:#1f1d35;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.uk-f{position:absolute;left:12px;bottom:12px;background:#1f1d35;color:#fff;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px}
+.uk-b0{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
+.uk h4{margin:0;font-size:20px;line-height:1.2}
+.uk h4 a{color:inherit;text-decoration:none}
+.uk-s{margin:4px 0 0;color:#6a6788;font-size:13.5px;min-height:2.4em}
+.uk-c{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:5px;min-height:4.6em}
+.uk-c li{font-size:13.5px;padding-left:20px;position:relative}
+.uk-c li:before{content:"";position:absolute;left:0;top:.35em;width:12px;height:12px;border-radius:50%;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='6'/%3E%3C/svg%3E")}
+.uk-p{margin-top:16px;padding-top:14px;border-top:1px solid #eeedf3}
+.uk-r{margin:0;font-size:26px;font-weight:800;color:var(--gold-t);line-height:1.1}
+.uk-r span{font-size:14px;font-weight:600}
+.uk-r small{font-size:13px;font-weight:600}
+.uk-r sup{font-size:9px}
+.uk-r0{font-size:19px}
+.uk-rz{margin:3px 0 0;font-size:12px;color:#6a6788}
+.uk-k{margin:10px 0 0;font-size:14px;font-weight:700}
+.uk-k small{display:block;font-weight:500;color:#6a6788;font-size:12px}
+.uk-a{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:16px}
+.uk-a .btn{padding:10px 8px;font-size:14px;text-align:center;justify-content:center;min-width:0}
+.uk-v{margin:12px 0 0;font-size:11px;line-height:1.45;color:#7b7896}
+.fbsp-box{column-count:2;column-gap:32px;margin-top:28px;padding-top:18px;border-top:1px solid #e4e2ee}
+.fbsp-box .fbsp{font-size:11px;line-height:1.45;break-inside:avoid;margin:0 0 8px}
+@media(max-width:800px){.fbsp-box{column-count:1}}
+.ukx{background:linear-gradient(160deg,#2F2C4D 0%,#1f1d35 100%);color:#fff;border-color:#2F2C4D;justify-content:space-between}
+.ukx-i{padding:26px 22px 0}
+.ukx-i span{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#C1A46E}
+.ukx-i h4{margin:10px 0 0;font-size:24px;line-height:1.2;color:#fff}
+.ukx-i p{margin:12px 0 0;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.8)}
+.ukx-i ul{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ukx-i li{font-size:14px;padding-left:24px;position:relative}
+.ukx-i li:before{content:"✓";position:absolute;left:0;color:#C1A46E;font-weight:800}
+.ukx-a{padding:22px}
+.ukx-a .btn{width:100%;justify-content:center;text-align:center}
+.ukx:hover{border-color:#C1A46E}

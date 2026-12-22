@@ -145,9 +145,57 @@ def _karte(c, nomad=False):
             + (f'<span class="fchips">{"".join(f"<i>{esc(x)}</i>" for x in c["chips"])}</span>' if c.get("chips") else "") +
             f'<span class="fpr">ab {_eur(c["ab"])}</span>{_zus(c["ab"], c.get("uf"))}{rate}{sofi}'
             f'<i class="fv">{esc(c["v"])}</i></div></a>')
-finder_html = ('<h3 class="fsec">Nomad-Sondermodelle <small>solange der Vorrat reicht</small></h3><div class="fcards f3">'
-               + "".join(_nkarte(c) for c in FINDER_NOMAD) + '</div>'
-               + '<h3 class="fsec">Alle Modelle</h3><div class="fcards f5">' + "".join(_karte(c) for c in FINDER_MODELLE) + '</div>'
+# Einheitliche Modellkarte (Startseite): gleiche Größe und Ansicht für Sondermodelle und alle Modelle
+UK_NOMAD = [
+    dict(name="Tivoli Nomad", sub="Kompakt-SUV mit 163 PS", bild="tivoli-nomad.jpg", ziel="angebot-tivoli-nomad.html", kat="suv nomad", termin="Tivoli",
+         chips=["Turbobenziner 163 PS", "CarPlay und Android Auto", "Rückfahrkamera"], flag="2,99 % Sonderzins", fv=0, li=0),
+    dict(name="Tivoli Nomad Plus", sub="Mit LED und Keyless-Go", bild="tivoli-nomad.jpg", ziel="konfigurator-tivoli.html?linie=nomad-plus", kat="suv nomad", termin="Tivoli",
+         chips=["LED-Scheinwerfer", "Keyless-Go", "Schwarze Alufelgen"], flag="2,99 % Sonderzins", fv=1, li=0),
+    dict(name="Korando Nomad", sub="Familien-SUV mit 163 PS", bild="korando.jpg", ziel="konfigurator-korando.html?linie=nomad", kat="suv nomad", termin="Korando",
+         chips=["Turbobenziner 163 PS", "CarPlay und Android Auto", "Viel Platz"], fv=0, li=1),
+    dict(name="Korando Nomad Plus", sub="Zweifarbig mit schwarzem Dach", bild="korando.jpg", ziel="konfigurator-korando.html?linie=nomad-plus", kat="suv nomad", termin="Korando",
+         chips=["LED-Scheinwerfer", "Keyless-Go", "Schwarzes Dach"], fv=1, li=1),
+    dict(name="Torres Nomad", sub="Großer SUV mit 163 PS", bild="torres-karte.jpg", ziel="konfigurator-torres.html?linie=nomad", kat="suv nomad", termin="Torres",
+         chips=["Benziner 163 PS", "CarPlay und Android Auto", "Großer Kofferraum"], fv=0, li=2),
+    dict(name="Torres Hybrid Nomad", sub="Hybrid mit 204 PS", bild="torres.jpg", ziel="konfigurator-torres.html?linie=h-nomad", kat="suv hybrid nomad", termin="Torres",
+         chips=["Hybrid 204 PS", "CO₂-Klasse E", "CarPlay und Android Auto"], fv=0, li=3),
+    dict(name="Torres EVX Nomad", sub="Vollelektrisch, Metallic ohne Aufpreis", bild="torres-evx.jpg", ziel="angebot-torres-evx-nomad.html", kat="suv elektro nomad", termin="Torres EVX",
+         chips=["503 km Reichweite", "Wärmepumpe", "360°-Kamera"], flag="Kurzfristig lieferbar", fv=2, li=0),
+]
+def _uk(d):
+    r = d.get("rate")
+    rate = (f'<p class="uk-r"><span>ab</span> {r[0]}<small> mtl.<sup>{r[1]}</sup></small></p><p class="uk-rz">20 % Anzahlung · 61 Monate · Schlussrate</p>'
+            if r else '<p class="uk-r uk-r0">Angebot auf Anfrage</p><p class="uk-rz">Gewerbefinanzierung und Leasing</p>')
+    uf = d.get("uf") or 0
+    preis = f'Kaufpreis ab {_eur(d["preis"])} <small>{"(UPE " + _eur(d["preis"]-uf) + " + " + _eur(uf) + " Überführung)" if uf else "inkl. Überführung"}</small>'
+    badge = f'<span class="uk-b">{esc(d["badge"])}</span>' if d.get("badge") else ""
+    flag = f'<span class="uk-f">{esc(d["flag"])}</span>' if d.get("flag") else ""
+    return (f'<article class="fcard uk" data-k="{d["kat"]}"><a class="uk-img" href="{d["ziel"]}" tabindex="-1" aria-hidden="true">'
+            f'<span class="siegel klein" aria-label="Made in Korea"><img src="assets/img/flagge-korea.png" alt=""><b>MADE IN</b><b>KOREA</b></span>'
+            f'<img src="assets/img/{d["bild"]}" alt="KGM {esc(d["name"])}" loading="lazy">{badge}{flag}</a>'
+            f'<div class="uk-b0"><h4><a href="{d["ziel"]}">{esc(d["name"])}</a></h4><p class="uk-s">{esc(d["sub"])}</p>'
+            f'<ul class="uk-c">{"".join(f"<li>{esc(x)}</li>" for x in d.get("chips", [])[:3])}</ul>'
+            f'<div class="uk-p">{rate}<p class="uk-k">{preis}</p></div>'
+            f'<div class="uk-a"><a class="btn s" href="#probefahrt" data-m="{esc(d.get("termin", d["name"]))}">Termin</a><a class="btn p" href="{d["ziel"]}">{esc(d.get("cta", "Ansehen"))}</a></div>'
+            f'<p class="uk-v">{esc(d.get("v", ""))}</p></div></article>')
+_uk_n = []
+for d in UK_NOMAD:
+    c = FINDER_NOMAD[d["fv"]]; n, p, _, _ = c["linien"][d["li"]]
+    _uk_n.append(_uk(dict(d, badge="Sondermodell", preis=p, uf=c.get("ufl", {}).get(n, c.get("uf")) or 0, rate=RATEN.get(n), v=_nverb(c, n) or c["v"])))
+_TM = {"Musso Grand": "Musso", "Torres EVX Cargo Van": "Torres EVX"}
+_uk_m = [_uk(dict(c, preis=c["ab"], rate=RATEN_M.get(c["name"]), termin=_TM.get(c["name"], c["name"]), cta="Konfigurieren" if c["ziel"].startswith("konfigurator") else "Anfragen")) for c in FINDER_MODELLE]
+def _ukx(kicker, titel, text, punkte, link, knopf, kat="alle"):
+    # Aktionskarte im gleichen Format, füllt die letzte Reihe
+    return (f'<article class="fcard uk ukx" data-k="{kat}"><div class="ukx-i"><span>{esc(kicker)}</span><h4>{esc(titel)}</h4><p>{esc(text)}</p>'
+            f'<ul>{"".join(f"<li>{esc(x)}</li>" for x in punkte)}</ul></div><div class="ukx-a"><a class="btn g" href="{link}">{esc(knopf)}</a></div></article>')
+_uk_n.append(_ukx("Persönliche Beratung", "Welcher Nomad passt?", "Wir vergleichen die Sondermodelle mit Ihnen – vor Ort in Dormagen, per Video oder Telefon.",
+                  ["Termin nach Ihrem Kalender", "Probefahrt auf Wunsch", "Rate passend zu Ihrem Budget"], "#probefahrt", "Beratungstermin wählen", "nomad suv hybrid elektro"))
+_uk_m.append(_ukx("Inzahlungnahme", "Was ist Ihr Auto wert?", "Wir bewerten Ihr Fahrzeug nach DAT und rechnen es direkt in Ihr Angebot ein.",
+                  ["Neutrale Bewertung nach DAT", "Verrechnung mit Ihrer Anzahlung", "Antwort persönlich von uns"], "#inzahlungnahme", "Auto bewerten", "suv pickup elektro hybrid zug gewerbe"))
+_uk_m.append(_ukx("Gebrauchtwagen", "Bekirovski Geprüft", "Junge Gebrauchte und Vorführwagen mit Garantie – aufbereitet und geprüft.",
+                  ["Mit Werksgarantie", "HU neu bei Übergabe", "Finanzierung möglich"], "gebrauchtwagen.html", "Zu den Gebrauchtwagen", "suv pickup elektro hybrid zug gewerbe"))
+finder_html = ('<h3 class="fsec">Nomad-Sondermodelle <small>solange der Vorrat reicht</small></h3><div class="fcards ug">' + "".join(_uk_n) + '</div>'
+               + '<h3 class="fsec" id="modelle">Alle Modelle</h3><div class="fcards ug">' + "".join(_uk_m) + '</div>'
                + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'content','finanzierungsbeispiel.html'),encoding='utf-8').read())
 
 modell_namen = [a["modell"] for a in angebote] + [m["name"] for m in modelle] + ["Gebrauchtwagen"]
