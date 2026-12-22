@@ -152,8 +152,8 @@ def karte(f):
     else: _bt = "Sofort verfügbar"
     badge = f'<span class="uk-b">{_bt}</span>'
     return (f'<article class="fcard uk sb-card" data-m="{esc(f["modell"])}" data-z="{"neu" if f["neu"] else "gw"}">'
-            f'<a class="uk-img" href="{ziel}" tabindex="-1" aria-hidden="true">{siegel}{_bild(f)}{badge}</a>'
-            f'<div class="uk-b0"><h4><a href="{ziel}">{esc(f["titel"])}</a></h4><p class="uk-s">{esc(sub)}</p>'
+            f'<a class="uk-img" href="{ziel}" tabindex="-1" aria-hidden="true">{_bild(f) if f["bilder"] else siegel + _bild(f)}</a>'
+            f'<div class="uk-b0"><span class="uk-st">{_bt}</span><h4><a href="{ziel}">{esc(f["titel"])}</a></h4><p class="uk-s">{esc(sub)}</p>'
             f'<ul class="uk-c">{"".join(f"<li>{esc(x)}</li>" for x in chips)}</ul>'
             f'<div class="uk-p">{preis}</div>'
             f'<div class="uk-a"><a class="btn s" href="#probefahrt" data-m="{esc(f["modell"])}">Termin</a><a class="btn p" href="{ziel}">Ansehen</a></div>'
