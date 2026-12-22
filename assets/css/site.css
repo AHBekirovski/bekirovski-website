@@ -800,4 +800,4 @@ em.rtk small.rtz{display:block;font-size:11.5px;font-weight:500;color:#5e5b7a}
 .ukx-tel:hover{color:#C1A46E}
 .sb-card .uk-img .sb-leer{aspect-ratio:4/3;height:auto}
 .stock .in{max-width:none}
-@media(min-width:1700px){#fcards .fcards.ug,.sb-teaser .fcards.ug,.sb-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.fin,.sb-teaser .in,.stock .in{max-width:1560px;margin-left:auto;margin-right:auto}
