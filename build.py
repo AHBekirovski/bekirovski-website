@@ -184,16 +184,53 @@ for d in UK_NOMAD:
     _uk_n.append(_uk(dict(d, badge="Sondermodell", preis=p, uf=c.get("ufl", {}).get(n, c.get("uf")) or 0, rate=RATEN.get(n), v=_nverb(c, n) or c["v"])))
 _TM = {"Musso Grand": "Musso", "Torres EVX Cargo Van": "Torres EVX"}
 _uk_m = [_uk(dict(c, preis=c["ab"], rate=RATEN_M.get(c["name"]), termin=_TM.get(c["name"], c["name"]), cta="Konfigurieren" if c["ziel"].startswith("konfigurator") else "Anfragen")) for c in FINDER_MODELLE]
-def _ukx(kicker, titel, text, punkte, link, knopf, kat="alle"):
-    # Aktionskarte im gleichen Format, füllt die letzte Reihe
-    return (f'<article class="fcard uk ukx" data-k="{kat}"><div class="ukx-i"><span>{esc(kicker)}</span><h4>{esc(titel)}</h4><p>{esc(text)}</p>'
-            f'<ul>{"".join(f"<li>{esc(x)}</li>" for x in punkte)}</ul></div><div class="ukx-a"><a class="btn g" href="{link}">{esc(knopf)}</a></div></article>')
-_uk_n.append(_ukx("Persönliche Beratung", "Welcher Nomad passt?", "Wir vergleichen die Sondermodelle mit Ihnen – vor Ort in Dormagen, per Video oder Telefon.",
-                  ["Termin nach Ihrem Kalender", "Probefahrt auf Wunsch", "Rate passend zu Ihrem Budget"], "#probefahrt", "Beratungstermin wählen", "nomad suv hybrid elektro"))
-_uk_m.append(_ukx("Inzahlungnahme", "Was ist Ihr Auto wert?", "Wir bewerten Ihr Fahrzeug nach DAT und rechnen es direkt in Ihr Angebot ein.",
-                  ["Neutrale Bewertung nach DAT", "Verrechnung mit Ihrer Anzahlung", "Antwort persönlich von uns"], "#inzahlungnahme", "Auto bewerten", "suv pickup elektro hybrid zug gewerbe"))
-_uk_m.append(_ukx("Gebrauchtwagen", "Bekirovski Geprüft", "Junge Gebrauchte und Vorführwagen mit Garantie – aufbereitet und geprüft.",
-                  ["Mit Werksgarantie", "HU neu bei Übergabe", "Finanzierung möglich"], "gebrauchtwagen.html", "Zu den Gebrauchtwagen", "suv pickup elektro hybrid zug gewerbe"))
+# Service-Karten im Kartenformat: Kacheln mit allem, was der Interessent braucht
+_IC = {
+ "rate": '<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"/>',
+ "tausch": '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+ "zulassung": '<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 12h10"/>',
+ "lkw": '<path d="M3 7h11v8H3zM14 10h4l3 3v2h-7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/>',
+ "werkstatt": '<path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-3-3z"/>',
+ "schild": '<path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ "kalender": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ "video": '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+ "dat": '<path d="M5 19V9M10 19V5M15 19v-7M20 19v-4"/>',
+ "auto": '<path d="M5 16l1.5-5h11L19 16M4 16h16v3H4z"/><circle cx="8" cy="19" r="1"/><circle cx="16" cy="19" r="1"/>',
+}
+def _ico(n):
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_IC[n]}</svg>'
+KR_Z = "https://www.kroschke.de/zulassungsservice?zulassung=Zulassung"
+KR_U = "https://www.kroschke.de/kfz-ueberfuehrung"
+def _ukx(kicker, titel, text, kacheln, link, knopf, kat="alle", zusatz=""):
+    k = "".join(f'<a class="ukx-t" href="{h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}>{_ico(i)}<b>{esc(t)}</b><small>{esc(u)}</small></a>'
+                for i, t, u, h in kacheln)
+    return (f'<article class="fcard uk ukx" data-k="{kat}"><div class="ukx-i"><span>{esc(kicker)}</span><h4>{esc(titel)}</h4><p>{esc(text)}</p></div>'
+            f'<div class="ukx-g">{k}</div><div class="ukx-a"><a class="btn g" href="{link}">{esc(knopf)}</a>{zusatz}</div></article>')
+_TEL = '<a class="ukx-tel" href="tel:+492133930930">oder anrufen: 02133 930930</a>'
+_uk_n.append(_ukx("Alles aus einer Hand", "Ihr Weg zum neuen KGM", "Beratung, Rate, Inzahlungnahme, Zulassung und Service – alles bei uns.",
+    [("rate", "Rate berechnen", "Finanzierung und Leasing", "#finanzierung"),
+     ("tausch", "Inzahlungnahme", "Bewertung nach DAT", "#inzahlungnahme"),
+     ("zulassung", "Zulassung", "149 € inkl. Wunschkennzeichen", KR_Z),
+     ("lkw", "Lieferung", "Bundesweit vor Ihre Tür", KR_U),
+     ("schild", "5 Jahre Garantie", "Mit Mobilitätsgarantie", "garantie-service.html"),
+     ("werkstatt", "Service", "Wartung und Inspektion", "garantie-service.html")],
+    "#probefahrt", "Beratungstermin wählen", "nomad suv hybrid elektro", _TEL))
+_uk_m.append(_ukx("Inzahlungnahme", "Was ist Ihr Auto wert?", "Wir bewerten Ihr Fahrzeug neutral nach DAT und verrechnen es direkt mit Ihrem neuen KGM.",
+    [("auto", "Daten eingeben", "Marke, Modell, km", "#inzahlungnahme"),
+     ("dat", "DAT-Bewertung", "Neutral und nachvollziehbar", "#inzahlungnahme"),
+     ("rate", "Als Anzahlung", "Senkt Ihre Monatsrate", "#finanzierung"),
+     ("kalender", "Übergabe", "Am Tag der Auslieferung", "#probefahrt"),
+     ("tausch", "Reiner Ankauf", "Auch ohne Neukauf", "#inzahlungnahme"),
+     ("schild", "Sicher bezahlt", "Per Überweisung, bargeldlos", "#inzahlungnahme")],
+    "#inzahlungnahme", "Auto jetzt bewerten", "suv pickup elektro hybrid zug gewerbe"))
+_uk_m.append(_ukx("Beratung wie Sie wollen", "Termin statt Warteschlange", "Wir nehmen uns Zeit nur für Sie – vor Ort in Dormagen oder bequem von zu Hause.",
+    [("kalender", "Vor Ort", "Emdener Str. 13, Dormagen", "#probefahrt"),
+     ("video", "Per Video", "Fahrzeug live gezeigt", "#probefahrt"),
+     ("auto", "Probefahrt", "Ihr Wunschmodell steht bereit", "#probefahrt"),
+     ("schild", "Gebrauchtwagen", "Bekirovski Geprüft", "gebrauchtwagen.html"),
+     ("kalender", "Termine", "Mo–Fr 10–17, Sa 10–14 Uhr", "#probefahrt"),
+     ("rate", "Papierlos", "Angebot und Vertrag per E-Mail", "#probefahrt")],
+    "#probefahrt", "Termin wählen", "suv pickup elektro hybrid zug gewerbe", _TEL))
 finder_html = ('<h3 class="fsec">Nomad-Sondermodelle <small>solange der Vorrat reicht</small></h3><div class="fcards ug">' + "".join(_uk_n) + '</div>'
                + '<h3 class="fsec" id="modelle">Alle Modelle</h3><div class="fcards ug">' + "".join(_uk_m) + '</div>'
                + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'content','finanzierungsbeispiel.html'),encoding='utf-8').read())
