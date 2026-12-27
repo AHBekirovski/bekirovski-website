@@ -802,3 +802,35 @@ em.rtk small.rtz{display:block;font-size:11.5px;font-weight:500;color:#5e5b7a}
 .stock .in{max-width:none}
 .fin,.sb-teaser .in,.stock .in{max-width:1560px;margin-left:auto;margin-right:auto}
 .wim{position:relative}.wim>.siegel{z-index:4}.wim>.siegel img{position:static;width:68%;height:auto;object-fit:contain;opacity:1}
+/* Logo-Leiste oben links wie in den Inseraten */
+.uk-logo{position:absolute;top:10px;left:10px;z-index:4;display:flex;align-items:center;gap:7px;background:#fff;border-radius:6px;padding:6px 9px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.uk-logo img{position:static!important;height:13px!important;width:auto!important;object-fit:contain!important;opacity:1!important;transform:none!important}
+.uk-logo img:first-child{height:17px!important}
+.uk-logo i{width:1px;height:14px;background:#c9c7d6}
+.uk-img .siegel.klein{left:auto;right:auto;left:132px}
+.uk-logo.gr{top:16px;left:16px;padding:9px 13px;gap:10px}
+.uk-logo.gr img{height:20px!important}.uk-logo.gr img:first-child{height:26px!important}.uk-logo.gr i{height:22px}
+.wim>.siegel{left:190px}
+/* Pflichtangaben Finanzierung (PAngV / UWG Nr. 23e) */
+.uk-z{margin:6px 0 0;font-size:11.5px;line-height:1.45;color:#4a4766}
+.uk-z b{color:#1f1d35;font-size:12.5px}
+.uk-w{margin:6px 0 0;font-size:12.5px;font-weight:800;color:#1f1d35;background:#f3eee3;border-left:3px solid #C1A46E;padding:5px 8px;border-radius:4px}
+.kwarn{font-weight:800;font-size:15px;color:#1f1d35;background:#f3eee3;border-left:4px solid #C1A46E;padding:9px 12px;border-radius:6px;margin:12px 0}
+.uk-logo{top:0;left:10px;border-radius:0 0 6px 6px;padding:7px 9px 6px;gap:6px}
+.uk-logo img{height:9px!important}.uk-logo img:first-child{height:13px!important}.uk-logo i{height:11px}
+.uk-img .siegel.klein{left:126px;width:40px}
+.uk-b{top:auto;bottom:12px;right:12px}
+.uk-logo.gr{top:0;left:16px;padding:12px 14px 10px;border-radius:0 0 8px 8px}
+.uk-logo.gr img{height:16px!important}.uk-logo.gr img:first-child{height:22px!important}
+.wim>.siegel{left:205px}
+/* Kopfleiste Bild: Logo + Korea-Wimpel nebeneinander, wie in den Inseraten */
+.uk-top{position:absolute;top:0;left:10px;z-index:4;display:flex;align-items:flex-start;gap:8px;pointer-events:none}
+.uk-top .uk-logo{position:static;top:auto;left:auto}
+.uk-top .siegel{position:static!important;left:auto!important;width:44px!important;padding:6px 0 11px!important;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.uk-top .siegel img{position:static!important;width:70%!important;height:auto!important;object-fit:contain!important;opacity:1!important;margin:1px 0 4px!important;transform:none!important}
+.uk-top .siegel b{font-size:6.5px!important;letter-spacing:.08em}
+.uk-top.gr{left:18px;gap:12px}
+.uk-top.gr .uk-logo{padding:12px 14px 10px;border-radius:0 0 8px 8px;gap:10px}
+.uk-top.gr .uk-logo img{height:16px!important}.uk-top.gr .uk-logo img:first-child{height:22px!important}.uk-top.gr .uk-logo i{height:20px}
+.uk-top.gr .siegel{width:66px!important;padding:9px 0 16px!important}
+.uk-top.gr .siegel b{font-size:9px!important}

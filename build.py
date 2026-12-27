@@ -164,14 +164,21 @@ UK_NOMAD = [
 ]
 def _uk(d):
     r = d.get("rate")
-    rate = (f'<p class="uk-r"><span>ab</span> {r[0]}<small> mtl.<sup>{r[1]}</sup></small></p><p class="uk-rz">20 % Anzahlung · 61 Monate · Schlussrate</p>'
+    if r:
+        _tiv = d["name"].startswith("Tivoli")
+        _eff, _soll = ("2,99", "2,95") if _tiv else ("6,99", "6,77")
+        _net = _eur(round(d["preis"] * 0.8, 2)).replace(" €", "") if False else f'{d["preis"]*0.8:,.2f}'.replace(",", "X").replace(".", ",").replace("X", ".") + " €"
+    rate = (f'<p class="uk-r"><span>ab</span> {r[0]}<small> mtl.<sup>{r[1]}</sup></small></p>'
+            f'<p class="uk-z"><b>Eff. Jahreszins {_eff} %</b> · Sollzins {_soll} % p. a. (gebunden) · Nettodarlehensbetrag {_net} · 61 Monate · 20 % Anzahlung · Schlussrate · Creditplus Bank AG</p>'
+            f'<p class="uk-w">Achtung! Kreditaufnahme kostet Geld.</p>'
             if r else '<p class="uk-r uk-r0">Angebot auf Anfrage</p><p class="uk-rz">Gewerbefinanzierung und Leasing</p>')
     uf = d.get("uf") or 0
     preis = f'Kaufpreis ab {_eur(d["preis"])} <small>{"(UPE " + _eur(d["preis"]-uf) + " + " + _eur(uf) + " Überführung)" if uf else "inkl. Überführung"}</small>'
     badge = f'<span class="uk-b">{esc(d["badge"])}</span>' if d.get("badge") else ""
     flag = f'<span class="uk-f">{esc(d["flag"])}</span>' if d.get("flag") else ""
     return (f'<article class="fcard uk" data-k="{d["kat"]}"><a class="uk-img" href="{d["ziel"]}" tabindex="-1" aria-hidden="true">'
-            f'<span class="siegel klein" aria-label="Made in Korea"><img src="assets/img/flagge-korea.png" alt=""><b>MADE IN</b><b>KOREA</b></span>'
+            f'<span class="uk-top"><span class="uk-logo"><img src="assets/img/wort-dunkel.png" alt=""><i></i><img src="assets/img/kgm-dunkel.png" alt=""></span>'
+            f'<span class="siegel klein" aria-label="Made in Korea"><img src="assets/img/flagge-korea.png" alt=""><b>MADE IN</b><b>KOREA</b></span></span>'
             f'<img src="assets/img/{d["bild"]}" alt="KGM {esc(d["name"])}" loading="lazy">{badge}{flag}</a>'
             f'<div class="uk-b0"><h4><a href="{d["ziel"]}">{esc(d["name"])}</a></h4><p class="uk-s">{esc(d["sub"])}</p>'
             f'<ul class="uk-c">{"".join(f"<li>{esc(x)}</li>" for x in d.get("chips", [])[:3])}</ul>'
@@ -277,7 +284,7 @@ def seite(datei, titel, beschreibung, inhalt, bild="assets/img/torres.jpg"):
     _html = fill(T("base.html"), data)
     # Korea-Wimpel einheitlich auf allen großen Fahrzeugbildern (wie Karten und Inserate)
     if datei.startswith(("angebot-", "kgm-")) and not datei.startswith("kgm-haendler"):
-        _w = '<span class="siegel" aria-label="Made in Korea"><img src="assets/img/flagge-korea.png" alt=""><b>MADE IN</b><b>KOREA</b></span>'
+        _w = '<span class="uk-top gr"><span class="uk-logo"><img src="assets/img/wort-dunkel.png" alt=""><i></i><img src="assets/img/kgm-dunkel.png" alt=""></span><span class="siegel" aria-label="Made in Korea"><img src="assets/img/flagge-korea.png" alt=""><b>MADE IN</b><b>KOREA</b></span></span>'
         _html = re.sub(r'<div class="pic"><img', '<div class="pic wim">' + _w + '<img', _html, count=1)
         _html = re.sub(r'<div><img src="assets/img/([a-z-]+\.jpg)" alt="KGM', '<div class="wim">' + _w + r'<img src="assets/img/\1" alt="KGM', _html, count=1)
     (OUT / datei).write_text(_html, "utf-8")
