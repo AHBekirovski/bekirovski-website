@@ -128,9 +128,9 @@ FINDER_MODELLE = [
     dict(name="Torres EVX Cargo Van", sub="Elektro-Transporter für Gewerbe, ca. 2.000 l", chips=["Ca. 2.000 l Laderaum", "498 km Reichweite", "Elektro"], ab=38990 + 1249, uf=1249, bild="cargo-van.jpg", ziel="#probefahrt", m="Torres EVX Cargo Van", kat="elektro gewerbe",
          v="Torres EVX Cargo Van: Stromverbrauch kombiniert 19,7 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 498 km (WLTP)."),
     _m("rexton", chips=["3,5 t Anhängelast", "Allrad und Automatik", "2.2 Diesel"], bild="rexton-karte.jpg", kat="suv zug gewerbe"),
-    _m("musso", chips=["3,5 t Anhängelast", "Allrad", "2.2 Diesel"], sub="Diesel-Pick-up, bis 3,5 t Anhängelast", ab=_ab("musso", ["core", "lux"]), bild="musso-karte.jpg", kat="pickup zug gewerbe",
+    _m("musso", chips=["Bis 3,5 t mit Automatik", "Allrad", "2.2 Diesel"], sub="Diesel-Pick-up, bis 3,5 t Anhängelast", ab=_ab("musso", ["core", "lux"]), bild="musso-karte.jpg", kat="pickup zug gewerbe",
        v="Musso: " + TV + " 9,6–9,1 l/100 km; CO₂-Emissionen kombiniert 252–238 g/km; CO₂-Klasse G."),
-    _m("musso", chips=["Lange Ladefläche", "3,5 t Anhängelast", "Allrad"], name="Musso Grand", sub="Pick-up mit langer Ladefläche", ab=_ab("musso", ["g-core", "g-lux"]), bild="musso-grand-karte.jpg", ziel="konfigurator-musso.html?linie=g-core", kat="pickup zug gewerbe",
+    _m("musso", chips=["Lange Ladefläche", "Bis 3,5 t mit Automatik", "Allrad"], name="Musso Grand", sub="Pick-up mit langer Ladefläche", ab=_ab("musso", ["g-core", "g-lux"]), bild="musso-grand-karte.jpg", ziel="konfigurator-musso.html?linie=g-core", kat="pickup zug gewerbe",
        v=[l for l in _fk["musso"]["linien"] if l["id"] == "g-core"][0].get("verbrauch", "")),
     _m("musso-ev", chips=["Elektro bis 238 PS", "Allrad möglich", "Pick-up"], bild="mussoev-karte.jpg", kat="pickup elektro gewerbe"),
 ]
