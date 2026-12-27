@@ -274,7 +274,13 @@ def seite(datei, titel, beschreibung, inhalt, bild="assets/img/torres.jpg"):
         "jahr": max(2027, datetime.date.today().year), "inhalt": inhalt,
         "version": VERSION, "social": social_html,
     })
-    (OUT / datei).write_text(fill(T("base.html"), data), "utf-8")
+    _html = fill(T("base.html"), data)
+    # Korea-Wimpel einheitlich auf allen großen Fahrzeugbildern (wie Karten und Inserate)
+    if datei.startswith(("angebot-", "kgm-")) and not datei.startswith("kgm-haendler"):
+        _w = '<span class="siegel" aria-label="Made in Korea"><img src="assets/img/flagge-korea.png" alt=""><b>MADE IN</b><b>KOREA</b></span>'
+        _html = re.sub(r'<div class="pic"><img', '<div class="pic wim">' + _w + '<img', _html, count=1)
+        _html = re.sub(r'<div><img src="assets/img/([a-z-]+\.jpg)" alt="KGM', '<div class="wim">' + _w + r'<img src="assets/img/\1" alt="KGM', _html, count=1)
+    (OUT / datei).write_text(_html, "utf-8")
     return datei
 
 
