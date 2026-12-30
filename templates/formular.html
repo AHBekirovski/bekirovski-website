@@ -32,7 +32,7 @@
           <p class="wr-h">Ihre Wunschrate<span id="wr-preis"></span></p>
           <input type="hidden" name="Kaufpreis" id="wr-kp" value="">
           <label>Anzahlung<select name="Anzahlung" id="wr-anz"><option value="5">5 %</option><option value="10">10 %</option><option value="15">15 %</option><option value="20" selected>20 %</option><option value="25">25 %</option></select></label>
-          <label>Laufzeit<select name="Laufzeit" id="wr-lz"><option value="3">3 Jahre</option><option value="4">4 Jahre</option><option value="5" selected>5 Jahre</option></select></label>
+          <label>Laufzeit<select name="Laufzeit" id="wr-lz"><option value="2">25 Monate (2 Jahre)</option><option value="3">37 Monate (3 Jahre)</option><option value="4">49 Monate (4 Jahre)</option><option value="5" selected>61 Monate (5 Jahre)</option></select></label>
           <label>Schlussrate<select name="Schlussrate" id="wr-sr"><option value="1" selected>Ja, niedrigere Monatsrate</option><option value="0">Nein, voll abbezahlen</option></select></label>
           <div class="wr-erg" id="wr-erg" aria-live="polite"></div>
           <input type="hidden" name="Berechnete Rate" id="wr-rate" value="">
@@ -84,12 +84,14 @@
   let P = 0, U = 0, S = 6.77, E = '6,99';
   const eu = x => x.toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €';
   function rech() {
-    if (!P) { $('wr-erg').innerHTML = ''; return; }
+    if (!P) { $('wr-erg').innerHTML = '<p class="wr-t">Bitte oben ein Modell wählen, dann sehen Sie Ihre Rate.</p>'; return; }
     const pz = +$('wr-anz').value, tiv = S < 4;
     $('wr-lz').disabled = tiv; $('wr-sr').disabled = tiv; if (tiv) { $('wr-lz').value = '5'; $('wr-sr').value = '1'; }
     [...$('wr-anz').options].forEach(o => o.textContent = o.value + ' %  ·  ' + eu(Math.round(P * o.value) / 100));
     $('wr-sr').options[0].textContent = 'Ja, 50 %  ·  ' + eu(Math.round(U * 50) / 100) + ' am Ende';
-    const J = +$('wr-lz').value, mit = $('wr-sr').value === '1', n = J * 12 + (mit ? 1 : 0), srOk = true;
+    const mit = $('wr-sr').value === '1';
+    [...$('wr-lz').options].forEach(o => o.textContent = (o.value * 12 + (mit ? 1 : 0)) + ' Monate (' + o.value + ' Jahre)');
+    const J = +$('wr-lz').value, n = J * 12 + (mit ? 1 : 0), srOk = true;
     const anz = Math.round(P * pz) / 100, net = Math.round((P - anz) * 100) / 100, sr = mit ? Math.round(U * 50) / 100 : 0;
     const k = mit ? n - 1 : n, i = S / 1200;
     const rate = Math.round((net * Math.pow(1 + i, 0.52) - sr / Math.pow(1 + i, n)) / ((1 - Math.pow(1 + i, -k)) / i) * 100) / 100;
@@ -98,11 +100,15 @@
     $('wr-erg').innerHTML = '<p class="wr-r">ca. ' + eu(rate) + '<small> mtl.</small></p><p class="wr-t">Beispielrechnung: Fahrzeugpreis ' + eu(P) + ', Anzahlung ' + eu(anz) + ', Nettodarlehensbetrag ' + eu(net) + ', Laufzeit ' + n + ' Monate, ' + k + ' Monatsraten à ' + eu(rate) + (mit ? ' und eine Schlussrate von ' + eu(sr) : '') + ', Gesamtbetrag ' + eu(ges) + ', gebundener Sollzins ' + String(S).replace('.', ',') + ' % p. a., effektiver Jahreszins ' + E + ' %. Darlehensgeber: Creditplus Bank AG, Augustenstraße 7, 70178 Stuttgart. Bonität vorausgesetzt.' + (tiv ? ' Die 2,99-%-Sonderfinanzierung gilt mit 61 Monaten Laufzeit und Schlussrate.' : '') + '</p><p class="uk-w">Achtung! Kreditaufnahme kostet Geld.</p>';
   }
   ['wr-anz', 'wr-lz', 'wr-sr'].forEach(x => $(x).addEventListener('change', rech));
-  const wr = on => { wunsch = on; $('f-wr').hidden = !on; rech(); sum(); };
+  const MAP = {};
+  document.querySelectorAll('[data-w]').forEach(a => { const m = a.dataset.m; if (m && !MAP[m]) MAP[m] = a; });
+  const lade = a => { P = +a.dataset.p; U = +a.dataset.u; S = parseFloat(a.dataset.s.replace(',', '.')); E = a.dataset.e; $('wr-kp').value = a.dataset.w; $('wr-preis').textContent = ' · Kaufpreis ' + a.dataset.w; };
+  const wr = on => { wunsch = on; $('f-wr').hidden = !on; if (on && !P && MAP[$('fmod').value]) lade(MAP[$('fmod').value]); rech(); sum(); };
+  $('fmod').addEventListener('change', e => { if (MAP[e.target.value]) lade(MAP[e.target.value]); else { P = 0; $('wr-preis').textContent = ''; } rech(); });
   $('fart').addEventListener('change', e => wr(/Finanzierung|Leasing/.test(e.target.value)));
   document.addEventListener('click', e => { const a = e.target.closest('[data-w]'); if (!a) return;
-    $('fart').value = 'Finanzierung'; $('wr-kp').value = a.dataset.w; $('wr-preis').textContent = ' · Kaufpreis ' + a.dataset.w;
-    P = +a.dataset.p; U = +a.dataset.u; S = parseFloat(a.dataset.s.replace(',', '.')); E = a.dataset.e; wr(true); });
+    $('fart').value = 'Finanzierung'; lade(a); wr(true); });
+  wr(/Finanzierung|Leasing/.test($('fart').value));
   tage();
 }
 </script>
