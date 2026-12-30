@@ -62,8 +62,8 @@
   "meta_pixel": ""
  },
  "formular": {
-  "ziel": "",
-  "schluessel": "",
+  "ziel": "https://api.web3forms.com/submit",
+  "schluessel": "5edd845a-6706-488a-8737-b39cdc8f3831",
   "email": "bekirovski@bekirovski.de"
  }
 }
