@@ -107,7 +107,9 @@
   $('fmod').addEventListener('change', e => { if (MAP[e.target.value]) lade(MAP[e.target.value]); else { P = 0; $('wr-preis').textContent = ''; } rech(); });
   $('fart').addEventListener('change', e => wr(/Finanzierung|Leasing/.test(e.target.value)));
   document.addEventListener('click', e => { const a = e.target.closest('[data-w]'); if (!a) return;
-    $('fart').value = 'Finanzierung'; lade(a); wr(true); });
+    e.preventDefault(); $('fart').value = 'Finanzierung'; lade(a); wr(true);
+    const n = document.querySelector('nav.top'), y = $('f-wr').getBoundingClientRect().top + scrollY - (n ? n.offsetHeight : 0) - 12;
+    scrollTo({top: y, behavior: 'smooth'}); history.replaceState(null, '', '#probefahrt'); });
   wr(/Finanzierung|Leasing/.test($('fart').value));
   tage();
 }
