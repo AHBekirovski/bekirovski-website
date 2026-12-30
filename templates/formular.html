@@ -86,7 +86,7 @@
   function rech() {
     if (!P) { $('wr-erg').innerHTML = '<p class="wr-t">Bitte oben ein Modell wählen, dann sehen Sie Ihre Rate.</p>'; return; }
     const pz = +$('wr-anz').value, tiv = S < 4;
-    $('wr-lz').disabled = tiv; $('wr-sr').disabled = tiv; if (tiv) { $('wr-lz').value = '5'; $('wr-sr').value = '1'; }
+    $('wr-lz').disabled = false; $('wr-sr').disabled = false;
     [...$('wr-anz').options].forEach(o => o.textContent = o.value + ' %  ·  ' + eu(Math.round(P * o.value) / 100));
     $('wr-sr').options[0].textContent = 'Ja, 50 %  ·  ' + eu(Math.round(U * 50) / 100) + ' am Ende';
     const mit = $('wr-sr').value === '1';
@@ -97,7 +97,7 @@
     const rate = Math.round((net * Math.pow(1 + i, 0.52) - sr / Math.pow(1 + i, n)) / ((1 - Math.pow(1 + i, -k)) / i) * 100) / 100;
     const ges = Math.round((k * rate + sr) * 100) / 100;
     $('wr-rate').value = eu(rate) + ' mtl.';
-    $('wr-erg').innerHTML = '<p class="wr-r">ca. ' + eu(rate) + '<small> mtl.</small></p><p class="wr-t">Beispielrechnung: Fahrzeugpreis ' + eu(P) + ', Anzahlung ' + eu(anz) + ', Nettodarlehensbetrag ' + eu(net) + ', Laufzeit ' + n + ' Monate, ' + k + ' Monatsraten à ' + eu(rate) + (mit ? ' und eine Schlussrate von ' + eu(sr) : '') + ', Gesamtbetrag ' + eu(ges) + ', gebundener Sollzins ' + String(S).replace('.', ',') + ' % p. a., effektiver Jahreszins ' + E + ' %. Darlehensgeber: Creditplus Bank AG, Augustenstraße 7, 70178 Stuttgart. Bonität vorausgesetzt.' + (tiv ? ' Die 2,99-%-Sonderfinanzierung gilt mit 61 Monaten Laufzeit und Schlussrate.' : '') + '</p><p class="uk-w">Achtung! Kreditaufnahme kostet Geld.</p>';
+    $('wr-erg').innerHTML = '<p class="wr-r">ca. ' + eu(rate) + '<small> mtl.</small></p><p class="wr-t">Beispielrechnung: Fahrzeugpreis ' + eu(P) + ', Anzahlung ' + eu(anz) + ', Nettodarlehensbetrag ' + eu(net) + ', Laufzeit ' + n + ' Monate, ' + k + ' Monatsraten à ' + eu(rate) + (mit ? ' und eine Schlussrate von ' + eu(sr) : '') + ', Gesamtbetrag ' + eu(ges) + ', gebundener Sollzins ' + String(S).replace('.', ',') + ' % p. a., effektiver Jahreszins ' + E + ' %. Darlehensgeber: Creditplus Bank AG, Augustenstraße 7, 70178 Stuttgart. Bonität vorausgesetzt.' + (tiv ? ' Die 2,99-%-Sonderfinanzierung gilt für alle Tivoli-Modelle und alle Laufzeiten.' : '') + '</p><p class="uk-w">Achtung! Kreditaufnahme kostet Geld.</p>';
   }
   ['wr-anz', 'wr-lz', 'wr-sr'].forEach(x => $(x).addEventListener('change', rech));
   const MAP = {};
