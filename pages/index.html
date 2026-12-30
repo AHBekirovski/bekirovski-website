@@ -66,23 +66,23 @@ t.forEach(b=>b.addEventListener('click',()=>{t.forEach(x=>x.setAttribute('aria-s
     <form class="ab-rr" id="rr" novalidate>
       <p class="ab-k">Lieber persönlich?</p>
       <h2>Wir rufen Sie zurück</h2>
-      <label>Name*<input name="Name" required autocomplete="name"></label>
+      <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><label>Name*<input name="Name" required autocomplete="name"></label>
       <label>Telefon*<input name="Telefon" required type="tel" inputmode="tel" autocomplete="tel" placeholder="z. B. 0171 1234567"></label>
       <label>Thema<select name="Thema"><option>Neuwagen und Angebote</option><option>Finanzierung oder Leasing</option><option>Inzahlungnahme</option><option>Gewerbekunde</option><option>Sonstiges</option></select></label>
       <div class="ab-z" data-name="Rückruf"><span>Wann passt es Ihnen?</span><button type="button" class="on">So bald wie möglich</button><button type="button">Vormittag</button><button type="button">Nachmittag</button></div>
       <p class="ab-e" id="rr-e" role="alert"></p>
       <button class="btn p" type="submit">Rückruf anfordern</button>
-      <p class="env">Wir rufen Sie zu Ihrer Wunschzeit zurück. Mit dem Absenden öffnet sich Ihr E-Mail-Programm mit Ihren Angaben. Hinweise in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      <p class="env">Wir rufen Sie zu Ihrer Wunschzeit zurück. Hinweise in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
     </form>
   </div>
 </section>
 <script>
 {const f=document.getElementById('rr');let z='So bald wie möglich';
 f.querySelectorAll('.ab-z button').forEach(b=>b.onclick=()=>{f.querySelectorAll('.ab-z button').forEach(x=>x.classList.toggle('on',x===b));z=b.textContent;});
-f.addEventListener('submit',e=>{e.preventDefault();const n=f.Name.value.trim(),t=f.Telefon.value.trim(),E=document.getElementById('rr-e');
+f.addEventListener('submit',e=>{e.preventDefault();if(f.website.value)return;const n=f.Name.value.trim(),t=f.Telefon.value.trim(),E=document.getElementById('rr-e');
  if(!n||t.replace(/\D/g,'').length<6){E.textContent='Bitte Name und Telefonnummer angeben.';return}E.textContent='';
  const body='Rückrufwunsch über bekirovski.de\n\nName: '+n+'\nTelefon: '+t+'\nThema: '+f.Thema.value+'\nWann: '+z;
- location.href='mailto:bekirovski@bekirovski.de?subject='+encodeURIComponent('Rückruf: '+n+' – '+f.Thema.value)+'&body='+encodeURIComponent(body);});}
+ bkSenden('Rückruf: '+n+' – '+f.Thema.value,body,E).then(r=>{if(r==='ok')f.querySelector('[type=submit]').disabled=true;});});}
 </script>
 
 <section class="band light gw" id="gepruft">
@@ -157,7 +157,7 @@ f.addEventListener('submit',e=>{e.preventDefault();const n=f.Name.value.trim(),t
             <label>PLZ<input name="PLZ" inputmode="numeric" autocomplete="postal-code" maxlength="5"></label>
           </div>
           <div class="iz-sum" id="iz-sum"></div>
-          <p class="env">Mit dem Absenden öffnet sich Ihr E-Mail-Programm mit Ihren Angaben. Fotos Ihres Fahrzeugs können Sie dort direkt anhängen. Hinweise zum Datenschutz finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+          <p class="env">Fotos Ihres Fahrzeugs können Sie uns nach unserer Rückmeldung schicken. Hinweise zum Datenschutz finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
         </fieldset>
 
         <p class="iz-err" id="iz-err" role="alert"></p>
@@ -194,7 +194,7 @@ zur.addEventListener('click',()=>{s--;zeig()});
 f.addEventListener('submit',e=>{e.preventDefault();const m=ok(4);if(m){E.textContent=m;return}
  const body='Anfrage Inzahlungnahme / Ankauf über bekirovski.de\n\n'+daten().map(([k,v])=>k+': '+v).join('\n');
  const d=Object.fromEntries(daten());
- location.href='mailto:bekirovski@bekirovski.de?subject='+encodeURIComponent('Inzahlungnahme: '+d['Marke']+' '+d['Modell']+', EZ '+d['EZ-Monat']+'/'+d['EZ-Jahr'])+'&body='+encodeURIComponent(body)});
+ bkSenden('Inzahlungnahme: '+d['Marke']+' '+d['Modell']+', EZ '+d['EZ-Monat']+'/'+d['EZ-Jahr'],body,E).then(r=>{if(r==='ok')document.getElementById('iz-go').disabled=true;})});
 }}
 </script>
 

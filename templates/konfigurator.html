@@ -26,7 +26,7 @@
           <label>E-Mail<input id="k-mail" type="email"></label>
           <label>Nachricht<textarea id="k-msg" rows="3"></textarea></label>
           <div class="row"><button class="btn g" type="submit" data-art="Angebot anfordern">Angebot anfordern</button><button class="btn s" type="submit" data-art="Unverbindlich reservieren">Unverbindlich reservieren</button></div>
-          <p class="env">Unverbindlich und kostenlos. Ihre Anfrage öffnet Ihr E-Mail-Programm mit der fertigen Konfiguration. Wir melden uns persönlich mit Ihrem Angebot. Eine Reservierung bestätigen wir Ihnen schriftlich.</p>
+          <p class="env">Unverbindlich und kostenlos. Ihre Konfiguration wird mitgesendet. Wir melden uns persönlich mit Ihrem Angebot. Eine Reservierung bestätigen wir Ihnen schriftlich.</p>
         </form>
       </aside>
     </div>
@@ -107,7 +107,7 @@ $('k-druck').addEventListener('click',function(){
 var art='Angebot anfordern'; document.querySelectorAll('#k-form button').forEach(function(b){b.addEventListener('click',function(){art=b.dataset.art})});
 $('k-form').addEventListener('submit',function(e){e.preventDefault();
   var body='Anfrage: '+art+'\n\nKonfiguration:\n- '+S.liste.join('\n- ')+'\nSumme: '+eur(S.summe)+'\n\nName: '+$('k-name').value+'\nTelefon: '+$('k-tel').value+'\nE-Mail: '+$('k-mail').value+'\n\n'+$('k-msg').value;
-  location.href='mailto:bekirovski@bekirovski.de?subject='+encodeURIComponent(art+': '+D.modell+' '+L().name)+'&body='+encodeURIComponent(body);});
+  var m=$('k-ok');if(!m){m=document.createElement('p');m.id='k-ok';m.setAttribute('role','status');$('k-form').appendChild(m);}bkSenden(art+': '+D.modell+' '+L().name,body,m);});
 $('k-stand').textContent='Preise und Ausstattung: '+D.stand+'. Unverbindliche Preisempfehlung des Herstellers zzgl. unserer Überführung von '+eur(UF)+'. Die Zulassung inkl. Wunschkennzeichen übernehmen wir auf Wunsch für '+eur(ZL)+'. Änderungen und Irrtümer vorbehalten. Alle Angebote freibleibend.';
 var q=new URLSearchParams(location.search).get('linie'); if(q&&D.linien.some(function(l){return l.id===q})) S.linie=q;
 render();

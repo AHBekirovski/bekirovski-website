@@ -895,3 +895,5 @@ em.rtk small.rtz{display:block;font-size:11.5px;font-weight:500;color:#5e5b7a}
 @media(max-width:900px){.ab-in{grid-template-columns:1fr}.ab-st{grid-template-columns:1fr}}
 .ab-st{grid-template-columns:1fr;gap:18px;margin-bottom:26px}.ab-st span{font-size:15px}.ab-st strong{font-size:17px;margin-bottom:2px}
 .ab-an{display:flex;flex-direction:column}.ab-an .btn{align-self:flex-start}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.bk-ok{color:#1d6b3a;font-weight:600}.bk-err{color:#b3261e;font-weight:600}

@@ -12,6 +12,8 @@
 <meta property="og:image" content="{{og_bild}}">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="assets/css/site.css?v={{version}}">
+<script>window.BK_FORM = {{form_cfg}};</script>
+<script src="assets/js/senden.js?v={{version}}"></script>
 <script type="application/ld+json">{{schema}}</script>
 </head>
 <body>
@@ -42,9 +44,10 @@
   const f = document.getElementById('f');
   if (f) f.addEventListener('submit', e => {
     e.preventDefault();
-    const d = new FormData(f), body = [...d.entries()].map(([k, v]) => k + ': ' + v).join('\n');
-    location.href = 'mailto:{{email}}?subject=' + encodeURIComponent('Terminanfrage über bekirovski.de') + '&body=' + encodeURIComponent(body);
-    document.getElementById('ok').textContent = 'Danke. Ihr E-Mail-Programm öffnet sich mit Ihrer Terminanfrage. Wir bestätigen den Termin persönlich. Alternativ erreichen Sie uns unter {{telefon}}.';
+    if (f.website && f.website.value) return;
+    const d = new FormData(f), body = [...d.entries()].filter(([k]) => k !== 'website').map(([k, v]) => k + ': ' + v).join('\n');
+    const go = document.getElementById('bk-go'); if (go) go.disabled = true;
+    bkSenden('Terminanfrage über bekirovski.de', body, document.getElementById('ok')).then(r => { if (go) go.disabled = r === 'ok'; if (r === 'ok') f.reset && 0; });
   });
 }
 </script>

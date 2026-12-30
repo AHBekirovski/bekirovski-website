@@ -282,7 +282,7 @@ def seite(datei, titel, beschreibung, inhalt, bild="assets/img/torres.jpg"):
         "draft": "" if site["live"] else '<div class="draft">Vorschau – diese Seite ist noch nicht offiziell gestartet</div>',
         "nav": nav, "probefahrt": buchung or "#probefahrt", "schema": schema,
         "jahr": max(2027, datetime.date.today().year), "inhalt": inhalt,
-        "version": VERSION, "social": social_html, "consent_cfg": json.dumps(site.get("consent", {"vorschau": True})),
+        "version": VERSION, "social": social_html, "consent_cfg": json.dumps(site.get("consent", {"vorschau": True})), "form_cfg": json.dumps(site.get("formular", {})),
     })
     _html = fill(T("base.html"), data)
     # Korea-Wimpel einheitlich auf allen großen Fahrzeugbildern (wie Karten und Inserate)
