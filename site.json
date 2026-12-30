@@ -54,5 +54,11 @@
   "Facebook": "https://www.facebook.com/profile.php?id=61598037004448",
   "YouTube": "",
   "TikTok": ""
+ },
+ "consent": {
+  "vorschau": true,
+  "ga4": "",
+  "google_ads": "",
+  "meta_pixel": ""
  }
 }
