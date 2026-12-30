@@ -857,3 +857,19 @@ em.rtk small.rtz{display:block;font-size:11.5px;font-weight:500;color:#5e5b7a}
 .cks-b{display:flex;flex-direction:column;gap:8px;min-width:220px}.cks-b .btn{width:100%;justify-content:center}
 .cks-b .btn.s{background:#fff;color:#2F2C4D;border-color:#fff}
 @media(max-width:800px){.cks-in{flex-direction:column;align-items:stretch;padding:14px}.cks-t p{font-size:12px}}
+/* Filterleiste mitlaufend, Blättern auf dem Handy */
+.finder .fhead{position:sticky;top:62px;z-index:15;background:#fff;padding:12px 0;margin-bottom:12px;border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.finder .fhead.st{border-bottom-color:var(--line);box-shadow:0 8px 16px -12px rgba(36,34,60,.35)}
+.ftabs button{font-size:15px;padding:11px 18px;min-height:46px}
+.ftabs button:hover{border-color:var(--ink2)}
+.fnav{display:none}
+@media(max-width:800px){
+ .finder .fhead{top:58px;padding:8px 0}.finder .fhead h2{font-size:20px}
+ .fnav{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 22px}
+ .fnav[hidden]{display:none}
+ .fnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink2);background:#fff;color:var(--ink2);font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+ .fnav button:disabled{opacity:.3;cursor:default}
+ .fn-d{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:60%}
+ .fn-d i{width:8px;height:8px;border-radius:50%;background:#d6d3e3}.fn-d i.on{background:#C1A46E;width:20px;border-radius:4px}
+}
+@media(max-width:800px){.finder .fhead{margin-left:calc(-1*max(5vw,16px));margin-right:calc(-1*max(5vw,16px));padding-left:max(5vw,16px);padding-right:max(5vw,16px)}.finder .fhead.st h2{display:none}.ftabs button{font-size:14px;padding:9px 15px;min-height:42px}}
