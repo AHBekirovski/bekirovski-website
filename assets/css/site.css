@@ -834,3 +834,6 @@ em.rtk small.rtz{display:block;font-size:11.5px;font-weight:500;color:#5e5b7a}
 .uk-top.gr .uk-logo img{height:16px!important}.uk-top.gr .uk-logo img:first-child{height:22px!important}.uk-top.gr .uk-logo i{height:20px}
 .uk-top.gr .siegel{width:66px!important;padding:9px 0 16px!important}
 .uk-top.gr .siegel b{font-size:9px!important}
+/* Finanzierungsbeispiel direkt in der Karte */
+.uk-z{font-size:10.5px;line-height:1.42;color:#55526e;margin:6px 0 0}
+.fbsp-k{font-size:11px;color:#6a6788;margin:22px 2px 6px;padding-top:12px;border-top:1px solid #e4e2ee}

@@ -162,14 +162,16 @@ UK_NOMAD = [
     dict(name="Torres EVX Nomad", sub="Vollelektrisch, Metallic ohne Aufpreis", bild="torres-evx.jpg", ziel="angebot-torres-evx-nomad.html", kat="suv elektro nomad", termin="Torres EVX",
          chips=["503 km Reichweite", "Wärmepumpe", "360°-Kamera"], flag="Kurzfristig lieferbar", fv=2, li=0),
 ]
+import re as _re
+FBSP = {int(n): _re.sub(r"<[^>]+>", "", t).strip() for n, t in _re.findall(r'<sup>(\d+)</sup>(.*?)</p>', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", "finanzierungsbeispiel.html"), encoding="utf-8").read())}
 def _uk(d):
     r = d.get("rate")
     if r:
         _tiv = d["name"].startswith("Tivoli")
         _eff, _soll = ("2,99", "2,95") if _tiv else ("6,99", "6,77")
         _net = _eur(round(d["preis"] * 0.8, 2)).replace(" €", "") if False else f'{d["preis"]*0.8:,.2f}'.replace(",", "X").replace(".", ",").replace("X", ".") + " €"
-    rate = (f'<p class="uk-r"><span>ab</span> {r[0]}<small> mtl.<sup>{r[1]}</sup></small></p>'
-            f'<p class="uk-z"><b>Eff. Jahreszins {_eff} %</b> · Sollzins {_soll} % p. a. (gebunden) · Nettodarlehensbetrag {_net} · 61 Monate · 20 % Anzahlung · Schlussrate · Creditplus Bank AG</p>'
+    rate = (f'<p class="uk-r"><span>ab</span> {r[0]}<small> mtl.</small></p>'
+            f'<p class="uk-z">{FBSP.get(r[1], "")} Darlehensgeber: Creditplus Bank AG, Augustenstraße 7, 70178 Stuttgart. Bonität vorausgesetzt.</p>'
             f'<p class="uk-w">Achtung! Kreditaufnahme kostet Geld.</p>'
             if r else '<p class="uk-r uk-r0">Angebot auf Anfrage</p><p class="uk-rz">Gewerbefinanzierung und Leasing</p>')
     uf = d.get("uf") or 0
@@ -184,7 +186,7 @@ def _uk(d):
             f'<ul class="uk-c">{"".join(f"<li>{esc(x)}</li>" for x in d.get("chips", [])[:3])}</ul>'
             f'<div class="uk-p">{rate}<p class="uk-k">{preis}</p></div>'
             f'<div class="uk-a"><a class="btn s" href="#probefahrt" data-m="{esc(d.get("termin", d["name"]))}">Termin</a><a class="btn p" href="{d["ziel"]}">{esc(d.get("cta", "Ansehen"))}</a></div>'
-            f'<p class="uk-v">{esc(d.get("v", ""))}</p></div></article>')
+            + ('' if r else f'<p class="uk-v">{esc(d.get("v", ""))}</p>') + '</div></article>')
 _uk_n = []
 for d in UK_NOMAD:
     c = FINDER_NOMAD[d["fv"]]; n, p, _, _ = c["linien"][d["li"]]
@@ -240,7 +242,7 @@ _uk_m.append(_ukx("Beratung wie Sie wollen", "Termin statt Warteschlange", "Wir 
     "#probefahrt", "Termin wählen", "suv pickup elektro hybrid zug gewerbe", _TEL))
 finder_html = ('<h3 class="fsec">Nomad-Sondermodelle <small>solange der Vorrat reicht</small></h3><div class="fcards ug">' + "".join(_uk_n) + '</div>'
                + '<h3 class="fsec" id="modelle">Alle Modelle</h3><div class="fcards ug">' + "".join(_uk_m) + '</div>'
-               + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'content','finanzierungsbeispiel.html'),encoding='utf-8').read())
+               + '<p class="fnote fbsp fbsp-k">Alle Finanzierungsbeispiele stehen direkt beim jeweiligen Angebot und sind zugleich repräsentative Beispiele nach § 17 PAngV. Die Sonderfinanzierung mit 2,99 % effektivem Jahreszins gilt für alle Tivoli-Modelle. Stand 22.12.2026.</p>')
 
 modell_namen = [a["modell"] for a in angebote] + [m["name"] for m in modelle] + ["Gebrauchtwagen"]
 buchung = site.get("buchung_url") or ""
