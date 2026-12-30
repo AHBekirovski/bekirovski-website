@@ -31,10 +31,12 @@
         <div class="full wr" id="f-wr" hidden>
           <p class="wr-h">Ihre Wunschrate<span id="wr-preis"></span></p>
           <input type="hidden" name="Kaufpreis" id="wr-kp" value="">
-          <label>Anzahlung<select name="Anzahlung" id="wr-anz"><option>0 %</option><option>10 %</option><option selected>20 %</option><option>30 %</option><option>Eigener Betrag (bitte in Nachricht)</option></select></label>
-          <label>Laufzeit<select name="Laufzeit" id="wr-lz"><option>37 Monate</option><option>49 Monate</option><option selected>61 Monate</option></select></label>
-          <label>Schlussrate<select name="Schlussrate" id="wr-sr"><option selected>Ja, niedrigere Monatsrate</option><option>Nein, voll abbezahlen</option></select></label>
-          <p class="env">Wir berechnen Ihre Wunschrate mit den aktuellen Aktionskonditionen und schicken Ihnen ein persönliches, unverbindliches Angebot. Ein Termin ist dafür nicht nötig.</p>
+          <label>Anzahlung<select name="Anzahlung" id="wr-anz"><option value="0">0 %</option><option value="10">10 %</option><option value="20" selected>20 %</option><option value="30">30 %</option><option value="40">40 %</option></select></label>
+          <label>Laufzeit<select name="Laufzeit" id="wr-lz"><option value="37">37 Monate</option><option value="49">49 Monate</option><option value="61" selected>61 Monate</option></select></label>
+          <label>Schlussrate<select name="Schlussrate" id="wr-sr"><option value="1" selected>Ja, niedrigere Monatsrate</option><option value="0">Nein, voll abbezahlen</option></select></label>
+          <div class="wr-erg" id="wr-erg" aria-live="polite"></div>
+          <input type="hidden" name="Berechnete Rate" id="wr-rate" value="">
+          <p class="env">Unverbindliche Beispielrechnung. Ihr persönliches Angebot berechnen wir mit den aktuellen Konditionen und schicken es Ihnen zu. Ein Termin ist dafür nicht nötig.</p>
         </div>
         <label class="full">Nachricht (optional)<textarea id="fmsg" name="Nachricht" rows="3"></textarea></label>
         <div class="full"><button class="btn g" type="submit" id="bk-go" disabled>Termin anfragen</button></div>
@@ -79,10 +81,28 @@
   $('bk-arten').addEventListener('click', e => { const b = e.target.closest('.bk-art'); if (!b) return; document.querySelectorAll('.bk-art').forEach(x => x.classList.toggle('on', x === b)); min = +b.dataset.min; zeiten(); });
   $('bk-tage').addEventListener('click', e => { const b = e.target.closest('.bk-tag'); if (!b) return; document.querySelectorAll('.bk-tag').forEach(x => x.classList.toggle('on', x === b)); const [y, m, d] = b.dataset.t.split('-'); tag = new Date(y, m - 1, d); zeiten(); });
   $('bk-zeiten').addEventListener('click', e => { const b = e.target.closest('.bk-zeit'); if (!b) return; document.querySelectorAll('.bk-zeit').forEach(x => x.classList.toggle('on', x === b)); zeit = b.dataset.z; sum(); if (matchMedia('(max-width:900px)').matches) $('bk-sum').scrollIntoView({behavior: 'smooth', block: 'center'}); });
-  const wr = on => { wunsch = on; $('f-wr').hidden = !on; sum(); };
+  let P = 0, U = 0, S = 6.77, E = '6,99';
+  const eu = x => x.toLocaleString('de-DE', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' €';
+  function rech() {
+    if (!P) { $('wr-erg').innerHTML = ''; return; }
+    const pz = +$('wr-anz').value, n = +$('wr-lz').value, srOk = n === 61;
+    $('wr-sr').disabled = !srOk; if (!srOk) $('wr-sr').value = '0';
+    [...$('wr-anz').options].forEach(o => o.textContent = o.value + ' %  ·  ' + eu(Math.round(P * o.value) / 100));
+    $('wr-sr').options[0].textContent = 'Ja, 50 %  ·  ' + eu(Math.round(U * 50) / 100) + ' am Ende';
+    const mit = srOk && $('wr-sr').value === '1';
+    const anz = Math.round(P * pz) / 100, net = Math.round((P - anz) * 100) / 100, sr = mit ? Math.round(U * 50) / 100 : 0;
+    const k = mit ? n - 1 : n, i = S / 1200;
+    const rate = Math.round((net * Math.pow(1 + i, 0.52) - sr / Math.pow(1 + i, n)) / ((1 - Math.pow(1 + i, -k)) / i) * 100) / 100;
+    const ges = Math.round((k * rate + sr) * 100) / 100;
+    $('wr-rate').value = eu(rate) + ' mtl.';
+    $('wr-erg').innerHTML = '<p class="wr-r">ca. ' + eu(rate) + '<small> mtl.</small></p><p class="wr-t">Beispielrechnung: Fahrzeugpreis ' + eu(P) + ', Anzahlung ' + eu(anz) + ', Nettodarlehensbetrag ' + eu(net) + ', Laufzeit ' + n + ' Monate, ' + k + ' Monatsraten à ' + eu(rate) + (mit ? ' und eine Schlussrate von ' + eu(sr) : '') + ', Gesamtbetrag ' + eu(ges) + ', gebundener Sollzins ' + String(S).replace('.', ',') + ' % p. a., effektiver Jahreszins ' + E + ' %. Darlehensgeber: Creditplus Bank AG, Augustenstraße 7, 70178 Stuttgart. Bonität vorausgesetzt.' + (srOk ? '' : ' Schlussrate nur bei 61 Monaten.') + '</p><p class="uk-w">Achtung! Kreditaufnahme kostet Geld.</p>';
+  }
+  ['wr-anz', 'wr-lz', 'wr-sr'].forEach(x => $(x).addEventListener('change', rech));
+  const wr = on => { wunsch = on; $('f-wr').hidden = !on; rech(); sum(); };
   $('fart').addEventListener('change', e => wr(/Finanzierung|Leasing/.test(e.target.value)));
   document.addEventListener('click', e => { const a = e.target.closest('[data-w]'); if (!a) return;
-    $('fart').value = 'Finanzierung'; $('wr-kp').value = a.dataset.w; $('wr-preis').textContent = ' · Kaufpreis ' + a.dataset.w; wr(true); });
+    $('fart').value = 'Finanzierung'; $('wr-kp').value = a.dataset.w; $('wr-preis').textContent = ' · Kaufpreis ' + a.dataset.w;
+    P = +a.dataset.p; U = +a.dataset.u; S = parseFloat(a.dataset.s.replace(',', '.')); E = a.dataset.e; wr(true); });
   tage();
 }
 </script>
