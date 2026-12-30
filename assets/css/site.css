@@ -837,3 +837,10 @@ em.rtk small.rtz{display:block;font-size:11.5px;font-weight:500;color:#5e5b7a}
 /* Finanzierungsbeispiel direkt in der Karte */
 .uk-z{font-size:10.5px;line-height:1.42;color:#55526e;margin:6px 0 0}
 .fbsp-k{font-size:11px;color:#6a6788;margin:22px 2px 6px;padding-top:12px;border-top:1px solid #e4e2ee}
+/* Wunschrate */
+.uk-wr{display:flex;flex-direction:column;align-items:center;margin:8px 0 0;padding:7px 10px;border:1.5px dashed #C1A46E;border-radius:8px;color:#8a6d36;font-weight:700;font-size:14px;text-decoration:none;text-align:center}
+.uk-wr small{font-weight:500;font-size:11px;color:#6a6788}
+.uk-wr:hover{background:#f8f4ea}
+.wr{background:#f8f4ea;border:1px solid #e8dcc0;border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+.wr label{display:flex;flex-direction:column;font-size:13px}
+.wr-h{margin:0;font-weight:800;color:#2F2C4D}.wr-h span{font-weight:600;color:#8a6d36}

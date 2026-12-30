@@ -173,6 +173,7 @@ def _uk(d):
     rate = (f'<p class="uk-r"><span>ab</span> {r[0]}<small> mtl.</small></p>'
             f'<p class="uk-z">{FBSP.get(r[1], "")} Darlehensgeber: Creditplus Bank AG, Augustenstraße 7, 70178 Stuttgart. Bonität vorausgesetzt.</p>'
             f'<p class="uk-w">Achtung! Kreditaufnahme kostet Geld.</p>'
+            f'<a class="uk-wr" href="#probefahrt" data-m="{esc(d.get("termin", d["name"]))}" data-w="{_eur(d["preis"])}">Wunschrate anfragen<small>Anzahlung und Laufzeit selbst wählen</small></a>'
             if r else '<p class="uk-r uk-r0">Angebot auf Anfrage</p><p class="uk-rz">Gewerbefinanzierung und Leasing</p>')
     uf = d.get("uf") or 0
     preis = f'Kaufpreis ab {_eur(d["preis"])} <small>{"(UPE " + _eur(d["preis"]-uf) + " + " + _eur(uf) + " Überführung)" if uf else "inkl. Überführung"}</small>'

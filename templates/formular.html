@@ -28,6 +28,14 @@
         <label class="full">E-Mail<input id="fmail" name="E-Mail" type="email" autocomplete="email"></label>
         <label class="full">Modell<select id="fmod" name="Modell">{{modell_optionen}}</select></label>
         <label class="full">Kauf, Finanzierung oder Leasing<select id="fart" name="Art"><option>Noch offen</option><option>Kauf</option><option>Finanzierung</option><option>Leasing</option></select></label>
+        <div class="full wr" id="f-wr" hidden>
+          <p class="wr-h">Ihre Wunschrate<span id="wr-preis"></span></p>
+          <input type="hidden" name="Kaufpreis" id="wr-kp" value="">
+          <label>Anzahlung<select name="Anzahlung" id="wr-anz"><option>0 %</option><option>10 %</option><option selected>20 %</option><option>30 %</option><option>Eigener Betrag (bitte in Nachricht)</option></select></label>
+          <label>Laufzeit<select name="Laufzeit" id="wr-lz"><option>37 Monate</option><option>49 Monate</option><option selected>61 Monate</option></select></label>
+          <label>Schlussrate<select name="Schlussrate" id="wr-sr"><option selected>Ja, niedrigere Monatsrate</option><option>Nein, voll abbezahlen</option></select></label>
+          <p class="env">Wir berechnen Ihre Wunschrate mit den aktuellen Aktionskonditionen und schicken Ihnen ein persönliches, unverbindliches Angebot. Ein Termin ist dafür nicht nötig.</p>
+        </div>
         <label class="full">Nachricht (optional)<textarea id="fmsg" name="Nachricht" rows="3"></textarea></label>
         <div class="full"><button class="btn g" type="submit" id="bk-go" disabled>Termin anfragen</button></div>
         <p class="ok" id="ok" role="status"></p>
@@ -42,7 +50,7 @@
   const ZEIT = {werk: [10, 17], sa: [10, 14]};       // Mo–Fr 10–17, Sa 10–14 Uhr
   const T = ['So','Mo','Di','Mi','Do','Fr','Sa'], M = ['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.'];
   const $ = id => document.getElementById(id);
-  let min = 60, tag = null, zeit = null;
+  let min = 60, tag = null, zeit = null, wunsch = false;
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const lang = d => T[d.getDay()] + ', ' + d.getDate() + '. ' + M[d.getMonth()] + ' ' + d.getFullYear();
   function tage() {
@@ -64,11 +72,17 @@
     $('bk-in-art').value = art.dataset.art;
     $('bk-in-zeit').value = zeit ? lang(tag) + ', ' + zeit + ' Uhr' : '';
     $('bk-sum').innerHTML = zeit ? `<b>${art.dataset.art}</b><span>${lang(tag)} · ${zeit} Uhr · ${min} Min.</span>` : `<b>${art.dataset.art}</b><span>Bitte Tag und Uhrzeit wählen.</span>`;
-    $('bk-go').disabled = !zeit;
+    $('bk-go').disabled = !zeit && !wunsch;
+    $('bk-go').textContent = wunsch && !zeit ? 'Wunschrate anfragen' : 'Termin anfragen';
+    if (wunsch && !zeit) $('bk-sum').innerHTML = '<b>Wunschrate anfragen</b><span>Termin optional – wir melden uns mit Ihrem Angebot.</span>';
   }
   $('bk-arten').addEventListener('click', e => { const b = e.target.closest('.bk-art'); if (!b) return; document.querySelectorAll('.bk-art').forEach(x => x.classList.toggle('on', x === b)); min = +b.dataset.min; zeiten(); });
   $('bk-tage').addEventListener('click', e => { const b = e.target.closest('.bk-tag'); if (!b) return; document.querySelectorAll('.bk-tag').forEach(x => x.classList.toggle('on', x === b)); const [y, m, d] = b.dataset.t.split('-'); tag = new Date(y, m - 1, d); zeiten(); });
   $('bk-zeiten').addEventListener('click', e => { const b = e.target.closest('.bk-zeit'); if (!b) return; document.querySelectorAll('.bk-zeit').forEach(x => x.classList.toggle('on', x === b)); zeit = b.dataset.z; sum(); if (matchMedia('(max-width:900px)').matches) $('bk-sum').scrollIntoView({behavior: 'smooth', block: 'center'}); });
+  const wr = on => { wunsch = on; $('f-wr').hidden = !on; sum(); };
+  $('fart').addEventListener('change', e => wr(/Finanzierung|Leasing/.test(e.target.value)));
+  document.addEventListener('click', e => { const a = e.target.closest('[data-w]'); if (!a) return;
+    $('fart').value = 'Finanzierung'; $('wr-kp').value = a.dataset.w; $('wr-preis').textContent = ' · Kaufpreis ' + a.dataset.w; wr(true); });
   tage();
 }
 </script>
