@@ -62,7 +62,7 @@ function render(){
   $('k-farben').innerHTML=l.farben.filter(function(c){return tf.indexOf(c)<0}).map(function(c){var f=D.farben[c];return '<button type="button" class="ksw'+(c===S.farbe?' on':'')+'" data-f="'+c+'" title="'+f.name+'" style="background:'+f.hex+'"></button>'}).join('');
   if(tf.indexOf(S.farbe)>=0){S.farbe=l.farben.filter(function(c){return tf.indexOf(c)<0})[0]; return render();}
   var f=D.farben[S.farbe], metSerie=serie('metallic');
-  $('k-farbname').textContent=f.name+(f.metallic?(metSerie?' – Metallic, serienmäßig':' – Metallic, '+eur(MP)):' – Uni')+' · Farbdarstellung nicht verbindlich';
+  $('k-farbname').textContent=f.name+(f.metallic?(metSerie?' – Metallic, serienmäßig':' – Metallic, '+eur(MP)):' – Uni')+' · Farbdarstellung nicht verbindlich'+(function(){var fehlt=Object.keys(D.farben).filter(function(c){return l.farben.indexOf(c)<0});return fehlt.map(function(c){var ls=D.linien.filter(function(x){return x.farben.indexOf(c)>=0}).map(function(x){return x.name});return ls.length?' · '+D.farben[c].name+' gibt es in '+(ls.length>1?'den Linien ':'der Linie ')+ls.join(', ').replace(/, ([^,]*)$/,' und $1')+'.':''}).join('')})();
   var opts=D.optionen.filter(avail), serieOpts=D.optionen.filter(function(o){return serie(o.id)});
   $('k-optionen').innerHTML=(opts.map(function(o){var miss=(o.requires||[]).filter(function(r){return !has(r)&&O(r)&&!avail(O(r))});
       var dis=miss.length?' disabled':''; return '<label'+(dis?' class="serie"':'')+'><input type="checkbox" data-o="'+o.id+'"'+(S.opt[o.id]?' checked':'')+dis+'> '+o.name+'<b>'+(o.preis?eur(o.preis):'ohne Aufpreis')+'</b></label>'}).join('')+
