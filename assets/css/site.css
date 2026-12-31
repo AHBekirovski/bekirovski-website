@@ -953,3 +953,6 @@ em.rtk small.rtz{display:block;font-size:11.5px;font-weight:500;color:#5e5b7a}
 .finder .fhead.st .kick{display:none}
 @media(max-width:800px){.band{padding-top:52px!important;padding-bottom:52px!important}.ab{padding:52px 16px!important}.finder .fhead.st h2{display:none}}
 .trust{padding-bottom:24px!important}.finder{padding-top:48px!important}
+.faqs .fq-w{max-width:1240px;margin:0 auto}.faqs .fq{max-width:none}
+.faqs .fq-l{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;align-items:start}.faqs .fq-l .fq{margin:0}
+@media(max-width:800px){.faqs .fq-l{grid-template-columns:1fr}}

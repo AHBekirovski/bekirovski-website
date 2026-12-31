@@ -268,9 +268,9 @@ buchung = site.get("buchung_url") or ""
 _fq = json.loads((ROOT / "content" / "fragen.json").read_text("utf-8"))["fragen"]
 _start = ["Ist KGM eine chinesische Marke?", "Welcher KGM darf 3,5 Tonnen ziehen?", "Wie lange ist die Garantie bei KGM?", "Kann ich kaufen, finanzieren oder leasen?", "Nehmen Sie mein altes Auto in Zahlung?", "Liefern Sie auch außerhalb der Region?", "Kann ich einen KGM probefahren?", "Kann ich bar bezahlen?"]
 _sel = [f for q in _start for f in _fq if f["frage"] == q and f.get("antwort") and not f.get("offen")]
-FAQ_START = ('<section class="band light faqs" id="fragen-start" aria-labelledby="fragen-h"><div class="fq-w"><p class="kick">Fragen und Antworten</p><h2 id="fragen-h">Häufige Fragen</h2>'
+FAQ_START = ('<section class="band light faqs" id="fragen-start" aria-labelledby="fragen-h"><div class="fq-w"><p class="kick">Fragen und Antworten</p><h2 id="fragen-h">Häufige Fragen</h2><div class="fq-l">'
     + "".join(f'<details class="fq"><summary>{esc(f["frage"])}</summary><p>{esc(f["antwort"])}</p></details>' for f in _sel)
-    + '<p class="fq-m"><a href="fragen.html">Alle Fragen und Antworten</a> · Ihre Frage ist nicht dabei? <a href="#rr">Rückruf anfordern</a> oder <a href="tel:+492133930930">02133 930930</a></p></div></section>')
+    + '</div><p class="fq-m"><a href="fragen.html">Alle Fragen und Antworten</a> · Ihre Frage ist nicht dabei? <a href="#rr">Rückruf anfordern</a> oder <a href="tel:+492133930930">02133 930930</a></p></div></section>')
 formular = fill(T("formular.html"), {
     "modell_optionen": "<option>Noch unentschlossen – bitte beraten</option>" + "".join(f"<option>{esc(n)}</option>" for n in dict.fromkeys(modell_namen)),
     "buchung_knopf": f'<p><a class="btn g" href="{esc(buchung)}">Termin online buchen</a></p>' if buchung else "",
