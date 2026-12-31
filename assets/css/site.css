@@ -937,3 +937,4 @@ em.rtk small.rtz{display:block;font-size:11.5px;font-weight:500;color:#5e5b7a}
 .kgrid .kbild.ktop{position:sticky;top:64px;z-index:5;margin:0 0 22px;box-shadow:0 10px 24px -18px rgba(36,34,60,.45)}
 .kgrid .kbild.ktop.kf img{aspect-ratio:2.6/1}
 @media(max-width:900px){.kgrid .kbild.ktop{top:58px}.kgrid .kbild.ktop.kf img{aspect-ratio:2.8/1}}
+.kbild{position:relative}.kbild figcaption{position:absolute;left:12px;bottom:8px;font-size:11px;color:#6b6884;background:rgba(255,255,255,.7);padding:2px 8px;border-radius:6px}

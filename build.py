@@ -461,6 +461,9 @@ for kp in sorted((ROOT / "content" / "konfigurator").glob("*.json")):
         if "Grand" in _l["name"]:
             _l.setdefault("bild", "musso-grand.jpg"); _l.setdefault("bildset", "musso-grand")
     kd["farbbilder"] = (ROOT / "assets" / "img" / "konf" / kd["id"]).is_dir()
+    kd["tone"] = {f"{p.parent.name}/{p.stem[:-5]}": 1 for p in (ROOT / "assets" / "img" / "konf").glob("*/*_tone.webp")}
+    for _l in kd["linien"]:
+        if "Zweifarblackierung" in json.dumps(_l, ensure_ascii=False): _l["ztone"] = True
     inhalt = T("konfigurator.html").replace("{{modell}}", esc(kd["modell"])).replace("{{daten}}", json.dumps(kd, ensure_ascii=False))
     ab = min((l["preis"] if l.get("inkl_ueberfuehrung") else l["preis"] + kd["ueberfuehrung"]) for l in kd["linien"])
     konfigs.append((kd, datei, ab))

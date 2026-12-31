@@ -5,7 +5,7 @@
     <p class="lead">In drei Schritten zu Ihrem {{modell}}. Am Ende fordern Sie Ihr persönliches Angebot an oder reservieren unverbindlich.</p>
     <div class="kgrid">
       <div>
-        <figure class="kbild ktop"><img id="k-bild" src="" alt="KGM {{modell}}"></figure>
+        <figure class="kbild ktop"><img id="k-bild" src="" alt="KGM {{modell}}"><figcaption>Abbildung zeigt aufpreispflichtige Sonderausstattung. Farbdarstellung nicht verbindlich.</figcaption></figure>
         <h2><span>1</span> Antrieb und Ausstattungslinie</h2><div id="k-linien" class="kopts"></div>
         <div id="k-high"></div>
         <p class="env" id="k-info"></p>
@@ -49,7 +49,7 @@ function avail(o){return o.linien.indexOf(S.linie)>=0}
 function has(id){return serie(id)||!!S.opt[id]}
 function endpreis(l){return l.inkl_ueberfuehrung?l.preis:l.preis+UF}
 function render(){
-  var l=L(); if(l.farben.indexOf(S.farbe)<0) S.farbe=l.farben[0]; var kb=$('k-bild'); if(kb){var set=(l.bildset||D.id), src=D.farbbilder?('assets/img/konf/'+set+'/'+S.farbe+'.webp'):('assets/img/'+(l.bild||D.bild)); if(kb.getAttribute('src')!==src){kb.onerror=function(){kb.onerror=null;kb.src='assets/img/'+(l.bild||D.bild);kb.parentNode.classList.remove('kf')}; kb.src=src;} kb.parentNode.classList.toggle('kf',!!D.farbbilder); kb.alt='KGM '+NM(l)+', '+((D.farben[S.farbe]||{}).name||'');}
+  var l=L(); if(l.farben.indexOf(S.farbe)<0) S.farbe=l.farben[0]; var kb=$('k-bild'); if(kb){var set=(l.bildset||D.id), tone=!!(S.opt.zweifarbig||l.ztone)&&(D.tone||{})[set+'/'+S.farbe], src=D.farbbilder?('assets/img/konf/'+set+'/'+S.farbe+(tone?'_tone':'')+'.webp'):('assets/img/'+(l.bild||D.bild)); if(kb.getAttribute('src')!==src){kb.onerror=function(){kb.onerror=null;kb.src='assets/img/'+(l.bild||D.bild);kb.parentNode.classList.remove('kf')}; kb.src=src;} kb.parentNode.classList.toggle('kf',!!D.farbbilder); kb.alt='KGM '+NM(l)+', '+((D.farben[S.farbe]||{}).name||'');}
   Object.keys(S.opt).forEach(function(k){var o=O(k); if(!o||!avail(o)) delete S.opt[k]});
   Object.keys(S.opt).forEach(function(k){var o=O(k); (o.requires||[]).forEach(function(r){if(!has(r)) delete S.opt[k]})});
   var html='',grp=null;
