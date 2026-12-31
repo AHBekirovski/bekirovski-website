@@ -2,6 +2,7 @@
   <div class="in">
     <p class="sub">KGM Konfigurator</p>
     <h1>{{modell}} konfigurieren</h1>
+    <figure class="kbild"><img id="k-bild" src="" alt="KGM {{modell}}"></figure>
     <p class="lead">In drei Schritten zu Ihrem {{modell}}. Am Ende fordern Sie Ihr persönliches Angebot an oder reservieren unverbindlich.</p>
     <div class="kgrid">
       <div>
@@ -47,7 +48,7 @@ function avail(o){return o.linien.indexOf(S.linie)>=0}
 function has(id){return serie(id)||!!S.opt[id]}
 function endpreis(l){return l.inkl_ueberfuehrung?l.preis:l.preis+UF}
 function render(){
-  var l=L(); if(l.farben.indexOf(S.farbe)<0) S.farbe=l.farben[0];
+  var l=L(); var kb=$('k-bild'); if(kb){var src='assets/img/'+(l.bild||D.bild); if(kb.getAttribute('src')!==src){kb.src=src;} kb.alt='KGM '+D.modell+' '+l.name;} if(l.farben.indexOf(S.farbe)<0) S.farbe=l.farben[0];
   Object.keys(S.opt).forEach(function(k){var o=O(k); if(!o||!avail(o)) delete S.opt[k]});
   Object.keys(S.opt).forEach(function(k){var o=O(k); (o.requires||[]).forEach(function(r){if(!has(r)) delete S.opt[k]})});
   var html='',grp=null;

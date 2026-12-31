@@ -58,7 +58,7 @@ RATEN = {"Tivoli Nomad": ("144,23 €", 1), "Korando Nomad": ("222,39 €", 2), 
          "Torres Hybrid Nomad": ("310,54 €", 4), "Tivoli Nomad Plus": ("158,85 €", 5), "Korando Nomad Plus": ("244,43 €", 6),
          "Torres EVX Nomad": ("308,44 €", 7)}
 RATEN_M = {"Tivoli": ("170,22 €", 8), "Korando": ("266,47 €", 9), "Torres": ("318,56 €", 10), "Actyon": ("335,23 €", 11),
-           "Torres EVX": ("389,88 €", 12), "Rexton": ("442,77 €", 13), "Musso": ("381,06 €", 14), "Musso Grand": ("394,29 €", 15), "Musso EV": ("389,88 €", 16)}
+           "Torres EVX": ("389,88 €", 12), "Rexton": ("442,77 €", 13), "Musso": ("381,06 €", 14), "Musso Grand": ("394,29 €", 15), "Musso EV": ("389,88 €", 16), "Torres EVX Cargo Van": ("363,40 €", 17)}
 def _rz(n):
     r = RATEN.get(n)
     return f'<small class="rt">oder {r[0]} mtl.<sup>{r[1]}</sup></small>' if r else ""
@@ -198,6 +198,8 @@ for d in UK_NOMAD:
     c = FINDER_NOMAD[d["fv"]]; n, p, _, _ = c["linien"][d["li"]]
     _uk_n.append(_uk(dict(d, badge="Sondermodell", preis=p, uf=c.get("ufl", {}).get(n, c.get("uf")) or 0, rate=RATEN.get(n), v=_nverb(c, n) or c["v"])))
 _TM = {"Musso Grand": "Musso", "Torres EVX Cargo Van": "Torres EVX"}
+_KGM_REIHE = ["Tivoli", "Korando", "Torres", "Torres EVX", "Torres EVX Cargo Van", "Actyon", "Musso EV", "Musso", "Musso Grand", "Rexton"]  # wie kgm.de
+FINDER_MODELLE = sorted(FINDER_MODELLE, key=lambda c: _KGM_REIHE.index(c["name"]) if c["name"] in _KGM_REIHE else 99)
 _uk_m = [_uk(dict(c, preis=c["ab"], rate=RATEN_M.get(c["name"]), termin=_TM.get(c["name"], c["name"]), cta="Konfigurieren" if c["ziel"].startswith("konfigurator") else "Anfragen")) for c in FINDER_MODELLE]
 # Service-Karten im Kartenformat: Kacheln mit allem, was der Interessent braucht
 _IC = {
@@ -445,6 +447,7 @@ for t in technik:
         f'KGM {t["name"]} beim KGM-Vertragshändler in Dormagen: technische Daten, Maße, Anhängelast, Garantie und Verbrauch. Beratungstermin vereinbaren.', inhalt, t["bild"]))
 
 # Konfiguratoren je Modell
+KONF_BILD = {"tivoli": "tivoli-nomad.jpg", "korando": "korando.jpg", "torres": "torres.jpg", "torres-evx": "torres-evx.jpg", "actyon": "actyon.jpg", "musso-ev": "mussoev.jpg", "musso": "musso.jpg", "rexton": "rexton.jpg"}
 konfigs = []
 for kp in sorted((ROOT / "content" / "konfigurator").glob("*.json")):
     kd = json.loads(kp.read_text("utf-8"))
@@ -453,20 +456,23 @@ for kp in sorted((ROOT / "content" / "konfigurator").glob("*.json")):
     if kd.get("pruefen"):
         fehler.append(f'Konfigurator {kd["id"]}: Optionszuordnung vor Livegang mit Original-Preisliste prüfen')
     datei = f'konfigurator-{kd["id"]}.html'
+    kd.setdefault("bild", KONF_BILD.get(kd["id"], "torres.jpg"))
+    for _l in kd["linien"]:
+        if "Grand" in _l["name"]: _l.setdefault("bild", "musso-grand.jpg")
     inhalt = T("konfigurator.html").replace("{{modell}}", esc(kd["modell"])).replace("{{daten}}", json.dumps(kd, ensure_ascii=False))
     ab = min((l["preis"] if l.get("inkl_ueberfuehrung") else l["preis"] + kd["ueberfuehrung"]) for l in kd["linien"])
     konfigs.append((kd, datei, ab))
     gebaut.append(seite(datei, f'KGM {kd["modell"]} konfigurieren | Autohaus Bekirovski Dormagen',
         f'KGM {kd["modell"]} online konfigurieren: Linie, Farbe und Ausstattung wählen, Endpreis inkl. Überführung sehen und Angebot beim KGM-Vertragshändler in Dormagen anfordern.', inhalt))
-reihen = ["torres-evx", "torres", "actyon", "musso-ev", "musso", "rexton", "korando", "tivoli"]
+reihen = ["tivoli", "korando", "torres", "torres-evx", "actyon", "musso-ev", "musso", "rexton"]  # Reihenfolge wie kgm.de, kleinstes Modell zuerst
 konfigs.sort(key=lambda k: reihen.index(k[0]["id"]) if k[0]["id"] in reihen else 99)
-karten = "".join(f'''<a class="mcard" href="{d}"><b>{esc(k["modell"])}</b><small>{esc(k.get("kurz", ""))}</small><span>ab {format(ab, ",").replace(",", ".")} € inkl. Überführung</span><em class="mverb">{esc(k.get("verbrauch", ""))}</em><i>Jetzt konfigurieren</i></a>''' for k, d, ab in konfigs)
+karten = "".join(f'''<a class="mcard" href="{d}"><img class="mc-i" src="assets/img/{k["bild"]}" alt="KGM {esc(k["modell"])}" loading="lazy"><b>{esc(k["modell"])}</b><small>{esc(k.get("kurz", ""))}</small><span>ab {format(ab, ",").replace(",", ".")} € inkl. Überführung</span><em class="mverb">{esc(k.get("verbrauch", ""))}</em><i>Jetzt konfigurieren</i></a>''' for k, d, ab in konfigs)
 inhalt = f'''<section class="band"><div class="in"><p class="sub">KGM Konfigurator</p><h1 style="font-size:clamp(34px,5vw,56px);margin:0 0 12px">Ihren KGM konfigurieren</h1>
 <p class="lead">Modell wählen, Ausstattung zusammenstellen, Endpreis inklusive Überführung sehen und Angebot direkt bei uns anfordern.</p>
 <div class="mcards">{karten}</div>
 <p class="env">Preise: unverbindliche Preisempfehlung der KGM Europe GmbH zzgl. unserer Überführung. Zulassung inkl. Wunschkennzeichen auf Wunsch 149 €. Torres EVX Nomad: unser Angebotspreis.</p>
 </div></section>'''
-gebaut.append(seite("konfigurator.html", "KGM Konfigurator – alle Modelle | Autohaus Bekirovski Dormagen", "Alle KGM-Modelle online konfigurieren: Torres EVX, Torres, Actyon, Musso EV, Musso, Rexton, Korando und Tivoli – mit Endpreis inkl. Überführung.", inhalt))
+gebaut.append(seite("konfigurator.html", "KGM Konfigurator – alle Modelle | Autohaus Bekirovski Dormagen", "Alle KGM-Modelle online konfigurieren: Tivoli, Korando, Torres, Torres EVX, Actyon, Musso EV, Musso und Rexton – mit Endpreis inkl. Überführung.", inhalt))
 
 # Fragen und Antworten (FAQ) – auch für Google und KI-Suche
 fdat = json.loads((ROOT / "content" / "fragen.json").read_text("utf-8"))
