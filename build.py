@@ -430,13 +430,14 @@ for t in technik:
                  "Der Konfigurator von KGM zeigt Ausstattung, Farben und die unverbindliche Preisempfehlung (UPE) des Herstellers zzgl. Überführung. Wählen Sie am Ende „Autohaus Bekirovski“ als Händler – wir melden uns mit Ihrem persönlichen Angebot.")
     knopf2 = f'<a class="btn s" href="{esc(angebot["datei"])}">Aktuelles Angebot</a>' if angebot else '<a class="btn s" href="fahrzeuge.html">Fahrzeuge im Bestand</a>'
     inhalt = f'''<section class="band"><div class="in mhero">
-  <div><p class="sub">KGM</p><h1>{esc(t["name"])}</h1><p class="lead">{esc(t["intro"])}</p>
+  <div><p class="kick">KGM Modell</p><h1>{esc(t["name"])}</h1><p class="lead">{esc(t["intro"])}</p>
   <p class="sub">Ausstattungslinien</p><ul class="lines">{"".join(f'<li><a href="{esc(t.get("konfigurator") or "https://www.kgm.de/konfigurator")}">{esc(x)}</a></li>' for x in t["linien"])}</ul>
   <div class="row" style="margin-top:28px"><a class="btn g" href="#probefahrt" data-m="{esc(t["name"])}">Termin vereinbaren</a>{konf_knopf}{knopf2}</div>
   <p class="env">{konf_text}</p></div>
   <div><img src="{esc(t["bild"])}" alt="KGM {esc(t["name"])}"></div>
 </div></section>
 <section class="band light" id="daten"><div class="in">
+  <p class="kick">Daten und Fakten</p>
   <h2>Technische Daten</h2>
   <div class="spec">{tabellen}</div>
   <h2 style="margin-top:40px">Garantie</h2><p>{esc(t["garantie"])}</p>
@@ -473,7 +474,7 @@ for kp in sorted((ROOT / "content" / "konfigurator").glob("*.json")):
 reihen = ["tivoli", "korando", "torres", "torres-evx", "actyon", "musso-ev", "musso", "rexton"]  # Reihenfolge wie kgm.de, kleinstes Modell zuerst
 konfigs.sort(key=lambda k: reihen.index(k[0]["id"]) if k[0]["id"] in reihen else 99)
 karten = "".join(f'''<a class="mcard" href="{d}"><img class="mc-i" src="assets/img/{k["bild"]}" alt="KGM {esc(k["modell"])}" loading="lazy"><b>{esc(k["modell"])}</b><small>{esc(k.get("kurz", ""))}</small><span>ab {format(ab, ",").replace(",", ".")} € inkl. Überführung</span><em class="mverb">{esc(k.get("verbrauch", ""))}</em><i>Jetzt konfigurieren</i></a>''' for k, d, ab in konfigs)
-inhalt = f'''<section class="band"><div class="in"><p class="sub">KGM Konfigurator</p><h1 style="font-size:clamp(34px,5vw,56px);margin:0 0 12px">Ihren KGM konfigurieren</h1>
+inhalt = f'''<section class="band"><div class="in"><p class="kick">KGM Konfigurator</p><h1>Ihren KGM konfigurieren</h1>
 <p class="lead">Modell wählen, Ausstattung zusammenstellen, Endpreis inklusive Überführung sehen und Angebot direkt bei uns anfordern.</p>
 <div class="mcards">{karten}</div>
 <p class="env">Preise: unverbindliche Preisempfehlung der KGM Europe GmbH zzgl. unserer Überführung. Zulassung inkl. Wunschkennzeichen auf Wunsch 149 €. Torres EVX Nomad: unser Angebotspreis.</p>
@@ -500,7 +501,7 @@ if fragen:
     faq_schema = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": f["frage"], "acceptedAnswer": {"@type": "Answer",
          "text": f["antwort"] + (" " + f["verbrauch"] if f.get("verbrauch") else "")}} for f in fragen]}, ensure_ascii=False)
-    inhalt = (f'<section class="band"><div class="in text faq"><h1>Fragen und Antworten</h1>'
+    inhalt = (f'<section class="band"><div class="in text faq"><p class="kick">Service</p><h1>Fragen und Antworten</h1>'
               f'<p class="sub">Alles Wichtige zu KGM und zum Autohaus Bekirovski in Dormagen.</p>{"".join(teile)}</div></section>'
               f'<script type="application/ld+json">{faq_schema}</script>{formular}')
     gebaut.append(seite("fragen.html", "Fragen und Antworten zu KGM | Autohaus Bekirovski Dormagen",

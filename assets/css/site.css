@@ -948,7 +948,7 @@ em.rtk small.rtz{display:block;font-size:11.5px;font-weight:500;color:#5e5b7a}
 .band{padding-top:72px!important;padding-bottom:72px!important}
 .ab{padding:72px max(5vw,16px)!important}.ab h2{font-size:clamp(24px,2.4vw,30px)!important}.ab-k{letter-spacing:.14em;font-size:12px}
 .finder{padding-top:72px!important}
-#team{background:#fff}#gepruft{background:#f4f3f8}#finanzierung{background:#fff}#neubau{background:#f4f3f8}#probefahrt{background:#fff}.faqs{background:#f4f3f8!important}
+#team{background:#fff}#gepruft{background:#f4f3f8}#finanzierung{background:#fff}#neubau{background:#f4f3f8}.faqs{background:#f4f3f8!important}
 .ab{background:#f4f3f8}
 .finder .fhead.st .kick{display:none}
 @media(max-width:800px){.band{padding-top:52px!important;padding-bottom:52px!important}.ab{padding:52px 16px!important}.finder .fhead.st h2{display:none}}
@@ -956,3 +956,13 @@ em.rtk small.rtz{display:block;font-size:11.5px;font-weight:500;color:#5e5b7a}
 .faqs .fq-w{max-width:1240px;margin:0 auto}.faqs .fq{max-width:none}
 .faqs .fq-l{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;align-items:start}.faqs .fq-l .fq{margin:0}
 @media(max-width:800px){.faqs .fq-l{grid-template-columns:1fr}}
+/* Unterseiten im gleichen Lesebild wie die Startseite */
+body>section:first-of-type:not(.hero) h1,.band .mhero h1,.offer h1,.kfg h1,.sb-info h1{font-size:clamp(32px,4vw,48px)!important;line-height:1.1;font-weight:700;letter-spacing:-.015em;margin:0 0 14px}
+body>section.band:not(.dark):not(.dark2):not(.offer):not(.hero):nth-of-type(even){background:#f4f3f8}
+body>section.band:not(.dark):not(.dark2):not(.offer):not(.hero):nth-of-type(odd){background:#fff}
+.trust{background:#fff!important}
+.band .in.text h2,.band .in>h2,.band .in>div>h2{font-size:clamp(26px,2.8vw,34px)}
+.offer .kick{color:#C1A46E}
+body>section#probefahrt:nth-of-type(odd){background:#fff}body>section#probefahrt:nth-of-type(even){background:#f4f3f8}
+body:is(:has(>section.offer:first-of-type),:has(>section.hero:first-of-type)):not(:has(#finder))>section.band:not(.offer):not(.hero):nth-of-type(even),body:is(:has(>section.offer:first-of-type),:has(>section.hero:first-of-type)):not(:has(#finder))>section#probefahrt:nth-of-type(even){background:#fff}
+body:is(:has(>section.offer:first-of-type),:has(>section.hero:first-of-type)):not(:has(#finder))>section.band:not(.offer):not(.hero):nth-of-type(odd),body:is(:has(>section.offer:first-of-type),:has(>section.hero:first-of-type)):not(:has(#finder))>section#probefahrt:nth-of-type(odd){background:#f4f3f8}
