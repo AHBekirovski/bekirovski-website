@@ -1005,3 +1005,5 @@ body:is(:has(>section.offer:first-of-type),:has(>section.hero:first-of-type)):no
 @media(max-width:800px){.iz.zu .iz-auf{display:inline-flex;margin-top:14px;width:100%;justify-content:center}.iz.zu>*:not(.iz-kopf),.iz.zu .iz-steps{display:none!important}}
 .tel-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#25213a;color:#fff;padding:12px 20px;border-radius:10px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9999}
 .tel-toast.an{opacity:1;transform:translate(-50%,0)}
+.ukx-tel{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+.ukx-tel:hover{color:#c9a96a;text-decoration-color:#c9a96a}
