@@ -203,6 +203,8 @@ FINDER_MODELLE = sorted(FINDER_MODELLE, key=lambda c: _KGM_REIHE.index(c["name"]
 _uk_m = [_uk(dict(c, preis=c["ab"], rate=RATEN_M.get(c["name"]), termin=_TM.get(c["name"], c["name"]), cta="Konfigurieren" if c["ziel"].startswith("konfigurator") else "Anfragen")) for c in FINDER_MODELLE]
 # Service-Karten im Kartenformat: Kacheln mit allem, was der Interessent braucht
 _IC = {
+ "telefon": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+ "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
  "rate": '<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"/>',
  "tausch": '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
  "zulassung": '<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 12h10"/>',
@@ -506,6 +508,28 @@ if fragen:
               f'<script type="application/ld+json">{faq_schema}</script>{formular}')
     gebaut.append(seite("fragen.html", "Fragen und Antworten zu KGM | Autohaus Bekirovski Dormagen",
         "Ist KGM chinesisch? Welcher KGM zieht 3,5 t? Was kostet der Torres EVX? Antworten vom KGM-Vertragshändler in Dormagen.", inhalt))
+
+# Kontaktseite
+_maps = "https://www.google.com/maps/search/?api=1&query=" + "Autohaus+Bekirovski+GmbH+Emdener+Str.+13+41540+Dormagen"
+_kwege = [
+    ("telefon", "Anrufen", esc(site["telefon"]), f'tel:{site["telefon_link"]}', "Mo–Fr 10–17, Sa 10–14 Uhr"),
+    ("mail", "E-Mail", esc(site["email"]), f'mailto:{site["email"]}', "Für Anfragen und Unterlagen"),
+    ("kalender", "Termin vereinbaren", "Vor Ort, per Video oder Telefon", "index.html#probefahrt", "Beratung nur nach Termin"),
+    ("tausch", "Rückruf anfordern", "Wir melden uns zu Ihrer Wunschzeit", "index.html#rr", "Name und Telefonnummer genügen"),
+]
+_kk = "".join(f'<a class="kw" href="{h}"><span class="kw-i">{_ico(i)}</span><b>{t}</b><span>{u}</span><small>{z}</small></a>' for i, t, u, h, z in _kwege)
+inhalt = f'''<section class="band"><div class="in"><p class="kick">Kontakt</p><h1>So erreichen Sie uns</h1>
+<p class="lead">Persönlich, telefonisch oder per Video – wählen Sie, was für Sie am bequemsten ist.</p>
+<div class="kwege">{_kk}</div></div></section>
+<section class="band"><div class="in kadr"><div><p class="kick">Anfahrt</p><h2>Autohaus Bekirovski GmbH</h2>
+<p class="lead">{esc(site["strasse"])}<br>{esc(site["plz"])} {esc(site["ort"])}</p>
+<p>Gewerbegebiet Top West, zwischen Köln, Düsseldorf und Neuss.</p>
+<p><a class="btn g" href="{_maps}" target="_blank" rel="noopener">Route planen</a></p></div>
+<div><p class="kick">Öffnungszeiten</p><h2>Beratung nach Termin</h2><p class="lead">{esc(site["oeffnungszeiten"])}</p>
+<p class="env">Damit wir uns Zeit nur für Sie nehmen können, beraten wir ausschließlich nach Terminvereinbarung.</p></div></div></section>
+{formular}'''
+gebaut.append(seite("kontakt.html", "Kontakt | Autohaus Bekirovski Dormagen – KGM Vertragshändler",
+    "Kontakt zum KGM-Vertragshändler in Dormagen: Telefon 02133 930930, E-Mail, Rückruf, Termin und Anfahrt Emdener Str. 13.", inhalt))
 
 # Fehlerseite (nicht in die Sitemap)
 seite("404.html", "Seite nicht gefunden | Autohaus Bekirovski Dormagen", "Diese Seite gibt es nicht mehr.",

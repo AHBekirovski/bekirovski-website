@@ -992,3 +992,14 @@ body:is(:has(>section.offer:first-of-type),:has(>section.hero:first-of-type)):no
  .faqs .fq summary{padding:13px 44px 13px 14px;font-size:15px}
  .ab-an,.ab-rr{padding:20px}
 }
+/* Kontaktseite */
+.kwege{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.kw{display:flex;flex-direction:column;gap:4px;padding:22px;border:1px solid #e3e1ea;border-radius:14px;background:#fff;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+.kw:hover{border-color:#b89a5e;transform:translateY(-2px)}
+.kw-i{width:40px;height:40px;border-radius:50%;background:#f4f3f8;display:grid;place-items:center;color:#a8874a;margin-bottom:8px}
+.kw-i svg{width:20px;height:20px}
+.kw b{font-size:17px}.kw span{font-size:15px}.kw small{font-size:13px;color:#6b6880}
+.kadr{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+@media(max-width:800px){.kwege{grid-template-columns:1fr 1fr;gap:10px}.kw{padding:14px}.kw b{font-size:15px}.kw span{font-size:13px;word-break:break-word}.kadr{grid-template-columns:1fr;gap:28px}}
+.iz-auf{display:none}
+@media(max-width:800px){.iz.zu .iz-auf{display:inline-flex;margin-top:14px;width:100%;justify-content:center}.iz.zu>*:not(.iz-kopf),.iz.zu .iz-steps{display:none!important}}

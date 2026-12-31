@@ -139,6 +139,7 @@ f.addEventListener('submit',e=>{e.preventDefault();if(f.website.value)return;con
       <div class="iz-kopf">
         <h3>Was ist Ihr Auto wert?</h3>
         <p>In vier Schritten zu Ihrer Inzahlungnahme-Anfrage. Wir bewerten Ihr Fahrzeug nach DAT und melden uns persönlich bei Ihnen.</p>
+        <button type="button" class="btn g iz-auf">Jetzt Fahrzeug bewerten lassen</button>
         <ol class="iz-steps" aria-label="Fortschritt"><li class="on">Fahrzeug</li><li>Zustand</li><li>Vorhaben</li><li>Kontakt</li></ol>
       </div>
       <form class="iz-form" id="iz" novalidate>
@@ -305,6 +306,9 @@ document.querySelectorAll('#cp-rechner,[data-cp]').forEach(function(a){a.addEven
     window.open(this.href,'cprechner','width=732,height=840,toolbar=0,scrollbars=1,location=0,status=0,menubar=0,resizable=1,noopener'); }
 });});
 </script>
+<script>(function(){var z=document.getElementById('inzahlungnahme');if(!z||!matchMedia('(max-width:800px)').matches)return;z.classList.add('zu');function auf(){z.classList.remove('zu')}
+z.querySelector('.iz-auf').addEventListener('click',auf);document.querySelectorAll('a[href="#inzahlungnahme"]').forEach(function(a){a.addEventListener('click',auf)});if(location.hash=='#inzahlungnahme')auf()})();</script>
+
   </div>
 </section>
 
