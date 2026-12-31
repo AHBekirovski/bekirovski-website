@@ -247,6 +247,14 @@ finder_html = ('<h3 class="fsec">Nomad-Sondermodelle <small>solange der Vorrat r
 
 modell_namen = [a["modell"] for a in angebote] + [m["name"] for m in modelle] + ["Gebrauchtwagen"]
 buchung = site.get("buchung_url") or ""
+
+# Häufige Fragen auf der Startseite: Auswahl aus content/fragen.json (gleiche freigegebene Antworten)
+_fq = json.loads((ROOT / "content" / "fragen.json").read_text("utf-8"))["fragen"]
+_start = ["Ist KGM eine chinesische Marke?", "Welcher KGM darf 3,5 Tonnen ziehen?", "Wie lange ist die Garantie bei KGM?", "Kann ich kaufen, finanzieren oder leasen?", "Nehmen Sie mein altes Auto in Zahlung?", "Liefern Sie auch außerhalb der Region?", "Kann ich einen KGM probefahren?", "Kann ich bar bezahlen?"]
+_sel = [f for q in _start for f in _fq if f["frage"] == q and f.get("antwort") and not f.get("offen")]
+FAQ_START = ('<section class="band light faqs" id="fragen-start" aria-labelledby="fragen-h"><div class="fq-w"><h2 id="fragen-h">Häufige Fragen</h2>'
+    + "".join(f'<details class="fq"><summary>{esc(f["frage"])}</summary><p>{esc(f["antwort"])}</p></details>' for f in _sel)
+    + '<p class="fq-m"><a href="fragen.html">Alle Fragen und Antworten</a> · Ihre Frage ist nicht dabei? <a href="#rr">Rückruf anfordern</a> oder <a href="tel:+492133930930">02133 930930</a></p></div></section>')
 formular = fill(T("formular.html"), {
     "modell_optionen": "<option>Noch unentschlossen – bitte beraten</option>" + "".join(f"<option>{esc(n)}</option>" for n in dict.fromkeys(modell_namen)),
     "buchung_knopf": f'<p><a class="btn g" href="{esc(buchung)}">Termin online buchen</a></p>' if buchung else "",
@@ -350,7 +358,7 @@ for p in sorted((ROOT / "pages").glob("*.html")):
     body = re.sub(r"\{\{bild:([a-z0-9-]+)\}\}", _bild, body)
     body = body.replace("{{finder}}", finder_html)
     body = body.replace("{{bestand_teaser}}", B.teaser_html(fahrzeuge)).replace("{{bestand}}", B.liste_html(fahrzeuge)).replace("{{bestand_gw}}", B.liste_html(fahrzeuge, nur_gw=True))
-    body = body.replace("{{modelle}}", modell_html).replace("{{formular}}", formular)
+    body = body.replace("{{modelle}}", modell_html).replace("{{formular}}", formular).replace("{{faq_start}}", FAQ_START)
     gebaut.append(seite(p.name, meta.get("titel", site["firma"]), meta.get("beschreibung", ""), body))
 
 # Angebots-Landingpages

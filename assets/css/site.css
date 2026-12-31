@@ -897,3 +897,13 @@ em.rtk small.rtz{display:block;font-size:11.5px;font-weight:500;color:#5e5b7a}
 .ab-an{display:flex;flex-direction:column}.ab-an .btn{align-self:flex-start}
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 .bk-ok{color:#1d6b3a;font-weight:600}.bk-err{color:#b3261e;font-weight:600}
+/* Häufige Fragen */
+.faqs .fq-w{max-width:860px;margin:0 auto}
+.faqs h2{margin:0 0 20px}
+.fq{border:1px solid #e3e1ec;border-radius:12px;background:#fff;margin-bottom:10px}
+.fq summary{list-style:none;cursor:pointer;padding:16px 48px 16px 18px;font-weight:600;font-size:16px;position:relative;color:#24223c}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:24px;color:#C1A46E;font-weight:400}
+.fq[open] summary::after{content:"–"}
+.fq p{margin:0;padding:0 18px 16px;color:#4a4763;line-height:1.55;font-size:15px}
+.fq-m{margin:18px 0 0;font-size:15px}.fq-m a{color:#8a6d33;font-weight:600}
