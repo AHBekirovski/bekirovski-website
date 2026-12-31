@@ -38,6 +38,12 @@
   </div>
 </section>
 
+<script>{const g=document.getElementById('alle-modelle'),btn=document.querySelector('.mod-auf');
+window.bkModAuf=()=>{if(!g||!g.classList.contains('zu'))return;g.classList.remove('zu');btn&&(btn.parentNode.hidden=true,btn.setAttribute('aria-expanded','true'));const n=g.nextElementSibling;n&&n.upd&&n.upd();};
+btn&&btn.addEventListener('click',()=>{bkModAuf();g.querySelector('a,button')?.focus({preventScroll:true});});
+document.querySelectorAll('.ftabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.f)bkModAuf();},true));
+document.querySelectorAll('.mleiste .mk').forEach(a=>a.addEventListener('click',()=>{const k=document.querySelector(a.getAttribute('href'));if(k&&g&&g.contains(k))bkModAuf();},true));
+if(/^#(modelle|m-)/.test(location.hash)&&g&&g.querySelector(location.hash))bkModAuf();if(location.hash==='#modelle')bkModAuf();}</script>
 <script>
 {const t=document.querySelectorAll('.ftabs button'),c=document.querySelectorAll('.fcard');
 t.forEach(b=>b.addEventListener('click',()=>{t.forEach(x=>x.setAttribute('aria-selected',x===b));const f=b.dataset.f;c.forEach(k=>k.hidden=f&&!k.dataset.k.split(' ').includes(f));document.querySelectorAll('#fcards .fcards').forEach(g=>{const leer=![...g.children].some(x=>!x.hidden);g.hidden=leer;g.previousElementSibling.hidden=leer;const n=g.nextElementSibling;if(n&&(n.classList.contains('fbsp')||n.classList.contains('fnav')))n.hidden=leer;if(n&&n.classList.contains('fnav')){g.scrollLeft=0;n.upd&&n.upd();}});const top=document.getElementById('fcards').getBoundingClientRect().top+scrollY-document.querySelector('.fhead').offsetHeight-90;if(scrollY>top)scrollTo({top,behavior:'smooth'});}));}

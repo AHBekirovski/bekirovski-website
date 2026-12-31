@@ -1034,3 +1034,5 @@ h1,h2,h3{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
 @media(max-width:800px){.uk-ek{grid-template-columns:repeat(2,1fr)}}
 .uk-lager{display:block;margin-top:10px;padding:9px 12px;border-radius:9px;background:#eef6ee;color:#1f5130;font-size:13.5px;text-decoration:none;border:1px solid #cfe5d2}
 .uk-lager b{color:#16442a}.uk-lager:hover{border-color:#1f5130}
+#fcards .fcards.zu,#fcards .fcards.zu+.fnav{display:none!important}
+.mod-auf-w{text-align:center;margin:8px 0 28px}.mod-auf{min-width:280px}

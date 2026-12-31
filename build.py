@@ -275,7 +275,8 @@ _cars = {"@context": "https://schema.org", "@type": "ItemList", "name": "KGM Neu
         "offers": {"@type": "Offer", "price": k["preis"], "priceCurrency": "EUR", "seller": {"@type": "AutoDealer", "name": site["firma"]}}}} for i, k in enumerate(KACHELN)]}
 leiste_html = f'<script type="application/ld+json">{json.dumps(_cars, ensure_ascii=False)}</script>' + leiste_html
 finder_html = (leiste_html + '<h3 class="fsec">Nomad-Sondermodelle <small>solange der Vorrat reicht</small></h3><div class="fcards ug">' + "".join(_uk_n) + '</div>'
-               + '<h3 class="fsec" id="modelle">Alle Modelle</h3><div class="fcards ug">' + "".join(_uk_m) + '</div>'
+               + '<h3 class="fsec" id="modelle">Alle Modelle</h3><div class="fcards ug zu" id="alle-modelle">' + "".join(_uk_m) + '</div>'
+               + '<p class="mod-auf-w"><button type="button" class="btn s mod-auf" aria-controls="alle-modelle" aria-expanded="false">Alle ' + str(sum(1 for x in _uk_m if 'class="fcard uk"' in x)) + ' KGM-Modelle mit Rate anzeigen</button></p>'
                + '<p class="fnote fbsp fbsp-k">Alle Finanzierungsbeispiele stehen direkt beim jeweiligen Angebot und sind zugleich repräsentative Beispiele nach § 17 PAngV. Die Sonderfinanzierung mit 2,99 % effektivem Jahreszins gilt für alle Tivoli-Modelle. Stand 22.12.2026.</p>')
 
 modell_namen = [a["modell"] for a in angebote] + [m["name"] for m in modelle] + ["Gebrauchtwagen"]
