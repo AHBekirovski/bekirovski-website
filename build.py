@@ -263,6 +263,11 @@ _kach = "".join(
 leiste_html = ('<div class="mleiste" aria-label="Alle Modelle auf einen Blick"><button type="button" class="ml-b ml-p" aria-label="Zurück">&#8249;</button>'
     f'<div class="ml-s">{_kach}</div><button type="button" class="ml-b ml-n" aria-label="Weiter">&#8250;</button></div>'
     '<p class="ml-h">* Finanzierungsbeispiel mit allen Angaben beim jeweiligen Angebot unten. Achtung! Kreditaufnahme kostet Geld.</p>')
+_cars = {"@context": "https://schema.org", "@type": "ItemList", "name": "KGM Neuwagen beim Autohaus Bekirovski",
+    "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {"@type": "Car", "name": "KGM " + k["name"], "brand": {"@type": "Brand", "name": "KGM"},
+        "image": site["domain"] + "/assets/img/" + k["bild"], "url": site["domain"] + "/#" + k["id"], "itemCondition": "https://schema.org/NewCondition",
+        "offers": {"@type": "Offer", "price": k["preis"], "priceCurrency": "EUR", "seller": {"@type": "AutoDealer", "name": site["firma"]}}}} for i, k in enumerate(KACHELN)]}
+leiste_html = f'<script type="application/ld+json">{json.dumps(_cars, ensure_ascii=False)}</script>' + leiste_html
 finder_html = (leiste_html + '<h3 class="fsec">Nomad-Sondermodelle <small>solange der Vorrat reicht</small></h3><div class="fcards ug">' + "".join(_uk_n) + '</div>'
                + '<h3 class="fsec" id="modelle">Alle Modelle</h3><div class="fcards ug">' + "".join(_uk_m) + '</div>'
                + '<p class="fnote fbsp fbsp-k">Alle Finanzierungsbeispiele stehen direkt beim jeweiligen Angebot und sind zugleich repräsentative Beispiele nach § 17 PAngV. Die Sonderfinanzierung mit 2,99 % effektivem Jahreszins gilt für alle Tivoli-Modelle. Stand 22.12.2026.</p>')
@@ -303,7 +308,7 @@ _ICON = {
  "YouTube": '<svg viewBox="0 0 24 24" width="24" height="22" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>',
  "TikTok": '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16.6 3c.4 2 1.6 3.4 3.6 3.6v3a7 7 0 0 1-3.6-1.1v6.3A5.8 5.8 0 1 1 10.8 9v3.1a2.8 2.8 0 1 0 2.8 2.8V3z"/></svg>',
 }
-social_html = "".join((f'<a href="{esc(u)}" target="_blank" rel="noopener" aria-label="{esc(n)}">{_ICON[n]}</a>' if u else f'<span class="bald" title="{esc(n)} – folgt in Kürze" aria-label="{esc(n)} folgt in Kürze">{_ICON[n]}</span>') for n, u in site.get("social", {}).items() if n in _ICON)
+social_html = "".join((f'<a href="{esc(u)}" target="_blank" rel="noopener" aria-label="{esc(n)}">{_ICON[n]}</a>' if u else f'<span class="bald" role="img" title="{esc(n)} – folgt in Kürze" aria-label="{esc(n)} folgt in Kürze">{_ICON[n]}</span>') for n, u in site.get("social", {}).items() if n in _ICON)
 social_html = f'<div class="social"><h3>Folgen Sie uns</h3><div class="soc-i">{social_html}</div></div>' if social_html else ""
 
 
@@ -318,7 +323,7 @@ def seite(datei, titel, beschreibung, inhalt, bild="assets/img/torres.jpg"):
         "draft": "" if site["live"] else '<div class="draft">Vorschau – diese Seite ist noch nicht offiziell gestartet</div>',
         "nav": nav, "probefahrt": buchung or "#probefahrt", "schema": schema,
         "jahr": max(2027, datetime.date.today().year), "inhalt": inhalt,
-        "version": VERSION, "social": social_html, "consent_cfg": json.dumps(site.get("consent", {"vorschau": True})), "form_cfg": json.dumps(site.get("formular", {})),
+        "version": VERSION, "social": social_html, "staedte_links": " · ".join(f'<a href="{x["datei"]}">{esc(x["ueberschrift"].replace("Ihr KGM-Händler für ","").rstrip("."))}</a>' for x in staedte) + " · Dormagen", "consent_cfg": json.dumps(site.get("consent", {"vorschau": True})), "form_cfg": json.dumps(site.get("formular", {})),
     })
     _html = fill(T("base.html"), data)
     # Korea-Wimpel einheitlich auf allen großen Fahrzeugbildern (wie Karten und Inserate)
@@ -420,7 +425,7 @@ for a in angebote:
 for s in staedte:
     inhalt = fill(T("stadt.html"), {
         "ueberschrift": esc(s["ueberschrift"]), "einleitung": esc(s["einleitung"]),
-        "anfahrt": esc(s.get("anfahrt", "")), "text": textblock(s.get("text", [])), "formular": formular,
+        "anfahrt": esc(s.get("anfahrt", "")), "text": ("".join(f"<h2>{esc(h)}</h2><p>{p}</p>" for h, p in s.get("text", [])) if s.get("html") else textblock(s.get("text", []))), "formular": formular,
     })
     gebaut.append(seite(s["datei"], s["titel"], s["beschreibung"], inhalt))
 
@@ -546,6 +551,41 @@ seite("404.html", "Seite nicht gefunden | Autohaus Bekirovski Dormagen", "Diese 
 (OUT / "robots.txt").write_text(
     f'User-agent: *\nAllow: /\nSitemap: {site["domain"]}/sitemap.xml\n' if site["live"] else "User-agent: *\nDisallow: /\n", "utf-8")
 heute = datetime.date.today().isoformat()
+_llm_modelle = "\n".join(f"- KGM {k['name']}: Kaufpreis ab {_eur(k['preis'])}" for k in KACHELN)
+_llm_orte = ", ".join(x["ueberschrift"].replace("Ihr KGM-Händler für ", "").rstrip(".") for x in staedte)
+(OUT / "llms.txt").write_text(f"""# {site['firma']}
+
+> KGM-Vertragshändler (früher SsangYong) in Dormagen zwischen Köln und Düsseldorf. Inhabergeführt, Geschäftsführer Bajram Bekirovski. Neuwagen aller KGM-Modelle, Gebrauchtwagen „Bekirovski Geprüft“, Inzahlungnahme nach DAT, Finanzierung und Leasing, bundesweite Auslieferung auf Wunsch.
+
+## Kontakt
+- Adresse: {site['strasse']}, {site['plz']} {site['ort']}
+- Telefon: {site['telefon']}
+- E-Mail: {site['email']}
+- Öffnungszeiten: {site['oeffnungszeiten']}
+- Website: {site['domain']}
+
+## Modelle und Preise
+{_llm_modelle}
+
+Alle Preise inkl. 19 % MwSt. und Überführung, zzgl. Zulassung. Finanzierung und Leasing mit repräsentativen Beispielen auf der Website; Verbrauchs- und CO₂-Werte beim jeweiligen Modell.
+
+## Leistungen
+- Beratung vor Ort, per Video oder Telefon, nur nach Terminvereinbarung
+- Probefahrt, Finanzierung, Leasing, Inzahlungnahme nach DAT, Zulassung
+- Pick-ups und SUVs mit bis zu 3,5 t Anhängelast (Rexton, Musso)
+- Elektro: Torres EVX, Musso EV
+- Bargeldlose Zahlung, Angebot und Vertrag per E-Mail
+
+## Einzugsgebiet
+{_llm_orte}, Dormagen und bundesweit
+
+## Wichtige Seiten
+- [Modelle und Angebote]({site['domain']}/#finder)
+- [Konfigurator]({site['domain']}/konfigurator.html)
+- [Gebrauchtwagen]({site['domain']}/gebrauchtwagen.html)
+- [Fragen und Antworten]({site['domain']}/fragen.html)
+- [Kontakt]({site['domain']}/kontakt.html)
+""", "utf-8")
 (OUT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f'  <url><loc>{site["domain"]}/{"" if d == "index.html" else d}</loc><lastmod>{heute}</lastmod></url>\n' for d in gebaut)

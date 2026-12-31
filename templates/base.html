@@ -17,24 +17,27 @@
 <script type="application/ld+json">{{schema}}</script>
 </head>
 <body>
-{{draft}}
-<nav class="top">
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header>{{draft}}
+<nav class="top" aria-label="Hauptnavigation">
   <a class="logo" href="index.html" aria-label="Startseite"><img class="w" src="assets/img/wort-dunkel.png" alt="Bekirovski"><i></i><img src="assets/img/kgm-dunkel.png" alt="KGM"></a>
   <ul>{{nav}}</ul>
   <a class="btn g cta" href="{{probefahrt}}">Termin</a>
   <details class="bk-menu"><summary aria-label="Menü öffnen">Menü</summary><ul>{{nav}}</ul></details>
 </nav>
-
+</header>
+<main id="inhalt">
 {{inhalt}}
+</main>
 
 <footer id="kontakt">
   <div class="in">
     <div><h3>{{firma}}</h3><p>{{zusatz}}<br>{{strasse}}<br>{{plz}} {{ort}}</p></div>
     <div><h3>Kontakt</h3><p>Telefon <a href="tel:{{telefon_link}}">{{telefon}}</a><br><a href="mailto:{{email}}">{{email}}</a></p></div>
     <div><h3>Öffnungszeiten</h3><p>{{oeffnungszeiten}}</p></div>
-    <div><h3>Wir sind für Sie da in</h3><p><a href="kgm-haendler-koeln.html">Köln</a> · <a href="kgm-haendler-duesseldorf.html">Düsseldorf</a> · <a href="kgm-haendler-neuss.html">Neuss</a> · Dormagen</p>{{social}}</div>
+    <div><h3>Wir sind für Sie da in</h3><p>{{staedte_links}}</p>{{social}}</div>
   </div>
-  <div class="bot"><span>© {{jahr}} {{firma}}</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="#" class="ck-open">Cookie-Einstellungen</a></div>
+  <div class="bot"><span>© {{jahr}} {{firma}}</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="barrierefreiheit.html">Barrierefreiheit</a><a href="#" class="ck-open">Cookie-Einstellungen</a></div>
 </footer>
 <div class="mbar"><a class="btn g" href="{{probefahrt}}">Termin vereinbaren</a><a class="btn d" href="tel:{{telefon_link}}">Anrufen</a></div>
 <script>
@@ -53,6 +56,7 @@
 </script>
 <script>window.BK_CONSENT = {{consent_cfg}};</script>
 <script src="assets/js/consent.js?v={{version}}"></script>
+<script>document.querySelectorAll(".gw-grid,.prom,.dg-steps,.people,.ml-s,.fcards").forEach(function(e){if(e.scrollWidth>e.clientWidth+2){e.tabIndex=0;if(!/^(OL|UL)$/.test(e.tagName))e.setAttribute("role","region");e.setAttribute("aria-label","Wischbereich")}})</script>
 <script src="assets/js/tel.js?v={{version}}"></script>
 </body>
 </html>
