@@ -966,3 +966,29 @@ body>section.band:not(.dark):not(.dark2):not(.offer):not(.hero):nth-of-type(odd)
 body>section#probefahrt:nth-of-type(odd){background:#fff}body>section#probefahrt:nth-of-type(even){background:#f4f3f8}
 body:is(:has(>section.offer:first-of-type),:has(>section.hero:first-of-type)):not(:has(#finder))>section.band:not(.offer):not(.hero):nth-of-type(even),body:is(:has(>section.offer:first-of-type),:has(>section.hero:first-of-type)):not(:has(#finder))>section#probefahrt:nth-of-type(even){background:#fff}
 body:is(:has(>section.offer:first-of-type),:has(>section.hero:first-of-type)):not(:has(#finder))>section.band:not(.offer):not(.hero):nth-of-type(odd),body:is(:has(>section.offer:first-of-type),:has(>section.hero:first-of-type)):not(:has(#finder))>section#probefahrt:nth-of-type(odd){background:#f4f3f8}
+/* ===== Mobile: kompakt, wischen statt scrollen ===== */
+.nb-bild img{width:100%;height:auto;aspect-ratio:1720/323}
+@media(max-width:800px){
+ /* Vorteile 2x2 kompakt */
+ .trust{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;padding:18px 16px 8px!important}
+ .trust>*{padding:12px 0 0!important;margin:0!important}
+ .trust b{font-size:16px}.trust span{font-size:13px;line-height:1.35}
+ .finder{padding-top:36px!important}
+ /* Wisch-Reihen */
+ .gw-grid,.prom,.dg-steps,.people{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .gw-grid::-webkit-scrollbar,.prom::-webkit-scrollbar,.dg-steps::-webkit-scrollbar,.people::-webkit-scrollbar{display:none}
+ .gw-grid>*,.dg-steps>*{flex:0 0 84%;scroll-snap-align:start}
+ .prom>*{flex:0 0 72%;scroll-snap-align:start}
+ .people>*{flex:0 0 48%;scroll-snap-align:start;margin:0}
+ .people img{aspect-ratio:4/5;object-fit:cover;width:100%;height:auto}
+ .wisch-h{display:block;font-size:12px;color:#8a6d33;font-weight:600;margin:8px 0 0}
+ /* Termin: Beratungsart 2x2, Uhrzeiten 4 je Zeile */
+ .bk-arten{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+ .bk-art{padding:12px!important}.bk-art small,.bk-art span{font-size:12px}
+ .band .lead{font-size:16px}
+}
+.wisch-h{display:none}
+@media(max-width:800px){.bk-zeiten{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important}.bk-zeiten button{padding:10px 0!important;font-size:14px}
+ .faqs .fq summary{padding:13px 44px 13px 14px;font-size:15px}
+ .ab-an,.ab-rr{padding:20px}
+}
