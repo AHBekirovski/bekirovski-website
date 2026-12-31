@@ -56,7 +56,7 @@
   "TikTok": ""
  },
  "consent": {
-  "vorschau": true,
+  "vorschau": false,
   "ga4": "",
   "google_ads": "",
   "meta_pixel": ""
