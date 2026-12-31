@@ -1027,3 +1027,10 @@ main>section.offer .kick{color:#76592a}
 .text p,.text li{overflow-wrap:anywhere}
 h1,h2,h3{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
 .hero>div>small{display:block;text-align:inherit;margin-top:14px}
+[hidden]{display:none!important}
+.uk-ek{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:8px 0 10px;padding:0}
+.uk-ek div{background:#f4f3f8;border-radius:8px;padding:7px 8px}
+.uk-ek dt{font-size:11px;color:#5d5a72;line-height:1.2}.uk-ek dd{margin:2px 0 0;font-size:13px;font-weight:700;color:#25213a;white-space:nowrap}
+@media(max-width:800px){.uk-ek{grid-template-columns:repeat(2,1fr)}}
+.uk-lager{display:block;margin-top:10px;padding:9px 12px;border-radius:9px;background:#eef6ee;color:#1f5130;font-size:13.5px;text-decoration:none;border:1px solid #cfe5d2}
+.uk-lager b{color:#16442a}.uk-lager:hover{border-color:#1f5130}

@@ -165,13 +165,19 @@ UK_NOMAD = [
 import re as _re
 FBSP = {int(n): _re.sub(r"<[^>]+>", "", t).strip() for n, t in _re.findall(r'<sup>(\d+)</sup>(.*?)</p>', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", "finanzierungsbeispiel.html"), encoding="utf-8").read())}
 KACHELN = []
+def _eckdaten(t):
+    g = lambda p: (re.search(p, t) or [None, None])[1]
+    w = [("Anzahlung", g(r"Anzahlung ([\d.,]+ €)")), ("Laufzeit", (g(r"Laufzeit (\d+) Monate") or "") and g(r"Laufzeit (\d+) Monate") + " Monate"),
+         ("Schlussrate", g(r"Schlussrate von ([\d.,]+ €)")), ("Eff. Jahreszins", g(r"effektiver Jahreszins ([\d,]+ ?%)"))]
+    if not all(v for _, v in w): return ""
+    return '<dl class="uk-ek">' + "".join(f"<div><dt>{a}</dt><dd>{esc(v)}</dd></div>" for a, v in w) + "</dl>"
 def _uk(d):
     r = d.get("rate")
     if r:
         _tiv = d["name"].startswith("Tivoli")
         _eff, _soll = ("2,99", "2,95") if _tiv else ("6,99", "6,77")
         _net = _eur(round(d["preis"] * 0.8, 2)).replace(" €", "") if False else f'{d["preis"]*0.8:,.2f}'.replace(",", "X").replace(".", ",").replace("X", ".") + " €"
-    rate = (f'<p class="uk-r"><span>ab</span> {r[0]}<small> mtl.</small></p>'
+    rate = (f'<p class="uk-r"><span>ab</span> {r[0]}<small> mtl.</small></p>{_eckdaten(FBSP.get(r[1], ""))}'
             f'<p class="uk-z">{FBSP.get(r[1], "")} Darlehensgeber: Creditplus Bank AG, Augustenstraße 7, 70178 Stuttgart. Bonität vorausgesetzt.</p>'
             f'<p class="uk-w">Achtung! Kreditaufnahme kostet Geld.</p>'
             f'<a class="uk-wr" href="#probefahrt" data-m="{esc(d.get("termin", d["name"]))}" data-w="{_eur(d["preis"])}" data-p="{d["preis"]}" data-u="{d["preis"]-(d.get("uf") or 0)}" data-s="{_soll}" data-e="{_eff}">Wunschrate berechnen<small>Anzahlung und Laufzeit selbst wählen</small></a>'
@@ -190,7 +196,7 @@ def _uk(d):
             f'<img src="assets/img/{d["bild"]}" alt="KGM {esc(d["name"])}" loading="lazy">{badge}{flag}</a>'
             f'<div class="uk-b0"><h4><a href="{d["ziel"]}">{esc(d["name"])}</a></h4><p class="uk-s">{esc(d["sub"])}</p>'
             f'<ul class="uk-c">{"".join(f"<li>{esc(x)}</li>" for x in d.get("chips", [])[:3])}</ul>'
-            f'<div class="uk-p">{rate}<p class="uk-k">{preis}</p></div>'
+            f'<div class="uk-p">{rate}<p class="uk-k">{preis}</p><!--LAGER:{d["name"]}--></div>'
             f'<div class="uk-a"><a class="btn s" href="#probefahrt" data-m="{esc(d.get("termin", d["name"]))}">Termin</a><a class="btn p" href="{d["ziel"]}">{esc(d.get("cta", "Ansehen"))}</a></div>'
             + '</div></article>')
 _uk_n = []
@@ -390,6 +396,16 @@ for p in sorted((ROOT / "pages").glob("*.html")):
         return (f'<a class="pic" href="angebot-{m.group(1)}.html"><img src="assets/img/{m.group(1)}.jpg" alt="KGM {m.group(1).replace("-", " ").title()}"></a>') if f.exists() else ""
     body = re.sub(r"\{\{bild:([a-z0-9-]+)\}\}", _bild, body)
     body = body.replace("{{finder}}", finder_html)
+    _namen = sorted({k["name"] for k in KACHELN}, key=len, reverse=True)
+    _lager = {}
+    for _f in fahrzeuge:
+        if not _f["neu"] or not _f["gesamt"]: continue
+        _t = _f["titel"].removeprefix("KGM ").strip()
+        _n = next((n for n in _namen if _t == n or _t.startswith(n + " ")), None)
+        if _n: _lager.setdefault(_n, []).append(_f["gesamt"])
+    for _n in _namen:
+        _v = _lager.get(_n)
+        body = body.replace(f"<!--LAGER:{_n}-->", (f'<a class="uk-lager" href="fahrzeuge.html"><b>Sofort verfügbar:</b> {len(_v)} {"Fahrzeug" if len(_v) == 1 else "Fahrzeuge"} ab {B.eur(min(_v))} inkl. Überführung</a>') if _v else "")
     body = body.replace("{{bestand_teaser}}", B.teaser_html(fahrzeuge)).replace("{{bestand}}", B.liste_html(fahrzeuge)).replace("{{bestand_gw}}", B.liste_html(fahrzeuge, nur_gw=True))
     body = body.replace("{{modelle}}", modell_html).replace("{{formular}}", formular).replace("{{faq_start}}", FAQ_START)
     gebaut.append(seite(p.name, meta.get("titel", site["firma"]), meta.get("beschreibung", ""), body))
@@ -523,7 +539,7 @@ _maps = "https://www.google.com/maps/search/?api=1&query=" + "Autohaus+Bekirovsk
 _kwege = [
     ("telefon", "Anrufen", esc(site["telefon"]), f'tel:{site["telefon_link"]}', "Mo–Fr 10–17, Sa 10–14 Uhr"),
     ("mail", "E-Mail", esc(site["email"]), f'mailto:{site["email"]}', "Für Anfragen und Unterlagen"),
-    ("kalender", "Termin vereinbaren", "Vor Ort, per Video oder Telefon", "index.html#probefahrt", "Beratung nur nach Termin"),
+    ("kalender", "Termin vereinbaren", "Vor Ort, per Video oder Telefon", "index.html#probefahrt", "Ohne Wartezeit, mit Zeit für Sie"),
     ("tausch", "Rückruf anfordern", "Wir melden uns zu Ihrer Wunschzeit", "index.html#rr", "Name und Telefonnummer genügen"),
 ]
 _kk = "".join(f'<a class="kw" href="{h}"><span class="kw-i">{_ico(i)}</span><b>{t}</b><span>{u}</span><small>{z}</small></a>' for i, t, u, h, z in _kwege)
@@ -534,8 +550,8 @@ inhalt = f'''<section class="band"><div class="in"><p class="kick">Kontakt</p><h
 <p class="lead">{esc(site["strasse"])}<br>{esc(site["plz"])} {esc(site["ort"])}</p>
 <p>Gewerbegebiet Top West, zwischen Köln, Düsseldorf und Neuss.</p>
 <p><a class="btn g" href="{_maps}" target="_blank" rel="noopener">Route planen</a></p></div>
-<div><p class="kick">Öffnungszeiten</p><h2>Beratung nach Termin</h2><p class="lead">{esc(site["oeffnungszeiten"])}</p>
-<p class="env">Damit wir uns Zeit nur für Sie nehmen können, beraten wir ausschließlich nach Terminvereinbarung.</p></div></div></section>
+<div><p class="kick">Öffnungszeiten</p><h2>Beratung ohne Wartezeit</h2><p class="lead">{esc(site["oeffnungszeiten"])}</p>
+<p class="env">Persönliche Beratung ohne Wartezeit: Mit Termin nehmen wir uns Zeit nur für Sie – und Ihr Wunschmodell steht bereit.</p></div></div></section>
 {formular}'''
 gebaut.append(seite("kontakt.html", "Kontakt | Autohaus Bekirovski Dormagen – KGM Vertragshändler",
     "Kontakt zum KGM-Vertragshändler in Dormagen: Telefon 02133 930930, E-Mail, Rückruf, Termin und Anfahrt Emdener Str. 13.", inhalt))
@@ -570,7 +586,7 @@ _llm_orte = ", ".join(x["ueberschrift"].replace("Ihr KGM-Händler für ", "").rs
 Alle Preise inkl. 19 % MwSt. und Überführung, zzgl. Zulassung. Finanzierung und Leasing mit repräsentativen Beispielen auf der Website; Verbrauchs- und CO₂-Werte beim jeweiligen Modell.
 
 ## Leistungen
-- Beratung vor Ort, per Video oder Telefon, nur nach Terminvereinbarung
+- Beratung vor Ort, per Video oder Telefon nach Terminvereinbarung, ohne Wartezeit
 - Probefahrt, Finanzierung, Leasing, Inzahlungnahme nach DAT, Zulassung
 - Pick-ups und SUVs mit bis zu 3,5 t Anhängelast (Rexton, Musso)
 - Elektro: Torres EVX, Musso EV

@@ -240,6 +240,6 @@ def teaser_html(fz, n=4):
             gesehen.add(f["modell"]); wahl.append(f)
     if not wahl:
         return ""
-    return (f'<section class="band light sb-teaser"><div class="in"><span class="eyebrow">Aus unserem Bestand</span>'
-            f'<h2>Aktuelle Angebote</h2><div class="fcards ug">{"".join(karte(f) for f in wahl[:n])}</div>'
+    return (f'<section class="band light sb-teaser"><div class="in"><p class="kick">Aus unserem Bestand – sofort verfügbar</p>'
+            f'<h2>Lager-Sonderpreise</h2><p class="lead">Bestands- und Vorlauffahrzeuge, in der Regel günstiger als ein individuell bestelltes Fahrzeug. Preise inkl. Überführung.</p><div class="fcards ug">{"".join(karte(f) for f in wahl[:n])}</div>'
             f'<p style="margin-top:22px"><a class="btn g" href="fahrzeuge.html">Alle {len(fz)} Angebote ansehen</a></p></div></section>')
