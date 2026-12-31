@@ -924,3 +924,4 @@ em.rtk small.rtz{display:block;font-size:11.5px;font-weight:500;color:#5e5b7a}
 .ml-h{font-size:11.5px;color:#5b5873;margin:0 0 18px}
 .uk.hl{box-shadow:0 0 0 3px #C1A46E;transition:box-shadow .3s}
 @media(max-width:800px){.mk{flex-basis:42%;min-width:0}.ml-b{display:none}}
+.fcard.uk{display:flex;flex-direction:column}.fcard.uk .uk-b0{flex:1;display:flex;flex-direction:column}.fcard.uk .uk-a{margin-top:auto}

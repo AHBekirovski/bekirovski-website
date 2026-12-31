@@ -125,7 +125,7 @@ FINDER_MODELLE = [
     _m("torres", chips=["Benziner 163 PS", "Hybrid 204 PS", "Schalter oder Automatik"], bild="torres-karte.jpg", kat="suv hybrid"),
     _m("actyon", chips=["Benziner oder Hybrid", "Dual-Tech-Hybrid (DHT)", "Schalter oder Automatik"], bild="actyon-karte.jpg", kat="suv hybrid"),
     _m("torres-evx", chips=["503 km Reichweite", "Vollelektrisch", "Drei Ausstattungen"], bild="torres-evx.jpg", kat="suv elektro"),
-    dict(name="Torres EVX Cargo Van", sub="Elektro-Transporter für Gewerbe, ca. 2.000 l", chips=["Ca. 2.000 l Laderaum", "498 km Reichweite", "Elektro"], ab=38990 + 1249, uf=1249, bild="cargo-van.jpg", ziel="#probefahrt", m="Torres EVX Cargo Van", kat="elektro gewerbe",
+    dict(name="Torres EVX Cargo Van", sub="Elektro-Transporter für Gewerbe", chips=["Ca. 2.000 l Laderaum", "498 km Reichweite", "Elektro"], ab=38990 + 1249, uf=1249, bild="cargo-van.jpg", ziel="#probefahrt", m="Torres EVX Cargo Van", kat="elektro gewerbe",
          v="Torres EVX Cargo Van: Stromverbrauch kombiniert 19,7 kWh/100 km; CO₂-Emissionen kombiniert 0 g/km; CO₂-Klasse A; elektrische Reichweite 498 km (WLTP)."),
     _m("rexton", chips=["3,5 t Anhängelast", "Allrad und Automatik", "2.2 Diesel"], bild="rexton-karte.jpg", kat="suv zug gewerbe"),
     _m("musso", chips=["Bis 3,5 t mit Automatik", "Allrad", "2.2 Diesel"], sub="Diesel-Pick-up, bis 3,5 t Anhängelast", ab=_ab("musso", ["core", "lux"]), bild="musso-karte.jpg", kat="pickup zug gewerbe",
@@ -175,7 +175,9 @@ def _uk(d):
             f'<p class="uk-z">{FBSP.get(r[1], "")} Darlehensgeber: Creditplus Bank AG, Augustenstraße 7, 70178 Stuttgart. Bonität vorausgesetzt.</p>'
             f'<p class="uk-w">Achtung! Kreditaufnahme kostet Geld.</p>'
             f'<a class="uk-wr" href="#probefahrt" data-m="{esc(d.get("termin", d["name"]))}" data-w="{_eur(d["preis"])}" data-p="{d["preis"]}" data-u="{d["preis"]-(d.get("uf") or 0)}" data-s="{_soll}" data-e="{_eff}">Wunschrate berechnen<small>Anzahlung und Laufzeit selbst wählen</small></a>'
-            if r else '<p class="uk-r uk-r0">Angebot auf Anfrage</p><p class="uk-rz">Gewerbefinanzierung und Leasing</p>')
+            if r else (f'<p class="uk-r"><span>ab</span> {_eur(round(d["preis"]/1.19))}<small> netto</small></p>'
+                f'<p class="uk-z">Kaufpreis für Gewerbekunden inkl. Überführung, zzgl. 19 % MwSt. Finanzierung und Leasing kalkulieren wir individuell für Ihr Unternehmen. {esc(d.get("v", ""))}</p>'
+                f'<a class="uk-wr" href="#probefahrt" data-m="{esc(d.get("termin", d["name"]))}">Gewerbeangebot anfordern<small>Leasing oder Finanzierung für Ihr Unternehmen</small></a>'))
     uf = d.get("uf") or 0
     preis = f'Kaufpreis ab {_eur(d["preis"])} <small>{"(UPE " + _eur(d["preis"]-uf) + " + " + _eur(uf) + " Überführung)" if uf else "inkl. Überführung"}</small>'
     badge = f'<span class="uk-b">{esc(d["badge"])}</span>' if d.get("badge") else ""
@@ -190,7 +192,7 @@ def _uk(d):
             f'<ul class="uk-c">{"".join(f"<li>{esc(x)}</li>" for x in d.get("chips", [])[:3])}</ul>'
             f'<div class="uk-p">{rate}<p class="uk-k">{preis}</p></div>'
             f'<div class="uk-a"><a class="btn s" href="#probefahrt" data-m="{esc(d.get("termin", d["name"]))}">Termin</a><a class="btn p" href="{d["ziel"]}">{esc(d.get("cta", "Ansehen"))}</a></div>'
-            + ('' if r else f'<p class="uk-v">{esc(d.get("v", ""))}</p>') + '</div></article>')
+            + '</div></article>')
 _uk_n = []
 for d in UK_NOMAD:
     c = FINDER_NOMAD[d["fv"]]; n, p, _, _ = c["linien"][d["li"]]
@@ -247,7 +249,7 @@ _uk_m.append(_ukx("Beratung wie Sie wollen", "Termin statt Warteschlange", "Wir 
 _kach = "".join(
     f'<a class="mk" href="#{k["id"]}"><span class="mk-i"><img src="assets/img/{k["bild"]}" alt="" loading="lazy">'
     + ('<em>Nomad</em>' if k["nomad"] else '') + f'</span><b>{esc(k["name"])}</b>'
-    + (f'<span class="mk-r">ab {k["rate"]} mtl.<sup>*</sup></span>' if k["rate"] else '<span class="mk-r mk-r0">Angebot auf Anfrage</span>')
+    + (f'<span class="mk-r">ab {k["rate"]} mtl.<sup>*</sup></span>' if k["rate"] else f'<span class="mk-r">ab {_eur(round(k["preis"]/1.19))} netto</span>')
     + f'<span class="mk-p">Kaufpreis ab {_eur(k["preis"])}</span></a>' for k in KACHELN)
 leiste_html = ('<div class="mleiste" aria-label="Alle Modelle auf einen Blick"><button type="button" class="ml-b ml-p" aria-label="Zurück">&#8249;</button>'
     f'<div class="ml-s">{_kach}</div><button type="button" class="ml-b ml-n" aria-label="Weiter">&#8250;</button></div>'
