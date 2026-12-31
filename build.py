@@ -218,12 +218,13 @@ def _ico(n):
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_IC[n]}</svg>'
 KR_Z = "https://www.kroschke.de/zulassungsservice?zulassung=Zulassung"
 KR_U = "https://www.kroschke.de/kfz-ueberfuehrung"
-def _ukx(kicker, titel, text, kacheln, link, knopf, kat="alle", zusatz=""):
+_TEL = '<a class="ukx-tel" href="tel:+492133930930">oder anrufen: 02133 930930</a>'
+def _ukx(kicker, titel, text, kacheln, link, knopf, kat="alle", zusatz=None):
+    zusatz = _TEL if zusatz is None else zusatz
     k = "".join(f'<a class="ukx-t" href="{h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}>{_ico(i)}<b>{esc(t)}</b><small>{esc(u)}</small></a>'
                 for i, t, u, h in kacheln)
     return (f'<article class="fcard uk ukx" data-k="{kat}"><div class="ukx-i"><span>{esc(kicker)}</span><h4>{esc(titel)}</h4><p>{esc(text)}</p></div>'
             f'<div class="ukx-g">{k}</div><div class="ukx-a"><a class="btn g" href="{link}">{esc(knopf)}</a>{zusatz}</div></article>')
-_TEL = '<a class="ukx-tel" href="tel:+492133930930">oder anrufen: 02133 930930</a>'
 _uk_n.append(_ukx("Alles aus einer Hand", "Ihr Weg zum neuen KGM", "Beratung, Rate, Inzahlungnahme, Zulassung und Service – alles bei uns.",
     [("rate", "Rate berechnen", "Finanzierung und Leasing", "#finanzierung"),
      ("tausch", "Inzahlungnahme", "Bewertung nach DAT", "#inzahlungnahme"),
