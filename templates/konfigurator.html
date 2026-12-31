@@ -2,14 +2,13 @@
   <div class="in">
     <p class="sub">KGM Konfigurator</p>
     <h1>{{modell}} konfigurieren</h1>
-    <figure class="kbild"><img id="k-bild" src="" alt="KGM {{modell}}"></figure>
     <p class="lead">In drei Schritten zu Ihrem {{modell}}. Am Ende fordern Sie Ihr persönliches Angebot an oder reservieren unverbindlich.</p>
     <div class="kgrid">
       <div>
         <h2><span>1</span> Antrieb und Ausstattungslinie</h2><div id="k-linien" class="kopts"></div>
         <div id="k-high"></div>
         <p class="env" id="k-info"></p>
-        <h2><span>2</span> Farbe</h2><div id="k-farben" class="kcol"></div><p id="k-farbname" class="env"></p>
+        <h2><span>2</span> Farbe</h2><figure class="kbild"><img id="k-bild" src="" alt="KGM {{modell}}"></figure><div id="k-farben" class="kcol"></div><p id="k-farbname" class="env"></p>
         <h2><span>3</span> Optionen</h2><div id="k-optionen" class="kchk"></div>
         <div id="k-zub-wrap" hidden><h2><span>4</span> Zubehör</h2><div id="k-zub" class="kchk"></div></div>
         <h2><span>+</span> Unser Service</h2><div id="k-extras" class="kchk"></div>
@@ -41,6 +40,7 @@
 var D={{daten}}, S={linie:D.linien[0].id,farbe:null,opt:{},ext:{},zub:{}};
 var $=function(i){return document.getElementById(i)}, eur=function(n){return n.toLocaleString('de-DE')+' €'};
 var UF=D.ueberfuehrung||0, MP=D.metallic_preis||0, ZL=149; S.zl=false;
+function NM(l){return l.name.indexOf(D.modell)===0?l.name:D.modell+' '+l.name}
 function L(){return D.linien.find(function(l){return l.id===S.linie})}
 function O(id){return D.optionen.find(function(o){return o.id===id})}
 function serie(id){return L().serie.indexOf(id)>=0}
@@ -48,7 +48,7 @@ function avail(o){return o.linien.indexOf(S.linie)>=0}
 function has(id){return serie(id)||!!S.opt[id]}
 function endpreis(l){return l.inkl_ueberfuehrung?l.preis:l.preis+UF}
 function render(){
-  var l=L(); var kb=$('k-bild'); if(kb){var src='assets/img/'+(l.bild||D.bild); if(kb.getAttribute('src')!==src){kb.src=src;} kb.alt='KGM '+D.modell+' '+l.name;} if(l.farben.indexOf(S.farbe)<0) S.farbe=l.farben[0];
+  var l=L(); if(l.farben.indexOf(S.farbe)<0) S.farbe=l.farben[0]; var kb=$('k-bild'); if(kb){var set=(l.bildset||D.id), src=D.farbbilder?('assets/img/konf/'+set+'/'+S.farbe+'.webp'):('assets/img/'+(l.bild||D.bild)); if(kb.getAttribute('src')!==src){kb.onerror=function(){kb.onerror=null;kb.src='assets/img/'+(l.bild||D.bild);kb.parentNode.classList.remove('kf')}; kb.src=src;} kb.parentNode.classList.toggle('kf',!!D.farbbilder); kb.alt='KGM '+NM(l)+', '+((D.farben[S.farbe]||{}).name||'');}
   Object.keys(S.opt).forEach(function(k){var o=O(k); if(!o||!avail(o)) delete S.opt[k]});
   Object.keys(S.opt).forEach(function(k){var o=O(k); (o.requires||[]).forEach(function(r){if(!has(r)) delete S.opt[k]})});
   var html='',grp=null;
@@ -69,7 +69,7 @@ function render(){
   var Z=D.zubehoer||[]; $('k-zub-wrap').hidden=!Z.length;
   $('k-zub').innerHTML=Z.map(function(z){return '<label><input type="checkbox" data-zb="'+z.id+'"'+(S.zub[z.id]?' checked':'')+'> '+z.name+'<b>'+eur(z.preis)+'</b></label>'}).join('');
   $('k-extras').innerHTML='<label><input type="checkbox" data-z="1"'+(S.zl?' checked':'')+'> Zulassung inkl. Wunschkennzeichen durch uns<b>'+eur(ZL)+'</b></label>'+D.extras.map(function(e){return '<label><input type="checkbox" data-e="'+e.id+'"'+(S.ext[e.id]?' checked':'')+'> '+e.name+'</label>'}).join('');
-  var summe=l.preis, liste=[D.modell+' '+l.name+' ('+l.untertitel+')'+(l.inkl_ueberfuehrung?' inkl. Überführung':' – UPE')+': '+eur(l.preis),'Farbe: '+f.name];
+  var summe=l.preis, liste=[NM(l)+' ('+l.untertitel+')'+(l.inkl_ueberfuehrung?' inkl. Überführung':' – UPE')+': '+eur(l.preis),'Farbe: '+f.name];
   if(f.metallic&&!metSerie){summe+=MP; liste.push('Metallic-Lackierung: '+eur(MP))}
   opts.forEach(function(o){if(S.opt[o.id]){summe+=o.preis; liste.push(o.name+': '+(o.preis?eur(o.preis):'ohne Aufpreis'))}});
   serieOpts.forEach(function(o){liste.push(o.name+': Serie')});
@@ -98,7 +98,7 @@ $('k-druck').addEventListener('click',function(){
   var d=new Date(), dat=d.toLocaleDateString('de-DE'), l=L();
   $('k-print').innerHTML='<div class="kp-head"><img src="assets/img/wort-dunkel.png" alt="Bekirovski"><img src="assets/img/kgm-dunkel.png" alt="KGM"></div>'+
    '<p class="kp-meta">Autohaus Bekirovski GmbH · KGM Vertragshändler · Emdener Str. 13 · 41540 Dormagen · Tel. 02133-930930 · bekirovski@bekirovski.de</p>'+
-   '<h1>Ihre Konfiguration: KGM '+D.modell+' '+l.name+'</h1><p class="kp-meta">Erstellt am '+dat+' · unverbindlich</p>'+
+   '<h1>Ihre Konfiguration: KGM '+NM(l)+'</h1><p class="kp-meta">Erstellt am '+dat+' · unverbindlich</p>'+
    '<table class="kp-t">'+S.liste.map(function(x){var i=x.lastIndexOf(': ');return i>0?'<tr><td>'+x.slice(0,i)+'</td><td>'+x.slice(i+2)+'</td></tr>':'<tr><td colspan="2">'+x+'</td></tr>'}).join('')+
    '<tr class="kp-sum"><td>Gesamtpreis</td><td>'+eur(S.summe)+'</td></tr></table>'+
    '<p>'+$('k-preishinweis').textContent.trim()+'</p><p class="kp-small">'+(l.verbrauch||D.verbrauch||'')+'</p><p class="kp-small">'+$('k-stand').textContent+'</p>'+
@@ -108,7 +108,7 @@ $('k-druck').addEventListener('click',function(){
 var art='Angebot anfordern'; document.querySelectorAll('#k-form button').forEach(function(b){b.addEventListener('click',function(){art=b.dataset.art})});
 $('k-form').addEventListener('submit',function(e){e.preventDefault();
   var body='Anfrage: '+art+'\n\nKonfiguration:\n- '+S.liste.join('\n- ')+'\nSumme: '+eur(S.summe)+'\n\nName: '+$('k-name').value+'\nTelefon: '+$('k-tel').value+'\nE-Mail: '+$('k-mail').value+'\n\n'+$('k-msg').value;
-  var m=$('k-ok');if(!m){m=document.createElement('p');m.id='k-ok';m.setAttribute('role','status');$('k-form').appendChild(m);}bkSenden(art+': '+D.modell+' '+L().name,body,m);});
+  var m=$('k-ok');if(!m){m=document.createElement('p');m.id='k-ok';m.setAttribute('role','status');$('k-form').appendChild(m);}bkSenden(art+': '+NM(L()),body,m);});
 $('k-stand').textContent='Preise und Ausstattung: '+D.stand+'. Unverbindliche Preisempfehlung des Herstellers zzgl. unserer Überführung von '+eur(UF)+'. Die Zulassung inkl. Wunschkennzeichen übernehmen wir auf Wunsch für '+eur(ZL)+'. Änderungen und Irrtümer vorbehalten. Alle Angebote freibleibend.';
 var q=new URLSearchParams(location.search).get('linie'); if(q&&D.linien.some(function(l){return l.id===q})) S.linie=q;
 render();

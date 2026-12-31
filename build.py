@@ -458,7 +458,9 @@ for kp in sorted((ROOT / "content" / "konfigurator").glob("*.json")):
     datei = f'konfigurator-{kd["id"]}.html'
     kd.setdefault("bild", KONF_BILD.get(kd["id"], "torres.jpg"))
     for _l in kd["linien"]:
-        if "Grand" in _l["name"]: _l.setdefault("bild", "musso-grand.jpg")
+        if "Grand" in _l["name"]:
+            _l.setdefault("bild", "musso-grand.jpg"); _l.setdefault("bildset", "musso-grand")
+    kd["farbbilder"] = (ROOT / "assets" / "img" / "konf" / kd["id"]).is_dir()
     inhalt = T("konfigurator.html").replace("{{modell}}", esc(kd["modell"])).replace("{{daten}}", json.dumps(kd, ensure_ascii=False))
     ab = min((l["preis"] if l.get("inkl_ueberfuehrung") else l["preis"] + kd["ueberfuehrung"]) for l in kd["linien"])
     konfigs.append((kd, datei, ab))
