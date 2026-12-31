@@ -168,7 +168,7 @@ KACHELN = []
 def _eckdaten(t):
     g = lambda p: (re.search(p, t) or [None, None])[1]
     w = [("Anzahlung", g(r"Anzahlung ([\d.,]+ €)")), ("Laufzeit", (g(r"Laufzeit (\d+) Monate") or "") and g(r"Laufzeit (\d+) Monate") + " Monate"),
-         ("Schlussrate", g(r"Schlussrate von ([\d.,]+ €)")), ("Eff. Jahreszins", g(r"effektiver Jahreszins ([\d,]+ ?%)"))]
+         ("Schlussrate (50 % UPE)", g(r"Schlussrate von ([\d.,]+ €)")), ("Eff. Jahreszins", g(r"effektiver Jahreszins ([\d,]+ ?%)"))]
     if not all(v for _, v in w): return ""
     return '<dl class="uk-ek">' + "".join(f"<div><dt>{a}</dt><dd>{esc(v)}</dd></div>" for a, v in w) + "</dl>"
 def _uk(d):
@@ -180,10 +180,10 @@ def _uk(d):
     rate = (f'<p class="uk-r"><span>ab</span> {r[0]}<small> mtl.</small></p>{_eckdaten(FBSP.get(r[1], ""))}'
             f'<p class="uk-z">{FBSP.get(r[1], "")} Darlehensgeber: Creditplus Bank AG, Augustenstraße 7, 70178 Stuttgart. Bonität vorausgesetzt.</p>'
             f'<p class="uk-w">Achtung! Kreditaufnahme kostet Geld.</p>'
-            f'<a class="uk-wr" href="#probefahrt" data-m="{esc(d.get("termin", d["name"]))}" data-w="{_eur(d["preis"])}" data-p="{d["preis"]}" data-u="{d["preis"]-(d.get("uf") or 0)}" data-s="{_soll}" data-e="{_eff}">Wunschrate berechnen<small>Anzahlung und Laufzeit selbst wählen</small></a>'
+            f'<a class="uk-wr" href="#probefahrt" data-m="{esc(d["name"])}" data-w="{_eur(d["preis"])}" data-p="{d["preis"]}" data-u="{d["preis"]-(d.get("uf") or 0)}" data-s="{_soll}" data-e="{_eff}" data-r="{r[0].replace(" €","").replace(".","").replace(",",".")}">Wunschrate berechnen<small>Anzahlung und Laufzeit selbst wählen</small></a>'
             if r else (f'<p class="uk-r"><span>ab</span> {_eur(round(d["preis"]/1.19))}<small> netto</small></p>'
                 f'<p class="uk-z">Kaufpreis für Gewerbekunden inkl. Überführung, zzgl. 19 % MwSt. Finanzierung und Leasing kalkulieren wir individuell für Ihr Unternehmen. {esc(d.get("v", ""))}</p>'
-                f'<a class="uk-wr" href="#probefahrt" data-m="{esc(d.get("termin", d["name"]))}">Gewerbeangebot anfordern<small>Leasing oder Finanzierung für Ihr Unternehmen</small></a>'))
+                f'<a class="uk-wr" href="#probefahrt" data-m="{esc(d["name"])}">Gewerbeangebot anfordern<small>Leasing oder Finanzierung für Ihr Unternehmen</small></a>'))
     uf = d.get("uf") or 0
     preis = f'Kaufpreis ab {_eur(d["preis"])} <small>{"(UPE " + _eur(d["preis"]-uf) + " + " + _eur(uf) + " Überführung)" if uf else "inkl. Überführung"}</small>'
     badge = f'<span class="uk-b">{esc(d["badge"])}</span>' if d.get("badge") else ""
@@ -197,7 +197,7 @@ def _uk(d):
             f'<div class="uk-b0"><h4><a href="{d["ziel"]}">{esc(d["name"])}</a></h4><p class="uk-s">{esc(d["sub"])}</p>'
             f'<ul class="uk-c">{"".join(f"<li>{esc(x)}</li>" for x in d.get("chips", [])[:3])}</ul>'
             f'<div class="uk-p">{rate}<p class="uk-k">{preis}</p><!--LAGER:{d["name"]}--></div>'
-            f'<div class="uk-a"><a class="btn s" href="#probefahrt" data-m="{esc(d.get("termin", d["name"]))}">Termin</a><a class="btn p" href="{d["ziel"]}">{esc(d.get("cta", "Ansehen"))}</a></div>'
+            f'<div class="uk-a"><a class="btn s" href="#probefahrt" data-m="{esc(d["name"])}">Termin</a><a class="btn p" href="{d["ziel"]}">{esc(d.get("cta", "Ansehen"))}</a></div>'
             + '</div></article>')
 _uk_n = []
 for d in UK_NOMAD:
@@ -290,7 +290,7 @@ FAQ_START = ('<section class="band light faqs" id="fragen-start" aria-labelledby
     + "".join(f'<details class="fq"><summary>{esc(f["frage"])}</summary><p>{esc(f["antwort"])}</p></details>' for f in _sel)
     + '</div><p class="fq-m"><a href="fragen.html">Alle Fragen und Antworten</a> · Ihre Frage ist nicht dabei? <a href="#rr">Rückruf anfordern</a> oder <a href="tel:+492133930930">02133 930930</a></p></div></section>')
 formular = fill(T("formular.html"), {
-    "modell_optionen": "<option>Noch unentschlossen – bitte beraten</option>" + "".join(f"<option>{esc(n)}</option>" for n in dict.fromkeys(modell_namen)),
+    "modell_optionen": "<option>Noch unentschlossen – bitte beraten</option>" + "".join(f"<option>{esc(n)}</option>" for n in dict.fromkeys([k["name"] for k in KACHELN] + modell_namen)),
     "buchung_knopf": f'<p><a class="btn g" href="{esc(buchung)}">Termin online buchen</a></p>' if buchung else "",
 })
 
@@ -403,10 +403,15 @@ for p in sorted((ROOT / "pages").glob("*.html")):
         if not _f["neu"] or not _f["gesamt"]: continue
         _t = _f["titel"].removeprefix("KGM ").strip()
         _n = next((n for n in _namen if _t == n or _t.startswith(n + " ")), None)
-        if _n: _lager.setdefault(_n, []).append(_f["gesamt"])
+        if _n: _lager.setdefault(_n, []).append((_f["gesamt"], not _f["lieferung"] or _f["lieferung"] <= datetime.date.today().isoformat(), _f["lieferung"]))
     for _n in _namen:
         _v = _lager.get(_n)
-        body = body.replace(f"<!--LAGER:{_n}-->", (f'<a class="uk-lager" href="fahrzeuge.html"><b>Sofort verfügbar:</b> {len(_v)} {"Fahrzeug" if len(_v) == 1 else "Fahrzeuge"} ab {B.eur(min(_v))} inkl. Überführung</a>') if _v else "")
+        if _v:
+            _jetzt = [x for x in _v if x[1]]
+            _kopf = "Sofort verfügbar:" if _jetzt else "Kurzfristig lieferbar:"
+            _ab = "" if _jetzt else " – lieferbar ab " + min(x[2] for x in _v)[8:10] + "." + min(x[2] for x in _v)[5:7] + "., jetzt reservieren"
+            _txt = f'{len(_v)} {"Fahrzeug" if len(_v) == 1 else "Fahrzeuge"} ab {B.eur(min(x[0] for x in _v))} inkl. Überführung{_ab}'
+        body = body.replace(f"<!--LAGER:{_n}-->", (f'<a class="uk-lager" href="fahrzeuge.html"><b>{_kopf}</b> {_txt}</a>') if _v else "")
     body = body.replace("{{bestand_teaser}}", B.teaser_html(fahrzeuge)).replace("{{bestand}}", B.liste_html(fahrzeuge)).replace("{{bestand_gw}}", B.liste_html(fahrzeuge, nur_gw=True))
     body = body.replace("{{modelle}}", modell_html).replace("{{formular}}", formular).replace("{{faq_start}}", FAQ_START)
     gebaut.append(seite(p.name, meta.get("titel", site["firma"]), meta.get("beschreibung", ""), body))
