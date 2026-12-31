@@ -49,9 +49,15 @@
   if (f) f.addEventListener('submit', e => {
     e.preventDefault();
     if (f.website && f.website.value) return;
-    const d = new FormData(f), body = [...d.entries()].filter(([k]) => k !== 'website').map(([k, v]) => k + ': ' + v).join('\n');
+    const d = new FormData(f), wrBox = document.getElementById('f-wr'), fin = !!(wrBox && !wrBox.hidden);
+    const FIN = ['Kaufpreis', 'Anzahlung', 'Laufzeit', 'Schlussrate', 'Berechnete Rate'];
+    const fmt = (k, v) => { if (k === 'Anzahlung') return v + ' % des Kaufpreises'; if (k === 'Laufzeit') { const m = v * 12 + (d.get('Schlussrate') === '1' ? 1 : 0); return m + ' Monate'; } if (k === 'Schlussrate') return v === '1' ? 'Ja, 50 % der UPE' : 'Nein, voll abbezahlen'; return v; };
+    const body = [...d.entries()].filter(([k, v]) => k !== 'website' && String(v).trim() !== '' && (fin || !FIN.includes(k))).map(([k, v]) => k + ': ' + fmt(k, v)).join('\n');
+    const mod = d.get('Modell') && !/unentschlossen/.test(d.get('Modell')) ? d.get('Modell') : '';
+    const betreff = fin ? 'Finanzierungsanfrage' + (mod ? ': ' + mod : '') + (d.get('Berechnete Rate') ? ' – Wunschrate ' + d.get('Berechnete Rate') : '')
+                        : 'Termin: ' + (d.get('Terminart') || 'Anfrage') + (mod ? ': ' + mod : '') + (d.get('Termin') ? ' – ' + d.get('Termin') : '');
     const go = document.getElementById('bk-go'); if (go) go.disabled = true;
-    bkSenden('Terminanfrage über bekirovski.de', body, document.getElementById('ok')).then(r => { if (go) go.disabled = r === 'ok'; if (r === 'ok') f.reset && 0; });
+    bkSenden(betreff, body, document.getElementById('ok')).then(r => { if (go) go.disabled = r === 'ok'; if (r === 'ok') f.reset && 0; });
   });
 }
 </script>
