@@ -1036,3 +1036,4 @@ h1,h2,h3{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
 .uk-lager b{color:#16442a}.uk-lager:hover{border-color:#1f5130}
 #fcards .fcards.zu,#fcards .fcards.zu+.fnav{display:none!important}
 .mod-auf-w{text-align:center;margin:8px 0 28px}.mod-auf{min-width:280px}
+header.seitenkopf{position:sticky;top:0;z-index:20}header.seitenkopf nav.top{position:relative}
