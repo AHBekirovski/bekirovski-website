@@ -1008,3 +1008,14 @@ body:is(:has(>section.offer:first-of-type),:has(>section.hero:first-of-type)):no
 .ukx-tel{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
 .ukx-tel:hover{color:#c9a96a;text-decoration-color:#c9a96a}
 .mk-v{display:block;font-size:11px;line-height:1.35;color:#6b6880;margin-top:4px}
+/* AGB */
+.agb-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.agb-g{font-size:14px;color:#6b6880}
+.agb-d{margin-top:18px;border:1px solid #e3e1ea;border-radius:12px;background:#fff}
+.agb-d summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none}
+.agb-d summary::after{content:"+";float:right;color:#a8874a;font-size:20px;line-height:1}
+.agb-d[open] summary::after{content:"–"}
+.agb-t{padding:4px 22px 22px;max-width:860px;font-size:14px;line-height:1.55}
+.agb-t h3{font-size:15px;margin:16px 0 6px;break-after:avoid}.agb-t h3:first-child{margin-top:4px}
+.agb-t p{margin:0 0 8px}.agb-t .agb-u{padding-left:14px}
+@media(max-width:800px){.agb-t{columns:1;padding:4px 16px 16px}}
