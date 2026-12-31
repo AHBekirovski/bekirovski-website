@@ -1007,3 +1007,4 @@ body:is(:has(>section.offer:first-of-type),:has(>section.hero:first-of-type)):no
 .tel-toast.an{opacity:1;transform:translate(-50%,0)}
 .ukx-tel{cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
 .ukx-tel:hover{color:#c9a96a;text-decoration-color:#c9a96a}
+.mk-v{display:block;font-size:11px;line-height:1.35;color:#6b6880;margin-top:4px}

@@ -183,7 +183,7 @@ def _uk(d):
     badge = f'<span class="uk-b">{esc(d["badge"])}</span>' if d.get("badge") else ""
     flag = f'<span class="uk-f">{esc(d["flag"])}</span>' if d.get("flag") else ""
     _id = "m-" + re.sub(r"[^a-z0-9]+", "-", d["name"].lower()).strip("-")
-    KACHELN.append(dict(id=_id, name=d["name"], bild=d["bild"], rate=r[0] if r else None, preis=d["preis"], nomad=bool(d.get("badge"))))
+    KACHELN.append(dict(id=_id, name=d["name"], bild=d["bild"], rate=r[0] if r else None, preis=d["preis"], nomad=bool(d.get("badge")), v=d.get("v", "")))
     return (f'<article class="fcard uk" id="{_id}" data-k="{d["kat"]}"><a class="uk-img" href="{d["ziel"]}" tabindex="-1" aria-hidden="true">'
             f'<span class="uk-top"><span class="uk-logo"><img src="assets/img/wort-dunkel.png" alt=""><i></i><img src="assets/img/kgm-dunkel.png" alt=""></span>'
             f'<span class="siegel klein" aria-label="Made in Korea"><img src="assets/img/flagge-korea.png" alt=""><b>MADE IN</b><b>KOREA</b></span></span>'
@@ -251,11 +251,15 @@ _uk_m.append(_ukx("Beratung wie Sie wollen", "Termin statt Warteschlange", "Wir 
      ("kalender", "Termine", "Mo–Fr 10–17, Sa 10–14 Uhr", "#probefahrt"),
      ("rate", "Papierlos", "Angebot und Vertrag per E-Mail", "#probefahrt")],
     "#probefahrt", "Termin wählen", "suv pickup elektro hybrid zug gewerbe", _TEL))
+def _mkv(v):
+    a = re.search(r"verbrauch kombiniert ([^;]+);", v); b = re.search(r"CO₂-Emissionen kombiniert ([^;]+);", v); c = re.search(r"CO₂-Klasse ([A-G](?:[–-][A-G])?)", v)
+    if not (a and b and c): return ""
+    return f'<span class="mk-v">{esc(a.group(1))} · CO₂ {esc(b.group(1))} · Klasse {c.group(1)}</span>'
 _kach = "".join(
     f'<a class="mk" href="#{k["id"]}"><span class="mk-i"><img src="assets/img/{k["bild"]}" alt="" loading="lazy">'
     + ('<em>Nomad</em>' if k["nomad"] else '') + f'</span><b>{esc(k["name"])}</b>'
     + (f'<span class="mk-r">ab {k["rate"]} mtl.<sup>*</sup></span>' if k["rate"] else f'<span class="mk-r">ab {_eur(round(k["preis"]/1.19))} netto</span>')
-    + f'<span class="mk-p">Kaufpreis ab {_eur(k["preis"])}</span></a>' for k in KACHELN)
+    + f'<span class="mk-p">Kaufpreis ab {_eur(k["preis"])}</span>' + _mkv(k["v"]) + '</a>' for k in KACHELN)
 leiste_html = ('<div class="mleiste" aria-label="Alle Modelle auf einen Blick"><button type="button" class="ml-b ml-p" aria-label="Zurück">&#8249;</button>'
     f'<div class="ml-s">{_kach}</div><button type="button" class="ml-b ml-n" aria-label="Weiter">&#8250;</button></div>'
     '<p class="ml-h">* Finanzierungsbeispiel mit allen Angaben beim jeweiligen Angebot unten. Achtung! Kreditaufnahme kostet Geld.</p>')

@@ -98,7 +98,7 @@ document.addEventListener('change',function(e){var t=e.target;
 $('k-druck').addEventListener('click',function(){
   var d=new Date(), dat=d.toLocaleDateString('de-DE'), l=L();
   $('k-print').innerHTML='<div class="kp-head"><img src="assets/img/wort-dunkel.png" alt="Bekirovski"><img src="assets/img/kgm-dunkel.png" alt="KGM"></div>'+
-   '<p class="kp-meta">Autohaus Bekirovski GmbH · KGM Vertragshändler · Emdener Str. 13 · 41540 Dormagen · Tel. 02133-930930 · bekirovski@bekirovski.de</p>'+
+   '<p class="kp-meta">Autohaus Bekirovski GmbH · KGM Vertragshändler · Emdener Str. 13 · 41540 Dormagen · Tel. 02133 930930 · bekirovski@bekirovski.de</p>'+
    '<h1>Ihre Konfiguration: KGM '+NM(l)+'</h1><p class="kp-meta">Erstellt am '+dat+' · unverbindlich</p>'+
    '<table class="kp-t">'+S.liste.map(function(x){var i=x.lastIndexOf(': ');return i>0?'<tr><td>'+x.slice(0,i)+'</td><td>'+x.slice(i+2)+'</td></tr>':'<tr><td colspan="2">'+x+'</td></tr>'}).join('')+
    '<tr class="kp-sum"><td>Gesamtpreis</td><td>'+eur(S.summe)+'</td></tr></table>'+
