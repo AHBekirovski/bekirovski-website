@@ -941,3 +941,15 @@ em.rtk small.rtz{display:block;font-size:11.5px;font-weight:500;color:#5e5b7a}
 .fcard.ukx{display:flex;flex-direction:column}.fcard.ukx .ukx-g{flex:1;grid-auto-rows:1fr;align-content:stretch}
 .fcard.ukx .ukx-t{display:flex;flex-direction:column;justify-content:center}
 .ukx-a{padding:18px 22px 20px}
+/* Einheitliches Lesebild Startseite: gleiche Überschriften, gleiche Abstände, Hintergründe im Wechsel */
+.kick{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a6d33}
+.band>.in>h2,.band>.wrap>h2,.band .fq-w>h2,.band .gw-head h2,.finder .fhead h2,.band>.in>div>h2{font-size:clamp(28px,3vw,38px)!important;line-height:1.15;font-weight:700;margin:0 0 12px;letter-spacing:-.01em}
+.band .lead{font-size:17px;line-height:1.55;max-width:760px}
+.band{padding-top:72px!important;padding-bottom:72px!important}
+.ab{padding:72px max(5vw,16px)!important}.ab h2{font-size:clamp(24px,2.4vw,30px)!important}.ab-k{letter-spacing:.14em;font-size:12px}
+.finder{padding-top:72px!important}
+#team{background:#fff}#gepruft{background:#f4f3f8}#finanzierung{background:#fff}#neubau{background:#f4f3f8}#probefahrt{background:#fff}.faqs{background:#f4f3f8!important}
+.ab{background:#f4f3f8}
+.finder .fhead.st .kick{display:none}
+@media(max-width:800px){.band{padding-top:52px!important;padding-bottom:52px!important}.ab{padding:52px 16px!important}.finder .fhead.st h2{display:none}}
+.trust{padding-bottom:24px!important}.finder{padding-top:48px!important}
