@@ -164,6 +164,7 @@ UK_NOMAD = [
 ]
 import re as _re
 FBSP = {int(n): _re.sub(r"<[^>]+>", "", t).strip() for n, t in _re.findall(r'<sup>(\d+)</sup>(.*?)</p>', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", "finanzierungsbeispiel.html"), encoding="utf-8").read())}
+KACHELN = []
 def _uk(d):
     r = d.get("rate")
     if r:
@@ -179,7 +180,9 @@ def _uk(d):
     preis = f'Kaufpreis ab {_eur(d["preis"])} <small>{"(UPE " + _eur(d["preis"]-uf) + " + " + _eur(uf) + " Überführung)" if uf else "inkl. Überführung"}</small>'
     badge = f'<span class="uk-b">{esc(d["badge"])}</span>' if d.get("badge") else ""
     flag = f'<span class="uk-f">{esc(d["flag"])}</span>' if d.get("flag") else ""
-    return (f'<article class="fcard uk" data-k="{d["kat"]}"><a class="uk-img" href="{d["ziel"]}" tabindex="-1" aria-hidden="true">'
+    _id = "m-" + re.sub(r"[^a-z0-9]+", "-", d["name"].lower()).strip("-")
+    KACHELN.append(dict(id=_id, name=d["name"], bild=d["bild"], rate=r[0] if r else None, preis=d["preis"], nomad=bool(d.get("badge"))))
+    return (f'<article class="fcard uk" id="{_id}" data-k="{d["kat"]}"><a class="uk-img" href="{d["ziel"]}" tabindex="-1" aria-hidden="true">'
             f'<span class="uk-top"><span class="uk-logo"><img src="assets/img/wort-dunkel.png" alt=""><i></i><img src="assets/img/kgm-dunkel.png" alt=""></span>'
             f'<span class="siegel klein" aria-label="Made in Korea"><img src="assets/img/flagge-korea.png" alt=""><b>MADE IN</b><b>KOREA</b></span></span>'
             f'<img src="assets/img/{d["bild"]}" alt="KGM {esc(d["name"])}" loading="lazy">{badge}{flag}</a>'
@@ -241,7 +244,15 @@ _uk_m.append(_ukx("Beratung wie Sie wollen", "Termin statt Warteschlange", "Wir 
      ("kalender", "Termine", "Mo–Fr 10–17, Sa 10–14 Uhr", "#probefahrt"),
      ("rate", "Papierlos", "Angebot und Vertrag per E-Mail", "#probefahrt")],
     "#probefahrt", "Termin wählen", "suv pickup elektro hybrid zug gewerbe", _TEL))
-finder_html = ('<h3 class="fsec">Nomad-Sondermodelle <small>solange der Vorrat reicht</small></h3><div class="fcards ug">' + "".join(_uk_n) + '</div>'
+_kach = "".join(
+    f'<a class="mk" href="#{k["id"]}"><span class="mk-i"><img src="assets/img/{k["bild"]}" alt="" loading="lazy">'
+    + ('<em>Nomad</em>' if k["nomad"] else '') + f'</span><b>{esc(k["name"])}</b>'
+    + (f'<span class="mk-r">ab {k["rate"]} mtl.<sup>*</sup></span>' if k["rate"] else '<span class="mk-r mk-r0">Angebot auf Anfrage</span>')
+    + f'<span class="mk-p">Kaufpreis ab {_eur(k["preis"])}</span></a>' for k in KACHELN)
+leiste_html = ('<div class="mleiste" aria-label="Alle Modelle auf einen Blick"><button type="button" class="ml-b ml-p" aria-label="Zurück">&#8249;</button>'
+    f'<div class="ml-s">{_kach}</div><button type="button" class="ml-b ml-n" aria-label="Weiter">&#8250;</button></div>'
+    '<p class="ml-h">* Finanzierungsbeispiel mit allen Angaben beim jeweiligen Angebot unten. Achtung! Kreditaufnahme kostet Geld.</p>')
+finder_html = (leiste_html + '<h3 class="fsec">Nomad-Sondermodelle <small>solange der Vorrat reicht</small></h3><div class="fcards ug">' + "".join(_uk_n) + '</div>'
                + '<h3 class="fsec" id="modelle">Alle Modelle</h3><div class="fcards ug">' + "".join(_uk_m) + '</div>'
                + '<p class="fnote fbsp fbsp-k">Alle Finanzierungsbeispiele stehen direkt beim jeweiligen Angebot und sind zugleich repräsentative Beispiele nach § 17 PAngV. Die Sonderfinanzierung mit 2,99 % effektivem Jahreszins gilt für alle Tivoli-Modelle. Stand 22.12.2026.</p>')
 
