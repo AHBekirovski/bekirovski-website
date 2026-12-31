@@ -267,6 +267,12 @@ schema = json.dumps({
                 "addressLocality": site["ort"], "addressCountry": "DE"},
     "telephone": site["telefon_link"], "email": site["email"], "url": site["domain"],
     "areaServed": ["Dormagen", "Köln", "Düsseldorf", "Neuss"],
+    "logo": site["domain"] + "/assets/img/wort-dunkel.png",
+    "image": site["domain"] + "/assets/img/torres.jpg",
+    "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "17:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "14:00"}],
+    "paymentAccepted": "Überweisung, Finanzierung, Leasing",
     **({"sameAs": [u for u in site.get("social", {}).values() if u]} if any(site.get("social", {}).values()) else {}),
 }, ensure_ascii=False)
 _ICON = {
@@ -474,6 +480,13 @@ if fragen:
               f'<script type="application/ld+json">{faq_schema}</script>{formular}')
     gebaut.append(seite("fragen.html", "Fragen und Antworten zu KGM | Autohaus Bekirovski Dormagen",
         "Ist KGM chinesisch? Welcher KGM zieht 3,5 t? Was kostet der Torres EVX? Antworten vom KGM-Vertragshändler in Dormagen.", inhalt))
+
+# Fehlerseite (nicht in die Sitemap)
+seite("404.html", "Seite nicht gefunden | Autohaus Bekirovski Dormagen", "Diese Seite gibt es nicht mehr.",
+    '<section class="band"><div class="in text"><h1>Diese Seite gibt es nicht (mehr).</h1>'
+    '<p class="sub">Vielleicht wurde das Angebot beendet oder der Link ist veraltet.</p>'
+    '<p><a class="btn p" href="index.html#finder">Zu allen KGM-Modellen</a> <a class="btn s" href="index.html#rr">Rückruf anfordern</a></p>'
+    f'<p>Oder rufen Sie uns an: <a href="tel:{site["telefon_link"]}">{esc(site["telefon"])}</a></p></div></section>')
 
 # Suchmaschinen
 (OUT / "robots.txt").write_text(
